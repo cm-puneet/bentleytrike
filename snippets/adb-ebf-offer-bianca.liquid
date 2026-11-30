@@ -113,7 +113,7 @@
       data-product-id="{{ first_p.id }}"
       data-recs-url="{{ routes.product_recommendations_url }}"
     >
-      {%- assign pill_text = pill | default: 'BLACK FRIDAY SALE · CHOOSE YOUR OFFER' -%}
+      {%- assign pill_text = pill | default: 'CYBER WEEK SALE · CHOOSE YOUR OFFER' -%}
       {%- if pill == '' -%}{%- assign pill_text = '' -%}{%- endif -%}
       {%- if pill_text != '' -%}<span class="bt-ebf__pill"><i></i>{{ pill_text | escape }}</span>{%- endif -%}
 
@@ -191,10 +191,10 @@
               {%- comment -%} With the pre-order line below, this note gets an icon too so the two read as a pair. {%- endcomment -%}
               <div class="bt-ebf__ship">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1"/></svg>
-                <span>Black Friday sale price, applied automatically at checkout.</span>
+                <span>Cyber Week sale price, applied automatically at checkout.</span>
               </div>
             {%- else -%}
-              <div class="bt-ebf__note">Black Friday sale price, applied automatically at checkout.</div>
+              <div class="bt-ebf__note">Cyber Week sale price, applied automatically at checkout.</div>
             {%- endif -%}
             {%- if preorder_note != blank -%}
               <div class="bt-ebf__ship">
