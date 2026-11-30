@@ -3,7 +3,7 @@
   To add/remove trikes from the dropdown, edit trike_handles below.
 
   @param {product} [product] - Trike selected first (use section.settings.product in a Featured product section)
-  @param {string} [code] - % off discount code (default BF30)
+  @param {string} [code] - % off discount code (default CYBER30)
   @param {number} [pct] - % off (default 30)
   @param {string} [after] - 'drawer', 'cart' or 'checkout' (default drawer)
   @param {string} [pill] - Text of the tab on the top edge (default "CYBER WEEK SALE · 30% OFF SITEWIDE"; '' hides it)
@@ -21,7 +21,7 @@
 {% enddoc %}
 {%- liquid
   assign trike_handles = 'onyx-black-bentley-stroller-trike,fuscia-pink-bentley-stroller-trike,dragon-red-bentley-stroller-trike,sequin-blue-bentley-stroller-trike,white-satin-bentley-6-in-1-stroller-trike,spruce-green-6-in-1-stroller-trike,jetstream-blue-bentley-6-in-1-stroller-trike,limited-edition-matte-black-gold-bentley-6-in-1-stroller-trike,bentley-6-in-1-stroller-trike,bentley-6-in-1-convertible-stroller-trike,bentley-mulliner-trike,mulliner-cool-stone-bentley-6-in-1-stroller-trike,mulliner-mandarin-bentley-6-in-1-stroller-trike,mulliner-celeste-bentley-6-in-1-stroller-trike' | split: ','
-  assign ebf_code = code | default: 'BF30'
+  assign ebf_code = code | default: 'CYBER30'
   assign pct = pct | default: 30
   assign after_add = after | default: 'drawer'
   assign uid = 'ebf30'
