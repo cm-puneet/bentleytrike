@@ -1,6 +1,7 @@
 {%- comment -%}
   BT Gift Finishes — product grid with a quick add-to-cart button on each card.
   Add a Product block per finish, or pick a collection to fill the grid.
+  When there are more products than fit across, the row swipes sideways (arrows and drag on desktop).
 {%- endcomment -%}
 {%- liquid
   assign uid = section.id | replace: '_', '' | downcase
@@ -8,6 +9,35 @@
   assign hfi = hf | font_modify: 'style', 'italic'
   assign bf = section.settings.body_font
   assign bfb = bf | font_modify: 'weight', 'bold'
+
+  # How many cards, so the row can turn into a swipeable slider when there are more than fit
+  if section.blocks.size > 0
+    assign card_count = section.blocks.size
+  elsif section.settings.collection != blank
+    assign card_count = section.settings.collection.products_count
+    if card_count > section.settings.limit
+      assign card_count = section.settings.limit
+    endif
+  else
+    assign card_count = 0
+  endif
+  assign cols = section.settings.columns_desktop
+  assign slide = false
+  if section.settings.desktop_layout == 'auto' and card_count > cols
+    assign slide = true
+  endif
+
+  # Holiday offer
+  assign offer = section.settings.offer_style
+  assign keep_pct = 100 | minus: section.settings.offer_percent
+
+  # Codes are applied for the shopper through Shopify's /discount/CODE link, nothing to type
+  assign sale_code = ''
+  if offer == 'sale' and section.settings.code_sale != blank
+    assign sale_code = section.settings.code_sale | strip
+  endif
+  assign sale_code_url = sale_code | url_encode | replace: '+', '%20'
+  assign gift_code_url = section.settings.code_gift | strip | url_encode | replace: '+', '%20'
 -%}
 
 {% style %}
@@ -83,6 +113,14 @@
   }
   #btf-{{ uid }} .btf__add[disabled] { cursor: default; opacity: 1; transform: none; background: var(--btf-btn-bg); color: var(--btf-muted); box-shadow: inset 0 0 0 1px var(--btf-muted); }
   #btf-{{ uid }} .btf__add.is-busy { cursor: progress; }
+  /* Holiday offer under the price */
+  #btf-{{ uid }} .btf__price .btf__now { color: var(--btf-accent); font-weight: 700; }
+  #btf-{{ uid }} .btf__price .btf__or { font-size: 12px; color: var(--btf-muted); }
+  #btf-{{ uid }} .btf__gift { margin: -6px 0 0; font-size: 12px; font-weight: 700; letter-spacing: .04em; color: var(--btf-accent); }
+  #btf-{{ uid }} a.btf__gift { display: inline-flex; align-items: center; gap: 6px; width: fit-content; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 2px; transition: opacity .25s ease; }
+  #btf-{{ uid }} a.btf__gift:hover { opacity: .75; }
+  #btf-{{ uid }} a.btf__gift span { transition: transform .25s ease; }
+  #btf-{{ uid }} a.btf__gift:hover span { transform: translateX(3px); }
   #btf-{{ uid }} .btf__msg { min-height: 1em; font-size: 12px; color: var(--btf-accent); }
   @media (hover: none) {
     #btf-{{ uid }} .btf__add { opacity: 1; transform: none; }
@@ -95,6 +133,32 @@
     #btf-{{ uid }} .btf__media-link { padding-bottom: 40px; box-sizing: border-box; }
   }
   #btf-{{ uid }} .btf__bar { display: none; }
+  #btf-{{ uid }} .btf__arrows { display: none; }
+  {%- if slide -%}
+    /* More products than columns: one row that swipes sideways, with arrows */
+    @media (min-width: 750px) {
+      #btf-{{ uid }} .btf__grid {
+        display: flex; gap: 28px; overflow-x: auto; overscroll-behavior-x: contain;
+        scroll-snap-type: x mandatory; scrollbar-width: none; scroll-behavior: smooth;
+      }
+      #btf-{{ uid }} .btf__grid::-webkit-scrollbar { display: none; }
+      #btf-{{ uid }} .btf__card { flex: 0 0 calc((100% - {{ cols | minus: 1 | times: 28 }}px) / {{ cols }}); min-width: 0; scroll-snap-align: start; }
+      #btf-{{ uid }} .btf__grid.is-dragging { scroll-snap-type: none; scroll-behavior: auto; cursor: grabbing; }
+      #btf-{{ uid }} .btf__grid.is-dragging a { pointer-events: none; }
+      #btf-{{ uid }} .btf__bar { display: block; position: relative; height: 1px; margin-top: -24px; background: {{ section.settings.text_color | color_modify: 'alpha', 0.18 }}; }
+      #btf-{{ uid }} .btf__bar span { position: absolute; top: -0.5px; left: 0; height: 2px; width: 30%; background: var(--btf-text); transition: transform .15s linear; will-change: transform; }
+      #btf-{{ uid }} .btf__arrows { display: flex; gap: 10px; }
+      #btf-{{ uid }} .btf__arrow {
+        appearance: none; -webkit-appearance: none; width: 46px; height: 46px; margin: 0; padding: 0; border-radius: 0; cursor: pointer;
+        display: inline-flex; align-items: center; justify-content: center;
+        background: transparent; color: var(--btf-text); border: 1px solid {{ section.settings.text_color | color_modify: 'alpha', 0.3 }};
+        transition: background .25s ease, color .25s ease, opacity .25s ease;
+      }
+      #btf-{{ uid }} .btf__arrow:hover:not([disabled]) { background: var(--btf-text); color: var(--btf-bg); }
+      #btf-{{ uid }} .btf__arrow[disabled] { opacity: .3; cursor: default; }
+      #btf-{{ uid }} .btf__arrow svg { width: 16px !important; height: 16px !important; display: block; }
+    }
+  {%- endif -%}
   {%- if section.settings.mobile_layout == 'swipe' -%}
     /* Phones: one row of cards that swipe sideways */
     @media (max-width: 749px) {
@@ -107,7 +171,7 @@
       #btf-{{ uid }} .btf__card { flex: 0 0 {{ section.settings.card_width }}%; scroll-snap-align: start; min-width: 0; }
       #btf-{{ uid }} .btf__name { font-size: 16px; }
       #btf-{{ uid }} .btf__bar { display: block; position: relative; height: 1px; margin-top: -12px; background: {{ section.settings.text_color | color_modify: 'alpha', 0.18 }}; }
-      #btf-{{ uid }} .btf__bar span { position: absolute; top: -0.5px; left: 0; height: 2px; width: 30%; background: var(--btf-text); transition: left .15s linear; }
+      #btf-{{ uid }} .btf__bar span { position: absolute; top: -0.5px; left: 0; height: 2px; width: 30%; background: var(--btf-text); transition: transform .15s linear; will-change: transform; }
     }
   {%- endif -%}
   @media (prefers-reduced-motion: reduce) {
@@ -127,6 +191,7 @@
   data-label-add="{{ section.settings.label_add | escape }}"
   data-label-added="{{ section.settings.label_added | escape }}"
   data-label-error="{{ section.settings.label_error | escape }}"
+  data-discount="{{ sale_code | escape }}"
 >
   <div class="btf__wrap">
     <div class="btf__top">
@@ -138,9 +203,21 @@
           <h2 class="btf__heading">{{ section.settings.heading }}</h2>
         {%- endif -%}
       </div>
-      {%- if section.settings.text != blank -%}
-        <p class="btf__intro">{{ section.settings.text }}</p>
-      {%- endif -%}
+      <div class="btf__side" style="display:flex;align-items:flex-end;gap:28px;flex-wrap:wrap;">
+        {%- if section.settings.text != blank -%}
+          <p class="btf__intro">{{ section.settings.text }}</p>
+        {%- endif -%}
+        {%- if slide -%}
+          <div class="btf__arrows">
+            <button type="button" class="btf__arrow" data-dir="-1" aria-label="Previous products" disabled>
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M10 3 5 8l5 5"></path></svg>
+            </button>
+            <button type="button" class="btf__arrow" data-dir="1" aria-label="More products">
+              <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="m6 3 5 5-5 5"></path></svg>
+            </button>
+          </div>
+        {%- endif -%}
+      </div>
     </div>
 
     <ul class="btf__grid" role="list">
@@ -155,7 +232,7 @@
               {%- assign v = p.selected_or_first_available_variant -%}
               {%- assign img_alt = p.featured_image.alt | default: p.title -%}
               <div class="btf__media">
-                <a class="btf__media-link" href="{{ p.url }}" aria-label="{{ p.title | escape }}">
+                <a class="btf__media-link" href="{% if sale_code_url != blank %}/discount/{{ sale_code_url }}?redirect={{ p.url }}{% else %}{{ p.url }}{% endif %}" aria-label="{{ p.title | escape }}">
                   {%- if p.featured_image -%}
                     {{
                       p.featured_image
@@ -184,13 +261,33 @@
                   <span class="btf__swatch" style="background: {{ block.settings.swatch }};"></span><span>{{ label }}</span>
                 </div>
               {%- endif -%}
-              <a class="btf__name" href="{{ p.url }}">{{ p.title }}</a>
-              <div class="btf__price">
-                <span>{{ v.price | money }}</span>
-                {%- if section.settings.show_compare and v.compare_at_price > v.price -%}
-                  <s>{{ v.compare_at_price | money }}</s>
-                {%- endif -%}
-              </div>
+              <a class="btf__name" href="{% if sale_code_url != blank %}/discount/{{ sale_code_url }}?redirect={{ p.url }}{% else %}{{ p.url }}{% endif %}">{{ p.title }}</a>
+  {%- comment -%} Uses: p, v. Shows the holiday offer under the price. {%- endcomment -%}
+  {%- liquid
+    assign gift_dest = section.settings.gift_url | default: p.url
+    if gift_code_url != blank
+      assign gift_href = '/discount/' | append: gift_code_url | append: '?redirect=' | append: gift_dest
+    else
+      assign gift_href = gift_dest
+    endif
+  -%}
+  {%- if offer == 'sale' -%}
+    {%- assign sale_price = v.price | times: keep_pct | divided_by: 100 -%}
+    <div class="btf__price">
+      <s>{{ v.price | money }}</s>
+      <span class="btf__now">{{ sale_price | money }}</span>
+    </div>
+  {%- else -%}
+    <div class="btf__price">
+      <span>{{ v.price | money }}</span>
+      {%- if section.settings.show_compare and v.compare_at_price > v.price -%}
+        <s>{{ v.compare_at_price | money }}</s>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+  {%- if offer != 'none' and section.settings.gift_link != blank -%}
+    <a class="btf__gift" href="{{ gift_href }}">{{ section.settings.gift_link }}<span aria-hidden="true">&rarr;</span></a>
+  {%- endif -%}
               <span class="btf__msg" role="status" aria-live="polite"></span>
             {%- else -%}
               <div class="btf__media">
@@ -215,7 +312,7 @@
           {%- assign img_alt = p.featured_image.alt | default: p.title -%}
           <li class="btf__card">
             <div class="btf__media">
-              <a class="btf__media-link" href="{{ p.url }}" aria-label="{{ p.title | escape }}">
+              <a class="btf__media-link" href="{% if sale_code_url != blank %}/discount/{{ sale_code_url }}?redirect={{ p.url }}{% else %}{{ p.url }}{% endif %}" aria-label="{{ p.title | escape }}">
                 {%- if p.featured_image -%}
                   {{
                     p.featured_image
@@ -239,13 +336,33 @@
                 <button type="button" class="btf__add" disabled>{{ section.settings.label_sold_out }}</button>
               {%- endif -%}
             </div>
-            <a class="btf__name" href="{{ p.url }}">{{ p.title }}</a>
-            <div class="btf__price">
-              <span>{{ v.price | money }}</span>
-              {%- if section.settings.show_compare and v.compare_at_price > v.price -%}
-                <s>{{ v.compare_at_price | money }}</s>
-              {%- endif -%}
-            </div>
+            <a class="btf__name" href="{% if sale_code_url != blank %}/discount/{{ sale_code_url }}?redirect={{ p.url }}{% else %}{{ p.url }}{% endif %}">{{ p.title }}</a>
+  {%- comment -%} Uses: p, v. Shows the holiday offer under the price. {%- endcomment -%}
+  {%- liquid
+    assign gift_dest = section.settings.gift_url | default: p.url
+    if gift_code_url != blank
+      assign gift_href = '/discount/' | append: gift_code_url | append: '?redirect=' | append: gift_dest
+    else
+      assign gift_href = gift_dest
+    endif
+  -%}
+  {%- if offer == 'sale' -%}
+    {%- assign sale_price = v.price | times: keep_pct | divided_by: 100 -%}
+    <div class="btf__price">
+      <s>{{ v.price | money }}</s>
+      <span class="btf__now">{{ sale_price | money }}</span>
+    </div>
+  {%- else -%}
+    <div class="btf__price">
+      <span>{{ v.price | money }}</span>
+      {%- if section.settings.show_compare and v.compare_at_price > v.price -%}
+        <s>{{ v.compare_at_price | money }}</s>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+  {%- if offer != 'none' and section.settings.gift_link != blank -%}
+    <a class="btf__gift" href="{{ gift_href }}">{{ section.settings.gift_link }}<span aria-hidden="true">&rarr;</span></a>
+  {%- endif -%}
             <span class="btf__msg" role="status" aria-live="polite"></span>
           </li>
         {%- endfor -%}
@@ -272,6 +389,40 @@
           window.addEventListener('resize', this.onSwipe);
           this.onSwipe();
         }
+        // Arrows and mouse drag when the row is a slider on desktop
+        this.arrows = this.querySelectorAll('.btf__arrow');
+        if (this.arrows.length && this.grid) this.setupDrag();
+      }
+      step() {
+        var card = this.grid.querySelector('.btf__card');
+        if (!card) return this.grid.clientWidth;
+        var gap = parseFloat(getComputedStyle(this.grid).columnGap) || 0;
+        return card.getBoundingClientRect().width + gap;
+      }
+      setupDrag() {
+        var self = this, g = this.grid, down = false, startX = 0, startLeft = 0, moved = 0;
+        g.addEventListener('pointerdown', function (e) {
+          if (e.pointerType !== 'mouse' || e.button !== 0 || (e.target.closest && e.target.closest('button'))) return;
+          down = true; moved = 0; startX = e.clientX; startLeft = g.scrollLeft;
+        });
+        window.addEventListener('pointermove', function (e) {
+          if (!down) return;
+          var dx = e.clientX - startX;
+          if (Math.abs(dx) > 4 && !g.classList.contains('is-dragging')) g.classList.add('is-dragging');
+          if (g.classList.contains('is-dragging')) { moved = dx; g.scrollLeft = startLeft - dx; }
+        });
+        window.addEventListener('pointerup', function () {
+          if (!down) return;
+          down = false;
+          if (!g.classList.contains('is-dragging')) return;
+          var st = self.step();
+          var target = Math.round((startLeft - moved * 1.4) / st) * st;
+          if (moved < -40) target = Math.max(target, Math.ceil(startLeft / st + 0.01) * st);
+          if (moved > 40) target = Math.min(target, Math.floor(startLeft / st - 0.01) * st);
+          g.classList.remove('is-dragging');
+          g.scrollTo({ left: target, behavior: 'smooth' });
+        });
+        g.addEventListener('dragstart', function (e) { e.preventDefault(); });
       }
       disconnectedCallback() {
         this.removeEventListener('click', this.onClick);
@@ -279,13 +430,44 @@
         window.removeEventListener('resize', this.onSwipe);
       }
       onSwipe() {
+        // At most once per frame while swiping
+        if (this.swRaf) return;
+        var self = this;
+        this.swRaf = requestAnimationFrame(function () { self.swRaf = 0; self.paintBar(); });
+      }
+      paintBar() {
         var g = this.grid;
         var max = g.scrollWidth - g.clientWidth;
         var frac = g.scrollWidth > 0 ? Math.min(1, g.clientWidth / g.scrollWidth) : 1;
-        this.thumb.style.width = frac * 100 + '%';
-        this.thumb.style.left = (max > 0 ? (g.scrollLeft / max) * (1 - frac) * 100 : 0) + '%';
+        if (frac !== this.lastFrac) { this.lastFrac = frac; this.thumb.style.width = frac * 100 + '%'; }
+        // Move with transform (no page re-layout); percent of the line's own width
+        var pos = max > 0 ? (g.scrollLeft / max) * ((1 - frac) / frac) * 100 : 0;
+        this.thumb.style.transform = 'translateX(' + pos + '%)';
+        if (this.arrows && this.arrows.length) {
+          this.arrows[0].disabled = g.scrollLeft <= 2;
+          this.arrows[1].disabled = g.scrollLeft >= max - 2;
+        }
+      }
+      applyDiscount() {
+        // Puts the sale code on the cart automatically, so it shows at checkout with nothing to type
+        var code = this.dataset.discount;
+        if (!code) return Promise.resolve();
+        var enc = encodeURIComponent(code);
+        return Promise.all([
+          fetch('/cart/update.js', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ discount: code }),
+          }).catch(function () {}),
+          fetch('/discount/' + enc + '?redirect=%2Fcart.js', { credentials: 'same-origin' }).catch(function () {}),
+        ]);
       }
       onClick(e) {
+        var arrow = e.target.closest ? e.target.closest('.btf__arrow') : null;
+        if (arrow && this.grid) {
+          this.grid.scrollBy({ left: Number(arrow.dataset.dir) * this.step(), behavior: 'smooth' });
+          return;
+        }
         var btn = e.target.closest ? e.target.closest('.btf__add') : null;
         if (!btn || btn.disabled || !btn.dataset.variantId || btn.classList.contains('is-busy')) return;
         e.preventDefault();
@@ -316,8 +498,14 @@
             });
           })
           .then(function (res) {
+            if (!res.ok) {
+              btn.classList.remove('is-busy');
+              throw new Error((res.data && (res.data.description || res.data.message)) || '');
+            }
+            return self.applyDiscount().then(function () { return res; });
+          })
+          .then(function (res) {
             btn.classList.remove('is-busy');
-            if (!res.ok) throw new Error((res.data && (res.data.description || res.data.message)) || '');
             if (self.dataset.afterAdd === 'cart') {
               window.location.href = self.dataset.cartUrl || '/cart';
               return;
@@ -375,80 +563,337 @@
   "class": "section-bt-gift-finishes",
   "tag": "section",
   "settings": [
-    { "type": "header", "content": "Content" },
-    { "type": "text", "id": "eyebrow", "label": "Small label", "default": "The finishes" },
-    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Choose the one they’ll remember." },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Small label",
+      "default": "The finishes"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Choose the one they’ll remember."
+    },
     {
       "type": "textarea",
       "id": "text",
       "label": "Text",
       "default": "Eight finishes of the Bentley 6-in-1 Stroller/Trike, from Onyx Black to the Mulliner collection."
     },
-    { "type": "header", "content": "Products" },
+    {
+      "type": "header",
+      "content": "Products"
+    },
     {
       "type": "paragraph",
       "content": "Add a Product block for each finish. If there are no Product blocks, the grid uses the collection below."
     },
-    { "type": "collection", "id": "collection", "label": "Collection (optional)" },
-    { "type": "range", "id": "limit", "label": "Products from collection", "min": 2, "max": 16, "step": 1, "default": 8 },
-    { "type": "checkbox", "id": "show_compare", "label": "Show compare-at price", "default": false },
-    { "type": "header", "content": "Quick add" },
-    { "type": "text", "id": "label_add", "label": "Button label", "default": "Quick add" },
-    { "type": "text", "id": "label_added", "label": "After adding", "default": "Added to cart" },
-    { "type": "text", "id": "label_sold_out", "label": "Sold out label", "default": "Sold out" },
-    { "type": "text", "id": "label_error", "label": "Error message", "default": "Sorry, that couldn’t be added. Please try again." },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection (optional)"
+    },
+    {
+      "type": "range",
+      "id": "limit",
+      "label": "Products from collection",
+      "min": 2,
+      "max": 16,
+      "step": 1,
+      "default": 8
+    },
+    {
+      "type": "checkbox",
+      "id": "show_compare",
+      "label": "Show compare-at price",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Holiday offer"
+    },
+    {
+      "type": "select",
+      "id": "offer_style",
+      "label": "Offer on each card",
+      "options": [
+        {
+          "value": "sale",
+          "label": "Sale price + free car link"
+        },
+        {
+          "value": "gift",
+          "label": "Regular price + free car link"
+        },
+        {
+          "value": "none",
+          "label": "No offer"
+        }
+      ],
+      "default": "sale"
+    },
+    {
+      "type": "range",
+      "id": "offer_percent",
+      "label": "Percent off",
+      "min": 5,
+      "max": 70,
+      "step": 5,
+      "unit": "%",
+      "default": 30,
+      "info": "The sale price is worked out from each product's price. The discount itself still needs to be set up in Shopify."
+    },
+    {
+      "type": "text",
+      "id": "code_sale",
+      "label": "Sale code (applied automatically)",
+      "default": "XMAS26",
+      "info": "Added to the cart for the shopper when they quick add or open a product. Must match a discount set up in Shopify."
+    },
+    {
+      "type": "header",
+      "content": "Free car offer"
+    },
+    {
+      "type": "text",
+      "id": "gift_link",
+      "label": "Link text",
+      "default": "Or get a free Ride-On Car",
+      "info": "Shown under the price. Leave empty to hide it."
+    },
+    {
+      "type": "url",
+      "id": "gift_url",
+      "label": "Free car page",
+      "info": "Where the link goes. Leave empty to go to that card's product page."
+    },
+    {
+      "type": "text",
+      "id": "code_gift",
+      "label": "Free car code (applied automatically)",
+      "default": "HIDDENSALE BOGO",
+      "info": "Applied when the shopper clicks the link, replacing the sale code."
+    },
+    {
+      "type": "header",
+      "content": "Quick add"
+    },
+    {
+      "type": "text",
+      "id": "label_add",
+      "label": "Button label",
+      "default": "Quick add"
+    },
+    {
+      "type": "text",
+      "id": "label_added",
+      "label": "After adding",
+      "default": "Added to cart"
+    },
+    {
+      "type": "text",
+      "id": "label_sold_out",
+      "label": "Sold out label",
+      "default": "Sold out"
+    },
+    {
+      "type": "text",
+      "id": "label_error",
+      "label": "Error message",
+      "default": "Sorry, that couldn’t be added. Please try again."
+    },
     {
       "type": "select",
       "id": "after_add",
       "label": "After adding to cart",
       "options": [
-        { "value": "stay", "label": "Stay on the page" },
-        { "value": "cart", "label": "Go to the cart page" }
+        {
+          "value": "stay",
+          "label": "Stay on the page"
+        },
+        {
+          "value": "cart",
+          "label": "Go to the cart page"
+        }
       ],
       "default": "stay"
     },
-    { "type": "header", "content": "Layout" },
-    { "type": "range", "id": "columns_desktop", "label": "Columns on desktop", "min": 2, "max": 5, "step": 1, "default": 4 },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "select",
+      "id": "desktop_layout",
+      "label": "Layout on desktop",
+      "options": [
+        {
+          "value": "auto",
+          "label": "Swipe when there are more than fit"
+        },
+        {
+          "value": "grid",
+          "label": "Grid (stack in rows)"
+        }
+      ],
+      "default": "auto"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "Cards across on desktop",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 4
+    },
     {
       "type": "select",
       "id": "columns_mobile",
       "label": "Columns on phones (grid layout)",
       "options": [
-        { "value": "1", "label": "1" },
-        { "value": "2", "label": "2" }
+        {
+          "value": "1",
+          "label": "1"
+        },
+        {
+          "value": "2",
+          "label": "2"
+        }
       ],
       "default": "2"
     },
     {
-      "type": "select", "id": "mobile_layout", "label": "Layout on phones",
+      "type": "select",
+      "id": "mobile_layout",
+      "label": "Layout on phones",
       "options": [
-        { "value": "swipe", "label": "Swipeable cards" },
-        { "value": "grid", "label": "Grid" }
+        {
+          "value": "swipe",
+          "label": "Swipeable cards"
+        },
+        {
+          "value": "grid",
+          "label": "Grid"
+        }
       ],
       "default": "swipe"
     },
-    { "type": "range", "id": "card_width", "label": "Card width on phones", "min": 50, "max": 90, "step": 2, "unit": "%", "default": 72, "info": "For swipeable cards. A smaller width shows more of the next card." },
-    { "type": "range", "id": "pad_top", "label": "Top padding", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 120 },
-    { "type": "range", "id": "pad_bottom", "label": "Bottom padding", "min": 0, "max": 200, "step": 4, "unit": "px", "default": 120 },
-    { "type": "header", "content": "Colours" },
-    { "type": "color", "id": "bg", "label": "Background", "default": "#f8f4ef" },
-    { "type": "color", "id": "text_color", "label": "Text", "default": "#1a1a1a" },
-    { "type": "color", "id": "accent", "label": "Accent", "default": "#a83f2f" },
-    { "type": "color", "id": "card_bg", "label": "Image background", "default": "#efe8df" },
-    { "type": "color", "id": "button_bg", "label": "Button background", "default": "#f8f4ef" },
-    { "type": "color", "id": "button_added_bg", "label": "Button hover / added", "default": "#1a1a1a" },
-    { "type": "header", "content": "Fonts" },
-    { "type": "font_picker", "id": "heading_font", "label": "Headings", "default": "playfair_display_n4" },
-    { "type": "font_picker", "id": "body_font", "label": "Body text", "default": "poppins_n4" }
+    {
+      "type": "range",
+      "id": "card_width",
+      "label": "Card width on phones",
+      "min": 50,
+      "max": 90,
+      "step": 2,
+      "unit": "%",
+      "default": 72,
+      "info": "For swipeable cards. A smaller width shows more of the next card."
+    },
+    {
+      "type": "range",
+      "id": "pad_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 120
+    },
+    {
+      "type": "range",
+      "id": "pad_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 200,
+      "step": 4,
+      "unit": "px",
+      "default": 120
+    },
+    {
+      "type": "header",
+      "content": "Colours"
+    },
+    {
+      "type": "color",
+      "id": "bg",
+      "label": "Background",
+      "default": "#f8f4ef"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "color",
+      "id": "accent",
+      "label": "Accent",
+      "default": "#a83f2f"
+    },
+    {
+      "type": "color",
+      "id": "card_bg",
+      "label": "Image background",
+      "default": "#efe8df"
+    },
+    {
+      "type": "color",
+      "id": "button_bg",
+      "label": "Button background",
+      "default": "#f8f4ef"
+    },
+    {
+      "type": "color",
+      "id": "button_added_bg",
+      "label": "Button hover / added",
+      "default": "#1a1a1a"
+    },
+    {
+      "type": "header",
+      "content": "Fonts"
+    },
+    {
+      "type": "font_picker",
+      "id": "heading_font",
+      "label": "Headings",
+      "default": "playfair_display_n4"
+    },
+    {
+      "type": "font_picker",
+      "id": "body_font",
+      "label": "Body text",
+      "default": "poppins_n4"
+    }
   ],
   "blocks": [
     {
       "type": "product",
       "name": "Product",
       "settings": [
-        { "type": "product", "id": "product", "label": "Product" },
-        { "type": "text", "id": "label", "label": "Finish name", "default": "Onyx Black" },
-        { "type": "color", "id": "swatch", "label": "Swatch colour", "default": "#141414" }
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Finish name",
+          "default": "Onyx Black"
+        },
+        {
+          "type": "color",
+          "id": "swatch",
+          "label": "Swatch colour",
+          "default": "#141414"
+        }
       ]
     }
   ],
@@ -456,14 +901,62 @@
     {
       "name": "BT Gift Finishes",
       "blocks": [
-        { "type": "product", "settings": { "label": "Onyx Black", "swatch": "#141414" } },
-        { "type": "product", "settings": { "label": "Mulliner Gold", "swatch": "#c6a15b" } },
-        { "type": "product", "settings": { "label": "Celeste", "swatch": "#9ec5d8" } },
-        { "type": "product", "settings": { "label": "Dragon Red", "swatch": "#a8262b" } },
-        { "type": "product", "settings": { "label": "Mandarin", "swatch": "#d9792b" } },
-        { "type": "product", "settings": { "label": "Cool Stone", "swatch": "#c9c3bb" } },
-        { "type": "product", "settings": { "label": "Jetstream Blue", "swatch": "#2a4d8f" } },
-        { "type": "product", "settings": { "label": "Fuchsia Pink", "swatch": "#d14f8a" } }
+        {
+          "type": "product",
+          "settings": {
+            "label": "Onyx Black",
+            "swatch": "#141414"
+          }
+        },
+        {
+          "type": "product",
+          "settings": {
+            "label": "Mulliner Gold",
+            "swatch": "#c6a15b"
+          }
+        },
+        {
+          "type": "product",
+          "settings": {
+            "label": "Celeste",
+            "swatch": "#9ec5d8"
+          }
+        },
+        {
+          "type": "product",
+          "settings": {
+            "label": "Dragon Red",
+            "swatch": "#a8262b"
+          }
+        },
+        {
+          "type": "product",
+          "settings": {
+            "label": "Mandarin",
+            "swatch": "#d9792b"
+          }
+        },
+        {
+          "type": "product",
+          "settings": {
+            "label": "Cool Stone",
+            "swatch": "#c9c3bb"
+          }
+        },
+        {
+          "type": "product",
+          "settings": {
+            "label": "Jetstream Blue",
+            "swatch": "#2a4d8f"
+          }
+        },
+        {
+          "type": "product",
+          "settings": {
+            "label": "Fuchsia Pink",
+            "swatch": "#d14f8a"
+          }
+        }
       ]
     }
   ]
