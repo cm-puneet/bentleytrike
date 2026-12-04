@@ -54,6 +54,12 @@
     .bthp-hero[data-vpm="middle"] .bthp-hero__scrim::before{opacity:1;top:22%;height:56%;background:radial-gradient(ellipse 90% 60% at 50% 50%,rgba(0,0,0,calc(var(--bthp-ts,0) * .8)) 0%,rgba(0,0,0,0) 100%)}
   }
   .bthp-hero__in{position:absolute;left:0;right:0;bottom:0;padding:0 clamp(20px,4.4vw,64px) clamp(36px,6vh,64px);max-width:1440px;margin:0 auto;box-sizing:border-box}
+  /* Small line above the heading (eyebrow) */
+  .bthp-hero__brow{display:flex;align-items:center;gap:14px;margin:0 0 clamp(14px,2vh,22px);font-family:var(--text-font-family,Poppins,sans-serif);font-size:var(--bthp-bs-d,11px);font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--bthp-sand);opacity:0;animation:bthpUp 1s ease 2.95s forwards}
+  .bthp-hero.is-plain .bthp-hero__brow{animation-delay:.05s}
+  .bthp-hero.is-done .bthp-hero__brow{animation:none;opacity:1}
+  .bthp-hero__brow::before{content:"";flex:none;width:3.3em;height:1px;background:currentColor;opacity:.8}
+  .bthp-hero[data-brl="false"] .bthp-hero__brow::before{display:none}
   .bthp-hero__h{margin:0 0 clamp(28px,4vh,44px);max-width:var(--bthp-hw,50%);font-family:var(--heading-font-family,"Playfair Display",serif);font-weight:400;font-size:calc(clamp(52px,6.4vw,112px) * var(--bthp-hs, 1));line-height:.9;letter-spacing:-.02em;color:var(--bthp-text)}
   .bthp-hero__ln{display:block;overflow:hidden;padding:0 .08em .24em;margin:0 -.08em -.24em}
   .bthp-hero__ln>span{display:block;transform:translate3d(0,160%,0);animation:bthpLn 1.3s cubic-bezier(.2,.7,.2,1) 3s forwards}
@@ -86,6 +92,8 @@
   @media (min-width:750px){
     .bthp-hero[data-al="center"] .bthp-hero__h{text-align:center;margin-left:auto;margin-right:auto}
     .bthp-hero[data-al="right"] .bthp-hero__h{text-align:right;margin-left:auto}
+    .bthp-hero[data-al="center"] .bthp-hero__brow{justify-content:center}
+    .bthp-hero[data-al="right"] .bthp-hero__brow{justify-content:flex-end}
     .bthp-hero[data-al="center"] .bthp-hero__lede{text-align:center;margin-left:auto;margin-right:auto}
     .bthp-hero[data-al="right"] .bthp-hero__lede{text-align:right;margin-left:auto}
     .bthp-hero[data-al="center"] .bthp-hero__foot,.bthp-hero[data-al="right"] .bthp-hero__foot{display:flex;flex-direction:column;gap:22px}
@@ -161,15 +169,18 @@
     .bthp-hero[data-vpd="middle"][data-btnd="beside"] .bthp-hero__in{display:grid;align-content:center}
     .bthp-hero[data-vpd="top"][data-btnd="beside"] .bthp-hero__in{display:grid;align-content:start}
     /* Bottom right + text at the top or middle: the text moves, the buttons stay in the bottom-right corner */
-    .bthp-hero[data-vpd="top"][data-al="left"][data-btnd="right"] .bthp-hero__in:has(.bthp-hero__foot--solo),.bthp-hero[data-vpd="middle"][data-al="left"][data-btnd="right"] .bthp-hero__in:has(.bthp-hero__foot--solo){align-content:stretch;grid-template-rows:auto auto auto 1fr}
-    .bthp-hero[data-vpd="middle"][data-al="left"][data-btnd="right"] .bthp-hero__in:has(.bthp-hero__foot--solo){grid-template-rows:1fr auto auto auto 1fr}
-    .bthp-hero[data-vpd="middle"][data-al="left"][data-btnd="right"] .bthp-hero__in:has(.bthp-hero__foot--solo) .bthp-hero__h{grid-row:2}
-    .bthp-hero[data-vpd="middle"][data-al="left"][data-btnd="right"] .bthp-hero__in:has(.bthp-hero__foot--solo) .bthp-hero__lede{grid-row:3}
-    .bthp-hero[data-vpd="middle"][data-al="left"][data-btnd="right"] .bthp-hero__in:has(.bthp-hero__foot--solo) .bthp-hero__sub{grid-row:4}
+    .bthp-hero[data-vpd="top"][data-al="left"][data-btnd="right"] .bthp-hero__in:has(.bthp-hero__foot--solo),.bthp-hero[data-vpd="middle"][data-al="left"][data-btnd="right"] .bthp-hero__in:has(.bthp-hero__foot--solo){align-content:stretch;grid-template-rows:auto auto auto auto 1fr}
+    .bthp-hero[data-vpd="middle"][data-al="left"][data-btnd="right"] .bthp-hero__in:has(.bthp-hero__foot--solo){grid-template-rows:1fr auto auto auto auto 1fr}
+    .bthp-hero[data-vpd="middle"][data-al="left"][data-btnd="right"] .bthp-hero__in:has(.bthp-hero__foot--solo) .bthp-hero__brow{grid-row:2}
+    .bthp-hero[data-vpd="middle"][data-al="left"][data-btnd="right"] .bthp-hero__in:has(.bthp-hero__foot--solo) .bthp-hero__h{grid-row:3}
+    .bthp-hero[data-vpd="middle"][data-al="left"][data-btnd="right"] .bthp-hero__in:has(.bthp-hero__foot--solo) .bthp-hero__lede{grid-row:4}
+    .bthp-hero[data-vpd="middle"][data-al="left"][data-btnd="right"] .bthp-hero__in:has(.bthp-hero__foot--solo) .bthp-hero__sub{grid-row:5}
     .bthp-hero[data-vpd="top"][data-al="left"][data-btnd="right"] .bthp-hero__in:has(.bthp-hero__foot--solo) .bthp-hero__ctas,.bthp-hero[data-vpd="middle"][data-al="left"][data-btnd="right"] .bthp-hero__in:has(.bthp-hero__foot--solo) .bthp-hero__ctas{grid-row:1 / -1;align-self:end}
     /* Same idea when there are small details: heading up top, the line, details and buttons stay at the bottom */
     .bthp-hero[data-vpd="top"][data-btnd="right"] .bthp-hero__foot:not(.bthp-hero__foot--solo),.bthp-hero[data-vpd="middle"][data-btnd="right"] .bthp-hero__foot:not(.bthp-hero__foot--solo){margin-top:auto}
     .bthp-hero[data-vpd="middle"][data-btnd="right"] .bthp-hero__in:has(.bthp-hero__foot:not(.bthp-hero__foot--solo)) .bthp-hero__h{margin-top:auto}
+    .bthp-hero[data-vpd="middle"][data-btnd="right"] .bthp-hero__in:has(.bthp-hero__foot:not(.bthp-hero__foot--solo)) .bthp-hero__brow{margin-top:auto}
+    .bthp-hero[data-vpd="middle"][data-btnd="right"] .bthp-hero__in:has(.bthp-hero__foot:not(.bthp-hero__foot--solo)) .bthp-hero__brow+.bthp-hero__h{margin-top:0}
   }
   @media (max-width:749px){
     .bthp-hero{height:var(--bthp-hmv,92vh);height:var(--bthp-hm,92svh);min-height:340px}
@@ -179,6 +190,9 @@
     .bthp-hero__in{padding:0 20px 36px}
     .bthp-hero__h{max-width:none}
     .bthp-hero__h{font-size:calc(48px * var(--bthp-hs, 1));margin-bottom:22px}
+    .bthp-hero__brow{font-size:var(--bthp-bs-m,10px);letter-spacing:.24em;margin-bottom:12px}
+    .bthp-hero[data-alm="center"] .bthp-hero__brow{justify-content:center}
+    .bthp-hero[data-alm="right"] .bthp-hero__brow{justify-content:flex-end}
     .bthp-hero__lede{max-width:none;margin:-10px 0 18px;font-size:15px}
     .bthp-hero__foot{grid-template-columns:minmax(0,1fr);gap:16px;padding-top:18px}
     .bthp-hero__meta{gap:6px 16px}
@@ -206,11 +220,12 @@
     /* Buttons at the bottom: the text under the heading (and details/description) travels down with them */
     .bthp-hero[data-btnm="bottom"] .bthp-hero__h+.bthp-hero__lede,.bthp-hero[data-btnm="bottom"] .bthp-hero__h+.bthp-hero__foot>.bthp-hero__meta:first-child,.bthp-hero[data-btnm="bottom"] .bthp-hero__h+.bthp-hero__foot>div:first-child:not(.bthp-hero__meta)>:first-child{margin-top:auto}
     .bthp-hero[data-btnm="bottom"] .bthp-hero__lede{margin-top:auto;margin-bottom:12px}
-    .bthp-hero[data-btnm="bottom"][data-vpm="middle"] .bthp-hero__h{margin-top:auto}
+    .bthp-hero[data-btnm="bottom"][data-vpm="middle"] .bthp-hero__h,.bthp-hero[data-btnm="bottom"][data-vpm="middle"] .bthp-hero__brow{margin-top:auto}
+    .bthp-hero[data-btnm="bottom"][data-vpm="middle"] .bthp-hero__brow+.bthp-hero__h{margin-top:0}
   }
   @media (prefers-reduced-motion:reduce){
     .bthp-intro{display:none}
-    .bthp-hero__photo,.bthp-hero__ln>span,.bthp-hero__foot,.bthp-hero__lede,.bthp-hero__meta,.bthp-hero__sub,.bthp-hero__ctas{animation:none;transform:none;opacity:1}
+    .bthp-hero__photo,.bthp-hero__ln>span,.bthp-hero__foot,.bthp-hero__lede,.bthp-hero__brow,.bthp-hero__meta,.bthp-hero__sub,.bthp-hero__ctas{animation:none;transform:none;opacity:1}
   }
 </style>
 
@@ -218,7 +233,7 @@
   class="bthp-hero{% if s.show_intro %} is-intro{% else %} is-plain{% endif %}"
   data-bthp-hero
   data-once="true"
-  data-metam="{% if s.meta_mobile == false %}false{% else %}true{% endif %}"
+  data-metam="true"
   data-parallax="{% if s.parallax == false %}false{% else %}true{% endif %}"
   data-al="{{ s.align }}"
   data-alm="{{ s.align_mobile }}"
@@ -228,7 +243,7 @@
   data-vpm="{{ lm | split: '-' | first }}"
   data-btnm="{% if lm contains '-buttons' %}bottom{% else %}with{% endif %}"
   {% if s.allow_transparent_header %}data-transparent allow-transparent-header{% endif %}
-  style="--bthp-ts: {{ s.text_shade | default: 0 | divided_by: 100.0 }}; --bthp-hm: {{ s.height_mobile | default: 92 }}svh; --bthp-hmv: {{ s.height_mobile | default: 92 }}vh; --bthp-text: {{ s.text_color }}; --bthp-sand: {{ s.accent_color }}; --bthp-btn-bg: {{ s.button_bg }}; --bthp-btn-text: {{ s.button_text }}; --bthp-ov: {{ s.overlay | divided_by: 100.0 }}; --bthp-intro-bg: {{ s.intro_bg }}; --bthp-intro-text: {{ s.intro_text }};{% if s.height == 'large' %} --bthp-h: 86vh;{% endif %} --bthp-hw: {{ s.heading_width }}%; --bthp-hs-d: {{ section.settings.heading_size | divided_by: 100.0 }}; --bthp-hs-m: {{ section.settings.heading_size_mobile | divided_by: 100.0 }};"
+  style="--bthp-bs-d: {{ s.brow_size | default: 11 }}px; --bthp-bs-m: {{ s.brow_size_mobile | default: 10 }}px; --bthp-ts: {{ s.text_shade | default: 0 | divided_by: 100.0 }}; --bthp-hm: {{ s.height_mobile | default: 92 }}svh; --bthp-hmv: {{ s.height_mobile | default: 92 }}vh; --bthp-text: {{ s.text_color }}; --bthp-sand: {{ s.accent_color }}; --bthp-btn-bg: {{ s.button_bg }}; --bthp-btn-text: {{ s.button_text }}; --bthp-ov: {{ s.overlay | divided_by: 100.0 }}; --bthp-intro-bg: #1a1a1a; --bthp-intro-text: #f8f4ef;{% if s.height == 'large' %} --bthp-h: 86vh;{% endif %} --bthp-hw: {{ s.heading_width }}%; --bthp-hs-d: {{ section.settings.heading_size | divided_by: 100.0 }}; --bthp-hs-m: {{ section.settings.heading_size_mobile | divided_by: 100.0 }};"
 >
   {%- if s.show_intro -%}
     <div class="bthp-intro" aria-hidden="true">
@@ -297,6 +312,7 @@
   {%- if s.text_shade > 0 -%}<div class="bthp-hero__scrim"></div>{%- endif -%}
 
   <div class="bthp-hero__in">
+    {%- if s.eyebrow != blank -%}<p class="bthp-hero__brow">{{ s.eyebrow }}</p>{%- endif -%}
     <h1 class="bthp-hero__h">
       <span class="bthp-hero__ln"><span>{{ s.heading_1 }}</span></span>
       {%- if s.heading_2 != blank -%}
@@ -426,13 +442,15 @@
     { "type": "select", "id": "buttons_desktop", "label": "Button position (desktop)", "default": "auto", "options": [{ "value": "auto", "label": "Automatic" }, { "value": "under", "label": "Under the text" }, { "value": "right", "label": "Bottom right" }, { "value": "beside", "label": "Right, beside the heading" }], "info": "Automatic: bottom right when there are small details, under the text when there are none." },
     { "type": "select", "id": "vpos_desktop", "label": "Text height (desktop)", "default": "bottom", "options": [{ "value": "bottom", "label": "Bottom" }, { "value": "middle", "label": "Middle" }, { "value": "top", "label": "Top" }] },
     { "type": "select", "id": "layout_mobile", "label": "Text and buttons (phone)", "default": "bottom", "options": [{ "value": "bottom", "label": "All at the bottom" }, { "value": "middle", "label": "All in the middle" }, { "value": "top", "label": "All at the top" }, { "value": "middle-buttons", "label": "Text in the middle, buttons at the bottom" }, { "value": "top-buttons", "label": "Text at the top, buttons at the bottom" }] },
+    { "type": "text", "id": "eyebrow", "label": "Small line above heading", "info": "Optional, e.g. HOLIDAY SALE. Shows in the accent colour with a short line before it." },
+    { "type": "range", "id": "brow_size", "label": "Small line size (desktop)", "min": 8, "max": 24, "step": 1, "unit": "px", "default": 11 },
+    { "type": "range", "id": "brow_size_mobile", "label": "Small line size (phone)", "min": 8, "max": 20, "step": 1, "unit": "px", "default": 10 },
     { "type": "text", "id": "heading_1", "label": "Heading line 1", "default": "Extraordinary journeys" },
     { "type": "text", "id": "heading_2", "label": "Heading line 2 (italic)", "default": "start young." },
     { "type": "textarea", "id": "subheading", "label": "Text under heading", "info": "Optional. Sits between the heading and the thin line." },
     { "type": "text", "id": "meta_1", "label": "Small detail 1", "default": "The Bentley 6-in-1 Stroller Trike" },
     { "type": "text", "id": "meta_2", "label": "Small detail 2", "default": "Officially licensed by Bentley Motors" },
     { "type": "text", "id": "meta_3", "label": "Small detail 3", "default": "From 6 months" },
-    { "type": "checkbox", "id": "meta_mobile", "label": "Show small details on phone", "default": true },
     { "type": "textarea", "id": "text", "label": "Description", "default": "A stroller you steer today, a trike that's entirely theirs tomorrow — finished in the colours of the cars from Crewe." },
     { "type": "text", "id": "button_1_label", "label": "Button 1 label", "default": "Shop the Trike" },
     { "type": "url", "id": "button_1_link", "label": "Button 1 link", "info": "Leave empty to scroll to the Trike buy box." },
@@ -445,9 +463,8 @@
     { "type": "color", "id": "text_color", "label": "Text", "default": "#ffffff" },
     { "type": "color", "id": "accent_color", "label": "Accent (sand)", "default": "#d9d0c5" },
     { "type": "color", "id": "button_bg", "label": "Button background", "default": "#ffffff" },
-    { "type": "color", "id": "button_text", "label": "Button text", "default": "#1a1a1a" },
-    { "type": "color", "id": "intro_bg", "label": "Reveal background", "default": "#1a1a1a" },
-    { "type": "color", "id": "intro_text", "label": "Reveal wordmark", "default": "#f8f4ef" }
+    { "type": "color", "id": "button_text", "label": "Button text", "default": "#1a1a1a" }
+
   ],
   "presets": [{ "name": "BT Hero + reveal" }]
 }
