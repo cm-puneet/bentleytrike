@@ -65,7 +65,9 @@
     padding: 12px clamp(20px, 6vw, 144px);
     display: flex; align-items: center; gap: 24px;
   }
-  #bts-{{ uid }} .bts__item { display: flex; align-items: center; gap: 16px; min-width: 0; flex: 1 1 auto; }
+  /* Name + price keep their full width; the colour circles take what's left and scroll if there are many */
+  #bts-{{ uid }} .bts__item { display: flex; align-items: center; gap: 16px; min-width: 0; flex: 0 0 auto; max-width: 46%; }
+  #bts-{{ uid }} .bts__price { flex-wrap: nowrap; white-space: nowrap; }
   #bts-{{ uid }} .bts__thumb {
     flex: none; width: 56px; height: 56px; background: {{ section.settings.thumb_bg }}; overflow: hidden;
     display: flex; align-items: center; justify-content: center;
@@ -79,10 +81,23 @@
   }
   #bts-{{ uid }} .bts__price { display: flex; gap: 8px; align-items: baseline; font-size: 13px; color: var(--bts-muted); }
   #bts-{{ uid }} .bts__price s { font-size: 12px; }
-  #bts-{{ uid }} .bts__swatches {
-    display: flex; align-items: center; gap: 8px; flex: 0 1 auto; min-width: 0;
-    overflow-x: auto; scrollbar-width: none; padding: 4px 2px;
+  /* Holiday offer */
+  #bts-{{ uid }} .bts__price .bts__price-now.is-sale { color: var(--bts-btn); font-weight: 700; }
+  #bts-{{ uid }} .bts__gift {
+    display: inline-flex; align-items: center; gap: 5px; white-space: nowrap;
+    font-size: 12px; font-weight: 700; color: var(--bts-btn); text-decoration: none;
+    border-bottom: 1px solid currentColor; padding-bottom: 1px; transition: opacity .2s ease;
   }
+  #bts-{{ uid }} .bts__gift:hover { opacity: .75; }
+  #bts-{{ uid }} .bts__gift-short { display: none; }
+  #bts-{{ uid }} .bts__swatches {
+    display: flex; align-items: center; gap: 8px; flex: 1 1 0; min-width: 0; margin-left: auto;
+    overflow-x: auto; scrollbar-width: none; padding: 4px 28px 4px 2px; overscroll-behavior-x: contain;
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 44px), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 44px), transparent);
+  }
+  #bts-{{ uid }} .bts__swatches.is-end { -webkit-mask-image: none; mask-image: none; padding-right: 2px; }
+  #bts-{{ uid }} .bts__swatches > :first-child { margin-left: auto; }
   #bts-{{ uid }} .bts__swatches::-webkit-scrollbar { display: none; }
   #bts-{{ uid }} .bts__sw {
     flex: none; position: relative; width: 34px; height: 34px; border-radius: 50%; padding: 0; margin: 0;
@@ -122,15 +137,34 @@
   @media (max-width: 749px) {
     #bts-{{ uid }} .bts__inner { flex-wrap: wrap; padding: 10px 14px calc(10px + env(safe-area-inset-bottom)); gap: 10px 12px; }
     #bts-{{ uid }} .bts__item { flex: 1 1 0; gap: 10px; }
+    #bts-{{ uid }} .bts__price { flex-wrap: wrap; white-space: normal; }
     #bts-{{ uid }} .bts__thumb { width: 44px; height: 44px; }
-    #bts-{{ uid }} .bts__title { font-size: 15px; }
-    #bts-{{ uid }} .bts__price { font-size: 12px; }
-    #bts-{{ uid }} .bts__btn { min-height: 46px; padding: 0 18px !important; font-size: 11px; letter-spacing: .16em; }
-    #bts-{{ uid }} .bts__swatches { order: 3; flex: 1 0 100%; gap: 6px; padding: 2px; }
-    #bts-{{ uid }} .bts__sw { width: 30px; height: 30px; }
+    /* Phones: colour name only, shorter free car link, smaller swatches that scroll with a soft edge */
+    #bts-{{ uid }} .bts__title { font-size: 16px; }
+    #bts-{{ uid }} .bts__title-name { display: none; }
+    #bts-{{ uid }} .bts__price { font-size: 12px; flex-wrap: wrap; gap: 2px 6px; }
+    #bts-{{ uid }} .bts__gift { font-size: 11px; white-space: nowrap; }
+    #bts-{{ uid }} .bts__gift-long { display: none; }
+    #bts-{{ uid }} .bts__gift-short { display: inline; }
+    #bts-{{ uid }} .bts__btn { min-height: 46px; padding: 0 14px !important; font-size: 10px; letter-spacing: .14em; }
+    #bts-{{ uid }} .bts__swatches {
+      order: 3; flex: 1 0 100%; gap: 6px; padding: 2px 24px 2px 2px; margin-left: 0;
+      -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent);
+      mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent);
+    }
+    #bts-{{ uid }} .bts__swatches > :first-child { margin-left: 0; }
+    #bts-{{ uid }} .bts__item { max-width: none; }
+    #bts-{{ uid }} .bts__sw { width: 28px; height: 28px; }
     {%- unless section.settings.swatches_mobile -%}
       #bts-{{ uid }} .bts__swatches { display: none; }
     {%- endunless -%}
+  }
+  @media (max-width: 359px) {
+    #bts-{{ uid }} .bts__inner { padding-left: 10px; padding-right: 10px; gap: 8px 8px; }
+    #bts-{{ uid }} .bts__item { gap: 8px; }
+    #bts-{{ uid }} .bts__thumb { width: 38px; height: 38px; }
+    #bts-{{ uid }} .bts__gift { font-size: 10px; gap: 3px; }
+    #bts-{{ uid }} .bts__btn { padding: 0 10px !important; font-size: 9px; letter-spacing: .1em; }
   }
   @media (prefers-reduced-motion: reduce) {
     #bts-{{ uid }}, #bts-{{ uid }}.is-shown { transition: none; }
@@ -170,6 +204,11 @@
   data-label-sold-out="{{ section.settings.label_sold_out | escape }}"
   data-label-error="{{ section.settings.label_error | escape }}"
   data-money-format="{{ shop.money_format | escape }}"
+  data-offer="{{ section.settings.offer_style }}"
+  data-offer-keep="{{ 100 | minus: section.settings.offer_percent }}"
+  data-discount="{% if section.settings.offer_style == 'sale' %}{{ section.settings.code_sale | strip | escape }}{% endif %}"
+  data-gift-code="{{ section.settings.code_gift | strip | escape }}"
+  data-gift-url="{{ section.settings.gift_url }}"
 >
   <div class="bts__inner">
     <div class="bts__item">
@@ -189,7 +228,16 @@
       </div>
       <div class="bts__info">
         <p class="bts__title">{{ display_name | default: 'Choose a product' }}</p>
-        <div class="bts__price"><span class="bts__price-now"></span><s class="bts__price-was"></s></div>
+        <div class="bts__price">
+          {%- if section.settings.offer_style == 'sale' -%}
+            <s class="bts__price-was"></s><span class="bts__price-now is-sale"></span>
+          {%- else -%}
+            <span class="bts__price-now"></span><s class="bts__price-was"></s>
+          {%- endif -%}
+          {%- if section.settings.offer_style != 'none' and section.settings.gift_link != blank -%}
+            <a class="bts__gift" href="{{ section.settings.gift_url | default: '#' }}"><span class="bts__gift-long">{{ section.settings.gift_link }}</span><span class="bts__gift-short">{{ section.settings.gift_link_mobile | default: section.settings.gift_link }}</span><span aria-hidden="true">&rarr;</span></a>
+          {%- endif -%}
+        </div>
       </div>
     </div>
 
@@ -221,6 +269,7 @@
             {
               "label": {{ label | json }},
               "fullTitle": {{ p.title | json }},
+              "url": {{ p.url | json }},
               "colour": "",
               "swatchImage": "",
               "variant": {{ v.id | json }},
@@ -261,6 +310,7 @@
             {
               "label": {{ val.name | json }},
               "fullTitle": {{ val.name | json }},
+              "url": {{ main.url | append: '?variant=' | append: match.id | json }},
               "colour": {{ sw_colour | json }},
               "swatchImage": {{ sw_image | json }},
               "variant": {{ match.id | json }},
@@ -321,34 +371,62 @@
           if (this.btn) this.btn.addEventListener('click', function () { self.add(); });
         }
 
-        // Move to <body> so theme containers with transforms can't trap the fixed bar.
-        var designMode = window.Shopify && window.Shopify.designMode;
-        if (this.parentElement !== document.body && !designMode) {
-          this.placeholder = document.createComment('bt-sticky-cart');
-          this.parentElement.insertBefore(this.placeholder, this);
+        // Move to <body> so theme containers with transforms or animations can't trap the fixed bar
+        // (this happens on the live store and in the theme editor alike).
+        if (this.parentElement !== document.body) {
+          var mine = this;
+          // In the theme editor the section is re-drawn on every change: remove the old copy first
+          Array.prototype.forEach.call(document.querySelectorAll('body > bt-sticky-cart'), function (old) {
+            if (old !== mine && old.id === mine.id) old.remove();
+          });
+          this.home = this.closest('.shopify-section');
           document.body.appendChild(this);
           return; // connectedCallback runs again after the move
         }
+        if (!this.unloadBound) {
+          this.unloadBound = true;
+          document.addEventListener('shopify:section:unload', function (e) {
+            if (self.home && e.target === self.home) self.remove();
+          });
+        }
 
         this.onScroll = this.onScroll.bind(this);
+        // Measure where the hero ends once (and again only if it changes size), not on every scroll
+        this.measure();
+        if (!this.ro && 'ResizeObserver' in window) {
+          var hero = document.querySelector('bt-orbital-hero');
+          if (hero) { this.ro = new ResizeObserver(function () { self.measure(); self.onScroll(); }); this.ro.observe(hero); }
+        }
+        if (document.readyState !== 'complete') window.addEventListener('load', function () { self.measure(); self.onScroll(); }, { once: true });
         this.onResize = this.onResize.bind(this);
         window.addEventListener('scroll', this.onScroll, { passive: true });
         window.addEventListener('resize', this.onResize);
         this.footerVisible = false;
-        if (this.dataset.hideFooter === 'true' && 'IntersectionObserver' in window) {
-          var footer = document.querySelector('.shopify-section-group-footer-group, footer, #shopify-section-footer, .site-footer');
+        // The footer is further down the page than this section, so look for it once the page has loaded
+        this.watchFooter = function () {
+          if (self.io || self.dataset.hideFooter !== 'true' || !('IntersectionObserver' in window)) return;
+          var footer = document.querySelector('.shopify-section-group-footer-group') ||
+            document.querySelector('#shopify-section-footer, .site-footer, body > footer, .footer-group');
+          if (!footer) {
+            var all = document.querySelectorAll('footer');
+            var last = all.length ? all[all.length - 1] : null;
+            if (last && !last.closest('main, #MainContent, [role="main"]')) footer = last;
+          }
           if (footer) {
-            this.io = new IntersectionObserver(function (es) {
+            self.io = new IntersectionObserver(function (es) {
               self.footerVisible = es.some(function (e) { return e.isIntersecting; });
               self.onScroll();
             }, { threshold: 0 });
-            this.io.observe(footer);
+            self.io.observe(footer);
           }
-        }
+        };
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', this.watchFooter, { once: true });
+        else this.watchFooter();
         this.onSelect = function (e) { if (self.contains(e.target) || e.target.id === self.id || (e.detail && e.detail.sectionId && self.id.indexOf(String(e.detail.sectionId).replace(/_/g, '').toLowerCase()) > -1)) { self.forced = true; self.onScroll(); } };
         this.onDeselect = function () { self.forced = false; self.onScroll(); };
         document.addEventListener('shopify:section:select', this.onSelect);
         document.addEventListener('shopify:section:deselect', this.onDeselect);
+        this.watchSwatchEdge();
         this.onResize();
       }
 
@@ -356,6 +434,7 @@
         if (this.onScroll) window.removeEventListener('scroll', this.onScroll);
         if (this.onResize) window.removeEventListener('resize', this.onResize);
         if (this.io) this.io.disconnect();
+        if (this.ro) { this.ro.disconnect(); this.ro = null; }
         if (this.onSelect) document.removeEventListener('shopify:section:select', this.onSelect);
         if (this.onDeselect) document.removeEventListener('shopify:section:deselect', this.onDeselect);
         document.body.classList.remove('bt-sticky-cart-open');
@@ -439,10 +518,32 @@
         for (var k = 0; k < sws.length; k++) sws[k].setAttribute('aria-pressed', k === i ? 'true' : 'false');
         var sep = this.dataset.separator || ' · ';
         var name = it.title || this.dataset.displayName || '';
-        if (this.titleEl) this.titleEl.textContent = this.items.length > 1 ? name + sep + it.label : name;
+        if (this.titleEl) {
+          // Product name + colour; on phones only the colour shows so it fits
+          this.titleEl.textContent = '';
+          if (this.items.length > 1 && it.label) {
+            var n = document.createElement('span');
+            n.className = 'bts__title-name';
+            n.textContent = name + sep;
+            var c = document.createElement('span');
+            c.textContent = it.label;
+            this.titleEl.appendChild(n);
+            this.titleEl.appendChild(c);
+          } else {
+            this.titleEl.textContent = name;
+          }
+        }
         var fmt = this.dataset.moneyFormat;
-        if (this.now) this.now.textContent = formatMoney(it.price, fmt);
-        if (this.was) this.was.textContent = it.compare > it.price ? formatMoney(it.compare, fmt) : '';
+        this.updateGift(it);
+        if (this.dataset.offer === 'sale') {
+          // Holiday sale: the usual price crossed out, then the sale price
+          var keep = Number(this.dataset.offerKeep) || 100;
+          if (this.was) this.was.textContent = formatMoney(it.price, fmt);
+          if (this.now) this.now.textContent = formatMoney(Math.floor((it.price * keep) / 100), fmt);
+        } else {
+          if (this.now) this.now.textContent = formatMoney(it.price, fmt);
+          if (this.was) this.was.textContent = it.compare > it.price ? formatMoney(it.compare, fmt) : '';
+        }
         if (typeof it.image === 'string' && it.image && this.thumb) {
           var img = this.thumb.querySelector('img');
           if (!img) {
@@ -461,24 +562,77 @@
       }
 
       onResize() {
-        document.documentElement.style.setProperty('--bt-sticky-cart-h', this.offsetHeight + 'px');
+        // Phones fire resize when the address bar slides; only redo work when something really changed
+        var w = window.innerWidth;
+        if (w !== this.lastW) { this.lastW = w; this.measure(); }
+        var h = this.offsetHeight;
+        if (h !== this.lastH) { this.lastH = h; document.documentElement.style.setProperty('--bt-sticky-cart-h', h + 'px'); }
         this.onScroll();
+      }
+
+      measure() {
+        this.th = this.threshold();
       }
 
       threshold() {
         if (this.dataset.show === 'px') return parseInt(this.dataset.showPx, 10) || 0;
         var hero = document.querySelector('bt-orbital-hero');
-        if (hero) return hero.getBoundingClientRect().bottom + window.scrollY - window.innerHeight * 0.5;
+        if (hero) {
+          var r = hero.getBoundingClientRect();
+          if (r.height > 0) return Math.max(0, r.bottom + window.scrollY - window.innerHeight * 0.5);
+        }
         return window.innerHeight * 0.8;
       }
 
       onScroll() {
-        var show = this.forced || (window.scrollY > this.threshold() && !this.footerVisible);
+        // At most once per frame, and no layout reads while scrolling
+        if (this.raf) return;
+        var self = this;
+        this.raf = requestAnimationFrame(function () { self.raf = 0; self.update(); });
+      }
+
+      update() {
+        if (this.th == null) this.measure();
+        var show = this.forced || (window.scrollY > this.th && !this.footerVisible);
         if (show === this.shown) return;
         this.shown = show;
         this.classList.toggle('is-shown', show);
         this.setAttribute('aria-hidden', show ? 'false' : 'true');
         document.body.classList.toggle('bt-sticky-cart-open', show);
+      }
+
+      watchSwatchEdge() {
+        var w = this.wrap;
+        if (!w || w.edgeBound) return;
+        w.edgeBound = true;
+        var queued = 0;
+        var check = function () { queued = 0; w.classList.toggle('is-end', w.scrollLeft + w.clientWidth >= w.scrollWidth - 4); };
+        var upd = function () { if (!queued) queued = requestAnimationFrame(check); };
+        w.addEventListener('scroll', upd, { passive: true });
+        window.addEventListener('resize', upd);
+        upd();
+      }
+
+      updateGift(it) {
+        // Free car link: applies the free car code, then opens the free car page (or this colour's product page)
+        var a = this.querySelector('.bts__gift');
+        if (!a) return;
+        var dest = this.dataset.giftUrl || (it && it.url) || '/';
+        var code = this.dataset.giftCode;
+        a.href = code ? '/discount/' + encodeURIComponent(code) + '?redirect=' + encodeURIComponent(dest) : dest;
+      }
+      applyDiscount() {
+        // Puts the sale code on the cart automatically, so it shows at checkout with nothing to type
+        var code = this.dataset.discount;
+        if (!code) return Promise.resolve();
+        return Promise.all([
+          fetch('/cart/update.js', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ discount: code })
+          }).catch(function () {}),
+          fetch('/discount/' + encodeURIComponent(code) + '?redirect=%2Fcart.js', { credentials: 'same-origin' }).catch(function () {})
+        ]);
       }
 
       add() {
@@ -495,8 +649,14 @@
         })
           .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, data: j }; }); })
           .then(function (res) {
+            if (!res.ok) {
+              self.btn.classList.remove('is-busy');
+              throw new Error((res.data && (res.data.description || res.data.message)) || '');
+            }
+            return self.applyDiscount().then(function () { return res; });
+          })
+          .then(function (res) {
             self.btn.classList.remove('is-busy');
-            if (!res.ok) throw new Error((res.data && (res.data.description || res.data.message)) || '');
             if (self.dataset.afterAdd === 'cart') { window.location.href = self.dataset.cartUrl || '/cart'; return; }
             self.refreshCart(res.data);
             self.btn.textContent = self.dataset.labelAdded || 'Added';
@@ -578,6 +738,78 @@
       "id": "swatch_label",
       "label": "Swatch group name (for screen readers)",
       "default": "Colour"
+    },
+    {
+      "type": "header",
+      "content": "Holiday offer"
+    },
+    {
+      "type": "select",
+      "id": "offer_style",
+      "label": "Offer in the bar",
+      "options": [
+        {
+          "value": "sale",
+          "label": "Sale price + free car link"
+        },
+        {
+          "value": "gift",
+          "label": "Regular price + free car link"
+        },
+        {
+          "value": "none",
+          "label": "No offer"
+        }
+      ],
+      "default": "sale"
+    },
+    {
+      "type": "range",
+      "id": "offer_percent",
+      "label": "Percent off",
+      "min": 5,
+      "max": 70,
+      "step": 5,
+      "unit": "%",
+      "default": 30,
+      "info": "The sale price is worked out from each colour's price. The discount itself still needs to be set up in Shopify."
+    },
+    {
+      "type": "text",
+      "id": "code_sale",
+      "label": "Sale code (applied automatically)",
+      "default": "XMAS26",
+      "info": "Added to the cart for the shopper when they press Add to cart. Must match a discount set up in Shopify."
+    },
+    {
+      "type": "header",
+      "content": "Free car offer"
+    },
+    {
+      "type": "text",
+      "id": "gift_link",
+      "label": "Link text",
+      "default": "Or get a free Ride-On Car",
+      "info": "Shown next to the price. Leave empty to hide it."
+    },
+    {
+      "type": "text",
+      "id": "gift_link_mobile",
+      "label": "Link text on phones",
+      "default": "Or a free Ride-On Car"
+    },
+    {
+      "type": "url",
+      "id": "gift_url",
+      "label": "Free car page",
+      "info": "Where the link goes. Leave empty to go to the chosen colour's product page."
+    },
+    {
+      "type": "text",
+      "id": "code_gift",
+      "label": "Free car code (applied automatically)",
+      "default": "HIDDENSALE BOGO",
+      "info": "Applied when the shopper clicks the link, replacing the sale code."
     },
     {
       "type": "header",
