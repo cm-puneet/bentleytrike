@@ -31,9 +31,8 @@
         },
         "message_VEx9HD": {
           "type": "message",
-          "disabled": true,
           "settings": {
-            "text": "SHIPPING CUT-OFF for Christmas delivery on in stock items (non guaranteed) - Dec 16.",
+            "text": "Christmas Shipping Cutoff (Bentley Foldable & Regular Trike only)",
             "url": "shopify://pages/holiday-shipping-update-keeping-you-informed"
           }
         }
