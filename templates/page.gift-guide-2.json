@@ -78,17 +78,24 @@
         "slide_cJnKCw": {
           "type": "slide",
           "settings": {
-            "heading_1": "Extraordinary journeys",
-            "heading_2": "start young.",
+            "image": "shopify://shop_images/Christmas_Landscape_Mobile3_8d70bfb4-9621-43f1-bf22-7c400709dfa7.png",
+            "image_mobile": "shopify://shop_images/Christmas_Landscape_Mobile3_2_b32428e7-b79c-4fbc-8be3-9911775d824f.png",
+            "heading_1": "Under the tree.",
+            "heading_2": "By Christmas.",
             "subheading": "",
-            "meta_1": "The Bentley 6-in-1 Stroller Trike",
-            "meta_2": "Officially licensed by Bentley Motors",
-            "meta_3": "From 6 months",
-            "text": "A stroller you steer today, a trike that's entirely theirs tomorrow — finished in the colours of the cars from Crewe.",
+            "meta_1": "ORDER BY DEC 14 · ARRIVES BEFORE CHRISTMAS",
+            "meta_2": "",
+            "meta_3": "",
+            "text": "Order the Bentley 6-in-1 or Foldable Trike by December 14 and it arrives in time for Christmas morning.",
             "button_1_label": "Shop the Trike",
-            "button_1_link": "",
+            "button_1_link": "shopify://products/bentley-6-in-1-convertible-stroller-trike",
             "button_2_label": "See how it grows",
-            "button_2_link": ""
+            "button_2_link": "",
+            "al_desktop": "right",
+            "v_desktop": "split",
+            "v_mobile": "default",
+            "al_mobile": "default",
+            "side_dark": 0
           }
         }
       },
@@ -105,6 +112,7 @@
         "autoplay": false,
         "speed": 7,
         "pause_hover": true,
+        "show_pause": true,
         "show_arrows": true,
         "show_counter": true,
         "label": "Bentley Trike highlights",
@@ -115,11 +123,16 @@
         "zoom": true,
         "parallax": false,
         "align": "left",
+        "v_desktop": "bottom",
         "heading_width": 50,
         "align_mobile": "left",
+        "v_mobile": "bottom",
+        "edge_mobile": 0,
+        "single_wide": true,
+        "buttons_mobile": "side",
         "meta_mobile": true,
         "text_mobile": true,
-        "heading_size": 100,
+        "heading_size": 90,
         "heading_size_mobile": 100,
         "text_color": "#ffffff",
         "accent_color": "#d9d0c5",
@@ -128,11 +141,179 @@
         "intro_bg": "#1a1a1a",
         "intro_text": "#f8f4ef"
       }
+    },
+    "bt_hp_trike_xjHYLC": {
+      "type": "bt-hp-trike",
+      "blocks": {
+        "finish_MBQjDC": {
+          "type": "finish",
+          "settings": {
+            "product": "",
+            "name": "Onyx Black",
+            "swatch": "#141414",
+            "group": "1",
+            "floor_shadow": true,
+            "shadow_y": 0,
+            "shadow_x": 0,
+            "shadow_size": 100,
+            "shadow_strength": 100
+          }
+        },
+        "finish_UpkQjR": {
+          "type": "finish",
+          "settings": {
+            "product": "",
+            "name": "Dragon Red",
+            "swatch": "#a8262b",
+            "group": "1",
+            "floor_shadow": true,
+            "shadow_y": 0,
+            "shadow_x": 0,
+            "shadow_size": 100,
+            "shadow_strength": 100
+          }
+        },
+        "finish_hXiUT8": {
+          "type": "finish",
+          "settings": {
+            "product": "",
+            "name": "Jetstream Blue",
+            "swatch": "#2a4d8f",
+            "group": "1",
+            "floor_shadow": true,
+            "shadow_y": 0,
+            "shadow_x": 0,
+            "shadow_size": 100,
+            "shadow_strength": 100
+          }
+        },
+        "finish_rXzNUE": {
+          "type": "finish",
+          "settings": {
+            "product": "",
+            "name": "Fuchsia Pink",
+            "swatch": "#d14f8a",
+            "group": "1",
+            "floor_shadow": true,
+            "shadow_y": 0,
+            "shadow_x": 0,
+            "shadow_size": 100,
+            "shadow_strength": 100
+          }
+        },
+        "finish_f8TbTi": {
+          "type": "finish",
+          "settings": {
+            "product": "",
+            "name": "Mulliner Gold",
+            "swatch": "#c6a15b",
+            "group": "2",
+            "floor_shadow": true,
+            "shadow_y": 0,
+            "shadow_x": 0,
+            "shadow_size": 100,
+            "shadow_strength": 100
+          }
+        },
+        "finish_wcHwcm": {
+          "type": "finish",
+          "settings": {
+            "product": "",
+            "name": "Celeste",
+            "swatch": "#9ec5d8",
+            "group": "2",
+            "floor_shadow": true,
+            "shadow_y": 0,
+            "shadow_x": 0,
+            "shadow_size": 100,
+            "shadow_strength": 100
+          }
+        },
+        "finish_BQhXQy": {
+          "type": "finish",
+          "settings": {
+            "product": "",
+            "name": "Mandarin",
+            "swatch": "#d9792b",
+            "group": "2",
+            "floor_shadow": true,
+            "shadow_y": 0,
+            "shadow_x": 0,
+            "shadow_size": 100,
+            "shadow_strength": 100
+          }
+        },
+        "finish_QRczaC": {
+          "type": "finish",
+          "settings": {
+            "product": "",
+            "name": "Cool Stone",
+            "swatch": "#c9c3bb",
+            "group": "2",
+            "floor_shadow": true,
+            "shadow_y": 0,
+            "shadow_x": 0,
+            "shadow_size": 100,
+            "shadow_strength": 100
+          }
+        }
+      },
+      "block_order": [
+        "finish_MBQjDC",
+        "finish_UpkQjR",
+        "finish_hXiUT8",
+        "finish_rXzNUE",
+        "finish_f8TbTi",
+        "finish_wcHwcm",
+        "finish_BQhXQy",
+        "finish_QRczaC"
+      ],
+      "name": "BT Trike buy box",
+      "settings": {
+        "image_number": 1,
+        "label": "Order by Dec 14. Under the tree by the 25th. ",
+        "heading": "The Bentley Trike in",
+        "rating_text": "4.8 · 1,017 reviews",
+        "rating_link": "",
+        "installment_text": "or 4 payments of [quarter] with Shop Pay",
+        "signature_title": "Signature finishes",
+        "swatch_style": "trike",
+        "mulliner_title": "Mulliner finishes",
+        "group_3_title": "Folding finishes",
+        "group_3_name": "Folding",
+        "mulliner_tag": "Mulliner",
+        "cart_label": "Add to cart",
+        "added_label": "Added ✓",
+        "show_buy_now": true,
+        "buy_now_label": "Buy it now",
+        "after_add": "drawer",
+        "assure_1": "Officially licensed by Bentley Motors",
+        "assure_2": "Official USA distributor",
+        "assure_3": "",
+        "features": "Seat rotates 180° to face you\nUPF 50 waterproof canopy\nAir wheels with rear brake\n5-point safety harness",
+        "more_label": "How it grows with them",
+        "more_link": "",
+        "show_sheen": true,
+        "stage_height_mobile": 340,
+        "sticky_bar": true,
+        "bar_prefix": "Bentley Trike ·",
+        "bar_button": "Add to cart",
+        "heading_size": 100,
+        "heading_size_mobile": 100,
+        "bg": "#f8f4ef",
+        "ink": "#1a1a1a",
+        "accent": "#a83f2f",
+        "stage_bg": "#efe8df",
+        "tag_bg": "#00221c",
+        "button_bg": "#a83f2f",
+        "button_text": "#ffffff"
+      }
     }
   },
   "order": [
     "main",
     "gift_sticky_BzjDbj",
-    "bt_hp_hero_slides_DbPxPE"
+    "bt_hp_hero_slides_DbPxPE",
+    "bt_hp_trike_xjHYLC"
   ]
 }

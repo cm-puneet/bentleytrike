@@ -18,6 +18,11 @@
   assign mul_html = ''
   assign g3_count = 0
   assign g3_html = ''
+  assign d_type = s.discount_type | default: 'none'
+  assign d_val = s.discount_value | default: 0 | at_least: 0
+  if d_type == 'percent'
+    assign d_val = d_val | at_most: 100
+  endif
 -%}
 
 {%- capture finishes_json -%}
@@ -46,6 +51,16 @@
         if img
           assign img_url = img | image_url: width: 1000
         endif
+        assign sale = v.price
+        if b.no_discount != true and d_val > 0
+          if d_type == 'percent'
+            assign keep = 100 | minus: d_val
+            assign sale = v.price | times: keep | divided_by: 100.0 | round
+          elsif d_type == 'amount'
+            assign cut = d_val | times: 100 | round
+            assign sale = v.price | minus: cut | at_least: 0
+          endif
+        endif
         assign thumb = b.thumb | default: img
         assign thumb_url = ''
         assign thumb_set = ''
@@ -57,8 +72,8 @@
       -%}
       {%- if idx > 0 -%},{%- endif -%}
       {%- if idx == 0 -%}{%- assign init_img = img -%}{%- endif -%}
-      {"id":{{ v.id | json }},"block":{{ block.id | json }},"label":{{ label | json }},"title":{{ p.title | json }},"price":{{ v.price | json }},"compare":{{ v.compare_at_price | default: 0 | json }},"available":{{ v.available | json }},"img":{{ img_url | json }},"group":{{ group | json }},"gname":{{ gname | json }},"swatch":{{ b.swatch | json }},"thumb":{{ thumb_url | json }},"thumbs":{{ thumb_set | json }},"shadow":{% if b.floor_shadow == false %}false{% else %}true{% endif %},"sx":{{ b.shadow_x | default: 0 }},"sy":{{ b.shadow_y | default: 0 }},"ss":{{ b.shadow_size | default: 100 }},"so":{{ b.shadow_strength | default: 100 }},"url":{{ p.url | append: '?variant=' | append: v.id | json }}}
-      {%- capture sw -%}<button class="bthp-sw" type="button" role="radio" aria-checked="false" aria-label="{{ label | escape }}, {{ v.price | money_without_trailing_zeros | strip_html | escape }}{% unless v.available %} (sold out){% endunless %}" data-i="{{ idx }}"{% unless v.available %} data-soldout{% endunless %} {{ block.shopify_attributes }}><i style="background: {{ b.swatch }};">{% if thumb_url != blank %}<img src="{{ thumb_url }}" srcset="{{ thumb_set }}" sizes="50px" alt="" width="50" height="50" loading="lazy" decoding="async" fetchpriority="low">{% endif %}</i></button>{%- endcapture -%}
+      {"id":{{ v.id | json }},"block":{{ block.id | json }},"label":{{ label | json }},"title":{{ p.title | json }},"price":{{ v.price | json }},"sale":{{ sale | json }},"compare":{{ v.compare_at_price | default: 0 | json }},"available":{{ v.available | json }},"img":{{ img_url | json }},"group":{{ group | json }},"gname":{{ gname | json }},"swatch":{{ b.swatch | json }},"thumb":{{ thumb_url | json }},"thumbs":{{ thumb_set | json }},"shadow":{% if b.floor_shadow == false %}false{% else %}true{% endif %},"sx":{{ b.shadow_x | default: 0 }},"sy":{{ b.shadow_y | default: 0 }},"ss":{{ b.shadow_size | default: 100 }},"so":{{ b.shadow_strength | default: 100 }},"url":{{ p.url | append: '?variant=' | append: v.id | json }}}
+      {%- capture sw -%}<button class="bthp-sw" type="button" role="radio" aria-checked="false" aria-label="{{ label | escape }}, {{ sale | money_without_trailing_zeros | strip_html | escape }}{% unless v.available %} (sold out){% endunless %}" data-i="{{ idx }}"{% unless v.available %} data-soldout{% endunless %} {{ block.shopify_attributes }}><i style="background: {{ b.swatch }};">{% if thumb_url != blank %}<img src="{{ thumb_url }}" srcset="{{ thumb_set }}" sizes="50px" alt="" width="50" height="50" loading="lazy" decoding="async" fetchpriority="low">{% endif %}</i></button>{%- endcapture -%}
       {%- if group == 'Mulliner' -%}
         {%- assign mul_html = mul_html | append: sw -%}
         {%- assign mul_count = mul_count | plus: 1 -%}
@@ -106,9 +121,12 @@
   .bthp-trk__pc{font-size:16px;opacity:.55;text-decoration:line-through}
   .bthp-trk__ps{flex-basis:100%;font-size:13px;opacity:.72}
   .bthp-trk__tag{display:inline-flex;align-items:center;min-height:24px;padding:0 10px;background:var(--bthp-tag);color:#f8f4ef;font-size:9px;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
-  .bthp-trk__tag[hidden]{display:none}
+  .bthp-trk__tag[hidden],.bthp-trk__save[hidden]{display:none}
+  .bthp-trk__save{display:inline-flex;align-items:center;min-height:24px;padding:0 10px;background:var(--bthp-accent);color:#ffffff;font-size:9px;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+  .bthp-bar__pr s{margin-left:8px;opacity:.6}
+  .bthp-bar__pr s:empty{display:none}
   .bthp-trk__grp{display:flex;flex-direction:column;gap:10px}
-  .bthp-trk__empty{margin:0;padding:18px;border:1px dashed var(--bthp-line);font-size:13px}
+  .bthp-trk__empty{margin:0;padding:18px;border:1px solid var(--bthp-line);font-size:13px}
   .bthp-trk__gh{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
   .bthp-trk__gh p{margin:0;font-size:10px;font-weight:700;letter-spacing:.28em;text-transform:uppercase}
   .bthp-trk__gh span{font-size:13px;opacity:.72}
@@ -194,6 +212,8 @@
   data-label="{{ s.cart_label | escape }}"
   data-added="{{ s.added_label | escape }}"
   data-installment="{{ s.installment_text | escape }}"
+  data-dtype="{{ d_type }}"
+  data-code="{%- if d_type != 'none' and d_val > 0 -%}{{ s.discount_code | strip | escape }}{%- endif -%}"
   style="{{ vars }}"
 >
   <script type="application/json" data-finishes>{{ finishes_json }}</script>
@@ -235,6 +255,7 @@
       <div class="bthp-trk__price">
         <span class="bthp-trk__pn" data-f-price></span>
         <span class="bthp-trk__pc" data-f-compare></span>
+        <span class="bthp-trk__save" data-f-save hidden></span>
         <span class="bthp-trk__tag" data-f-tag hidden>{{ s.mulliner_tag }}</span>
         {%- if s.installment_text != blank -%}<span class="bthp-trk__ps" data-f-inst></span>{%- endif -%}
       </div>
@@ -297,7 +318,7 @@
           {%- endif -%}
           <div style="min-width: 0;">
             <p class="bthp-bar__n">{{ s.bar_prefix }} <span data-f-label></span></p>
-            <span class="bthp-bar__pr" data-f-price></span>
+            <span class="bthp-bar__pr"><span data-f-price></span><s data-f-compare></s></span>
           </div>
         </div>
         <div class="bthp-bar__sw" data-swatches="all"></div>
@@ -418,13 +439,15 @@
 
       var alive = function () { return document.documentElement.contains(el); };
       var mini = el.classList.contains('bthp-trk--mini');
+      // Price after the discount set in the section (the same for every finish unless one is left out).
+      function saleOf(it) { return (it.sale != null && it.sale < it.price) ? it.sale : it.price; }
       function swatchBtn(it, idx) {
         var b = document.createElement('button');
         b.type = 'button';
         b.className = 'bthp-sw';
         b.setAttribute('role', 'radio');
         b.setAttribute('data-i', idx);
-        b.setAttribute('aria-label', it.label + ', ' + money(it.price) + (it.available ? '' : ' (sold out)'));
+        b.setAttribute('aria-label', it.label + ', ' + money(saleOf(it)) + (it.available ? '' : ' (sold out)'));
         if (!it.available) b.setAttribute('data-soldout', '');
         var dot = document.createElement('i');
         dot.style.background = it.swatch;
@@ -443,7 +466,7 @@
       all('[data-swatches="all"]').forEach(function (row) { items.forEach(function (it, idx) { row.appendChild(swatchBtn(it, idx)); }); });
       all('.bthp-sw[data-i]').forEach(function (b) { b.addEventListener('click', function () { select(parseInt(b.getAttribute('data-i'), 10), true); }); });
       ['Signature', 'Mulliner', 'Group3'].forEach(function (g) {
-        var prices = items.filter(function (it) { return it.group === g; }).map(function (it) { return it.price; });
+        var prices = items.filter(function (it) { return it.group === g; }).map(saleOf);
         var grp = el.querySelector('[data-group="' + g + '"] [data-g-note]');
         if (!grp || !prices.length) return;
         var lo = Math.min.apply(null, prices), hi = Math.max.apply(null, prices);
@@ -464,12 +487,17 @@
           if (!user) { void floor.offsetWidth; floor.style.transition = ''; }
         }
         all('[data-f-label]').forEach(function (n) { n.textContent = it.label; });
-        all('[data-f-price]').forEach(function (n) { n.textContent = money(it.price); });
-        all('[data-f-compare]').forEach(function (n) { n.textContent = it.compare > it.price ? money(it.compare) : ''; });
+        var sale = saleOf(it), off = sale < it.price;
+        all('[data-f-price]').forEach(function (n) { n.textContent = money(sale); });
+        all('[data-f-compare]').forEach(function (n) { n.textContent = off ? money(it.price) : (it.compare > it.price ? money(it.compare) : ''); });
+        all('[data-f-save]').forEach(function (n) {
+          n.hidden = !off;
+          if (off) n.textContent = el.getAttribute('data-dtype') === 'percent' ? 'Save ' + Math.round((1 - sale / it.price) * 100) + '%' : 'Save ' + money(it.price - sale);
+        });
         all('[data-f-cap]').forEach(function (n) { n.textContent = it.label + ' · ' + (it.gname || it.group); });
         all('[data-f-tag]').forEach(function (n) { n.hidden = it.group !== 'Mulliner'; });
         var inst = el.getAttribute('data-installment') || '';
-        all('[data-f-inst]').forEach(function (n) { n.textContent = inst.replace('[quarter]', money(Math.round(it.price / 4))); });
+        all('[data-f-inst]').forEach(function (n) { n.textContent = inst.replace('[quarter]', money(Math.round(sale / 4))); });
         var stage = el.querySelector('[data-f-stage]');
         function swap() {
           if (current !== idx) return;
@@ -491,7 +519,7 @@
         var label = el.getAttribute('data-label');
         all('[data-add]').forEach(function (b) {
           b.disabled = !it.available;
-          if (!b.closest('[data-bar]')) b.textContent = it.available ? label + ' — ' + money(it.price) : 'Sold out';
+          if (!b.closest('[data-bar]')) b.textContent = it.available ? label + ' — ' + money(sale) : 'Sold out';
         });
         if (user) document.dispatchEvent(new CustomEvent('bthp:finish', { detail: { id: it.id, source: el.getAttribute('data-bthp-trike') } }));
       }
@@ -513,12 +541,23 @@
       select(current, false);
 
       var msg = el.querySelector('[data-msg]');
+      // Discount code: added to the shopper's cart once, just before the first add to cart.
+      // Nothing is fetched until someone actually clicks.
+      var code = el.getAttribute('data-code') || '', codeP = null;
+      function applyCode(it) {
+        if (!code || saleOf(it) >= it.price) return Promise.resolve();
+        if (!codeP) {
+          var root = (window.Shopify && window.Shopify.routes && window.Shopify.routes.root) || '/';
+          codeP = fetch(root + 'discount/' + encodeURIComponent(code) + '?redirect=' + encodeURIComponent(root + 'cart.js'), { credentials: 'same-origin', headers: { Accept: 'application/json' } }).catch(function () { codeP = null; });
+        }
+        return codeP;
+      }
       function add(btn, after) {
         var it = items[current];
         if (!it || !it.available) return;
         btn.setAttribute('aria-busy', 'true');
         if (msg) msg.textContent = '';
-        window.bthpCart([{ id: it.id, quantity: 1 }], { after: after })
+        applyCode(it).then(function () { return window.bthpCart([{ id: it.id, quantity: 1 }], { after: after }); })
           .then(function () {
             btn.removeAttribute('aria-busy');
             btn.classList.add('is-done');
@@ -603,6 +642,10 @@
     { "type": "textarea", "id": "features", "label": "Key features", "info": "One per line.", "default": "Seat rotates 180° to face you\nUPF 50 waterproof canopy\nAir wheels with rear brake\n5-point safety harness" },
     { "type": "text", "id": "more_label", "label": "Link under features", "default": "How it grows with them" },
     { "type": "url", "id": "more_link", "label": "Link", "info": "Leave empty to scroll to the growth stages." },
+    { "type": "header", "content": "Discount" },
+    { "type": "select", "id": "discount_type", "label": "Discount", "default": "none", "options": [{ "value": "none", "label": "No discount" }, { "value": "percent", "label": "Percent off" }, { "value": "amount", "label": "Amount off" }] },
+    { "type": "number", "id": "discount_value", "label": "Discount amount", "info": "e.g. 20 for 20% off, or 100 for $100 off. The new price shows with the old one crossed out." },
+    { "type": "text", "id": "discount_code", "label": "Discount code", "info": "Create the same discount in Shopify > Discounts first. If it uses a code, type it here and it's added to the cart for the shopper. Leave empty for an automatic discount." },
     { "type": "header", "content": "Product stage" },
     { "type": "checkbox", "id": "show_sheen", "label": "Light sweep over the product", "default": true },
     { "type": "range", "id": "stage_height_mobile", "label": "Stage height (phone)", "min": 260, "max": 480, "step": 20, "unit": "px", "default": 340 },
@@ -633,6 +676,7 @@
         { "type": "color", "id": "swatch", "label": "Colour circle", "default": "#141414" },
         { "type": "image_picker", "id": "thumb", "label": "Mini trike photo (optional)", "info": "Shown in the circle when Circle style is set to Mini trike photo. Uses the trike photo if empty. A cut-out on a white or clear background works best." },
         { "type": "select", "id": "group", "label": "Group", "options": [{ "value": "1", "label": "Group 1 (Signature)" }, { "value": "2", "label": "Group 2 (Mulliner)" }, { "value": "3", "label": "Group 3" }], "default": "1" },
+        { "type": "checkbox", "id": "no_discount", "label": "Leave out of the discount", "default": false, "info": "Shows this finish at its normal price." },
         { "type": "image_picker", "id": "image", "label": "Image (optional)", "info": "Replaces the product photo for this finish." },
         { "type": "header", "content": "Shadow under the trike" },
         { "type": "checkbox", "id": "floor_shadow", "label": "Show shadow", "default": true, "info": "Turn off if this photo already has its own shadow." },
