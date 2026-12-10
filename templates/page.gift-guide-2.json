@@ -11,10 +11,128 @@
   "sections": {
     "main": {
       "type": "main-page",
-      "settings": {}
+      "disabled": true,
+      "settings": {
+        "content_width": "80ch"
+      }
+    },
+    "gift_sticky_BzjDbj": {
+      "type": "gift-sticky",
+      "name": "BT Gift Sticky Cart",
+      "settings": {
+        "products": [
+          "onyx-black-bentley-stroller-trike",
+          "bentley-mulliner-trike",
+          "white-satin-bentley-6-in-1-stroller-trike",
+          "limited-edition-matte-black-gold-bentley-6-in-1-stroller-trike",
+          "spruce-green-6-in-1-stroller-trike",
+          "fuscia-pink-bentley-stroller-trike",
+          "jetstream-blue-bentley-6-in-1-stroller-trike",
+          "sequin-blue-bentley-stroller-trike",
+          "cool-stone-bentley-foldable-tricycle",
+          "gold-bentley-foldable-tricycle",
+          "black-bentley-foldable-tricycle",
+          "purple-bentley-foldable-tricycle",
+          "dragon-red-bentley-stroller-trike",
+          "mulliner-cool-stone-bentley-6-in-1-stroller-trike",
+          "mulliner-mandarin-bentley-6-in-1-stroller-trike-copy",
+          "mulliner-celeste-bentley-6-in-1-stroller-trike"
+        ],
+        "display_name": "Bentley Trike",
+        "separator": "·",
+        "swatch_colours": "",
+        "swatch_label": "Colour",
+        "offer_style": "sale",
+        "offer_percent": 30,
+        "code_sale": "XMAS26",
+        "gift_link": "Or get a free Ride-On Car",
+        "gift_link_mobile": "Or a free Ride-On Car",
+        "gift_url": "shopify://pages/the-bentley-trike-hidden-sale-1",
+        "code_gift": "HIDDENSALE BOGO",
+        "show_after": "hero",
+        "show_after_px": 1200,
+        "hide_at_footer": true,
+        "swatches_mobile": true,
+        "lift_chat": true,
+        "label_add": "Add to cart",
+        "label_adding": "Adding…",
+        "label_added": "Added",
+        "label_sold_out": "Sold out",
+        "label_error": "Sorry, that couldn’t be added. Please try again.",
+        "after_add": "cart",
+        "aria_label": "Quick add to cart",
+        "bg": "#ffffff",
+        "text_color": "#1a1a1a",
+        "thumb_bg": "#efe8df",
+        "button_bg": "#a83f2f",
+        "button_hover": "#8f3527",
+        "button_text": "#ffffff",
+        "heading_font": "playfair_display_n4",
+        "body_font": "poppins_n4",
+        "z_index": 60
+      }
+    },
+    "bt_hp_hero_slides_DbPxPE": {
+      "type": "bt-hp-hero-slides",
+      "blocks": {
+        "slide_cJnKCw": {
+          "type": "slide",
+          "settings": {
+            "heading_1": "Extraordinary journeys",
+            "heading_2": "start young.",
+            "subheading": "",
+            "meta_1": "The Bentley 6-in-1 Stroller Trike",
+            "meta_2": "Officially licensed by Bentley Motors",
+            "meta_3": "From 6 months",
+            "text": "A stroller you steer today, a trike that's entirely theirs tomorrow — finished in the colours of the cars from Crewe.",
+            "button_1_label": "Shop the Trike",
+            "button_1_link": "",
+            "button_2_label": "See how it grows",
+            "button_2_link": ""
+          }
+        }
+      },
+      "block_order": [
+        "slide_cJnKCw"
+      ],
+      "name": "BT Hero slideshow",
+      "settings": {
+        "show_intro": false,
+        "intro_once": false,
+        "intro_word": "BENTLEY",
+        "intro_top": "Officially licensed by Bentley Motors",
+        "intro_bottom": "Trike",
+        "autoplay": false,
+        "speed": 7,
+        "pause_hover": true,
+        "show_arrows": true,
+        "show_counter": true,
+        "label": "Bentley Trike highlights",
+        "overlay": 10,
+        "height": "large",
+        "height_mobile": 80,
+        "allow_transparent_header": true,
+        "zoom": true,
+        "parallax": false,
+        "align": "left",
+        "heading_width": 50,
+        "align_mobile": "left",
+        "meta_mobile": true,
+        "text_mobile": true,
+        "heading_size": 100,
+        "heading_size_mobile": 100,
+        "text_color": "#ffffff",
+        "accent_color": "#d9d0c5",
+        "button_bg": "#ffffff",
+        "button_text": "#1a1a1a",
+        "intro_bg": "#1a1a1a",
+        "intro_text": "#f8f4ef"
+      }
     }
   },
   "order": [
-    "main"
+    "main",
+    "gift_sticky_BzjDbj",
+    "bt_hp_hero_slides_DbPxPE"
   ]
 }
