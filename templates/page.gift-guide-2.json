@@ -145,15 +145,32 @@
     "bt_hp_trike_xjHYLC": {
       "type": "bt-hp-trike",
       "blocks": {
+        "finish_FCUV9Y": {
+          "type": "finish",
+          "settings": {
+            "product": "onyx-black-bentley-stroller-trike",
+            "name": "Onyx Black",
+            "swatch": "#141414",
+            "thumb": "shopify://shop_images/OnyxBlack_6in1.png",
+            "group": "1",
+            "no_discount": false,
+            "floor_shadow": false,
+            "shadow_y": 0,
+            "shadow_x": 0,
+            "shadow_size": 100,
+            "shadow_strength": 100
+          }
+        },
         "finish_MBQjDC": {
           "type": "finish",
           "settings": {
-            "product": "",
-            "name": "Onyx Black",
+            "product": "white-satin-bentley-6-in-1-stroller-trike",
+            "name": "White Satin",
             "swatch": "#141414",
+            "thumb": "shopify://shop_images/WhiteSatin_6in1.png",
             "group": "1",
             "no_discount": false,
-            "floor_shadow": true,
+            "floor_shadow": false,
             "shadow_y": 0,
             "shadow_x": 0,
             "shadow_size": 100,
@@ -163,12 +180,13 @@
         "finish_UpkQjR": {
           "type": "finish",
           "settings": {
-            "product": "",
-            "name": "Dragon Red",
+            "product": "limited-edition-matte-black-gold-bentley-6-in-1-stroller-trike",
+            "name": "Centennial",
             "swatch": "#a8262b",
+            "thumb": "shopify://shop_images/Centennial_6in1.png",
             "group": "1",
             "no_discount": false,
-            "floor_shadow": true,
+            "floor_shadow": false,
             "shadow_y": 0,
             "shadow_x": 0,
             "shadow_size": 100,
@@ -178,12 +196,13 @@
         "finish_hXiUT8": {
           "type": "finish",
           "settings": {
-            "product": "",
+            "product": "jetstream-blue-bentley-6-in-1-stroller-trike",
             "name": "Jetstream Blue",
             "swatch": "#2a4d8f",
+            "thumb": "shopify://shop_images/Jetstream_Muliner.png",
             "group": "1",
             "no_discount": false,
-            "floor_shadow": true,
+            "floor_shadow": false,
             "shadow_y": 0,
             "shadow_x": 0,
             "shadow_size": 100,
@@ -193,12 +212,13 @@
         "finish_rXzNUE": {
           "type": "finish",
           "settings": {
-            "product": "",
-            "name": "Fuchsia Pink",
+            "product": "spruce-green-6-in-1-stroller-trike",
+            "name": "Spruce Green",
             "swatch": "#d14f8a",
+            "thumb": "shopify://shop_images/SpruceGreen_6in1.png",
             "group": "1",
             "no_discount": false,
-            "floor_shadow": true,
+            "floor_shadow": false,
             "shadow_y": 0,
             "shadow_x": 0,
             "shadow_size": 100,
@@ -208,12 +228,29 @@
         "finish_f8TbTi": {
           "type": "finish",
           "settings": {
-            "product": "",
-            "name": "Mulliner Gold",
+            "product": "fuscia-pink-bentley-stroller-trike",
+            "name": "Fuchsia Pink",
             "swatch": "#c6a15b",
-            "group": "2",
+            "thumb": "shopify://shop_images/FuchsiaPink_6in1.png",
+            "group": "1",
             "no_discount": false,
-            "floor_shadow": true,
+            "floor_shadow": false,
+            "shadow_y": 0,
+            "shadow_x": 0,
+            "shadow_size": 100,
+            "shadow_strength": 100
+          }
+        },
+        "finish_JJe7K7": {
+          "type": "finish",
+          "settings": {
+            "product": "sequin-blue-bentley-stroller-trike",
+            "name": "Sequin Blue",
+            "swatch": "#c6a15b",
+            "thumb": "shopify://shop_images/SequinBlue_6in1.png",
+            "group": "1",
+            "no_discount": false,
+            "floor_shadow": false,
             "shadow_y": 0,
             "shadow_x": 0,
             "shadow_size": 100,
@@ -223,12 +260,13 @@
         "finish_wcHwcm": {
           "type": "finish",
           "settings": {
-            "product": "",
-            "name": "Celeste",
+            "product": "dragon-red-bentley-stroller-trike",
+            "name": "Dragon Red",
             "swatch": "#9ec5d8",
-            "group": "2",
+            "thumb": "shopify://shop_images/DragonRed_6in1.png",
+            "group": "1",
             "no_discount": false,
-            "floor_shadow": true,
+            "floor_shadow": false,
             "shadow_y": 0,
             "shadow_x": 0,
             "shadow_size": 100,
@@ -238,12 +276,13 @@
         "finish_BQhXQy": {
           "type": "finish",
           "settings": {
-            "product": "",
-            "name": "Mandarin",
+            "product": "bentley-mulliner-trike",
+            "name": "Mulliner Gold",
             "swatch": "#d9792b",
+            "thumb": "shopify://shop_images/Gold_Muliner.png",
             "group": "2",
             "no_discount": false,
-            "floor_shadow": true,
+            "floor_shadow": false,
             "shadow_y": 0,
             "shadow_x": 0,
             "shadow_size": 100,
@@ -253,12 +292,109 @@
         "finish_QRczaC": {
           "type": "finish",
           "settings": {
-            "product": "",
-            "name": "Cool Stone",
+            "product": "mulliner-celeste-bentley-6-in-1-stroller-trike",
+            "name": "Celeste",
             "swatch": "#c9c3bb",
+            "thumb": "shopify://shop_images/Celeste_Muliner.png",
             "group": "2",
             "no_discount": false,
-            "floor_shadow": true,
+            "floor_shadow": false,
+            "shadow_y": 0,
+            "shadow_x": 0,
+            "shadow_size": 100,
+            "shadow_strength": 100
+          }
+        },
+        "finish_UaXaWp": {
+          "type": "finish",
+          "settings": {
+            "product": "mulliner-mandarin-bentley-6-in-1-stroller-trike-copy",
+            "name": "Mandarin",
+            "swatch": "#c9c3bb",
+            "thumb": "shopify://shop_images/Mandarin_Muliner.png",
+            "group": "2",
+            "no_discount": false,
+            "floor_shadow": false,
+            "shadow_y": 0,
+            "shadow_x": 0,
+            "shadow_size": 100,
+            "shadow_strength": 100
+          }
+        },
+        "finish_wMeNhL": {
+          "type": "finish",
+          "settings": {
+            "product": "mulliner-cool-stone-bentley-6-in-1-stroller-trike",
+            "name": "Cool Stone",
+            "swatch": "#c9c3bb",
+            "thumb": "shopify://shop_images/CoolStone_Muliner.png",
+            "group": "2",
+            "no_discount": false,
+            "floor_shadow": false,
+            "shadow_y": 0,
+            "shadow_x": 0,
+            "shadow_size": 100,
+            "shadow_strength": 100
+          }
+        },
+        "finish_WKVheG": {
+          "type": "finish",
+          "settings": {
+            "product": "black-bentley-foldable-tricycle",
+            "name": "Metamorphic",
+            "swatch": "#c9c3bb",
+            "thumb": "shopify://shop_images/Metamorphic_FT1.png",
+            "group": "3",
+            "no_discount": false,
+            "floor_shadow": false,
+            "shadow_y": 0,
+            "shadow_x": 0,
+            "shadow_size": 100,
+            "shadow_strength": 100
+          }
+        },
+        "finish_mAnkR7": {
+          "type": "finish",
+          "settings": {
+            "product": "gold-bentley-foldable-tricycle",
+            "name": "Hidden Depths",
+            "swatch": "#c9c3bb",
+            "thumb": "shopify://shop_images/HiddenDepths_FT1.png",
+            "group": "3",
+            "no_discount": false,
+            "floor_shadow": false,
+            "shadow_y": 0,
+            "shadow_x": 0,
+            "shadow_size": 100,
+            "shadow_strength": 100
+          }
+        },
+        "finish_aFzqhq": {
+          "type": "finish",
+          "settings": {
+            "product": "cool-stone-bentley-foldable-tricycle",
+            "name": "Cool Crystal",
+            "swatch": "#c9c3bb",
+            "thumb": "shopify://shop_images/PurpleShade_FT1.png",
+            "group": "3",
+            "no_discount": false,
+            "floor_shadow": false,
+            "shadow_y": 0,
+            "shadow_x": 0,
+            "shadow_size": 100,
+            "shadow_strength": 100
+          }
+        },
+        "finish_UHjXXH": {
+          "type": "finish",
+          "settings": {
+            "product": "cool-stone-bentley-foldable-tricycle",
+            "name": "Cool Crystal",
+            "swatch": "#c9c3bb",
+            "thumb": "shopify://shop_images/CoolCyrstal_FT1.png",
+            "group": "3",
+            "no_discount": false,
+            "floor_shadow": false,
             "shadow_y": 0,
             "shadow_x": 0,
             "shadow_size": 100,
@@ -267,14 +403,22 @@
         }
       },
       "block_order": [
+        "finish_FCUV9Y",
         "finish_MBQjDC",
         "finish_UpkQjR",
         "finish_hXiUT8",
         "finish_rXzNUE",
         "finish_f8TbTi",
+        "finish_JJe7K7",
         "finish_wcHwcm",
         "finish_BQhXQy",
-        "finish_QRczaC"
+        "finish_QRczaC",
+        "finish_UaXaWp",
+        "finish_wMeNhL",
+        "finish_WKVheG",
+        "finish_mAnkR7",
+        "finish_aFzqhq",
+        "finish_UHjXXH"
       ],
       "name": "BT Trike buy box",
       "settings": {
@@ -319,12 +463,288 @@
         "button_bg": "#a83f2f",
         "button_text": "#ffffff"
       }
+    },
+    "gift_review_hYVNpj": {
+      "type": "gift-review",
+      "blocks": {
+        "review_6QeLbX": {
+          "type": "review",
+          "settings": {
+            "image": "shopify://shop_images/OnyxBlack2_f17d128e-00db-4d33-9634-3e7db835da76.png",
+            "rating": 5,
+            "quote": "It has turned our winter walks into a holiday tradition.",
+            "text": "We got this right before Christmas and couldn’t love it more. Beyond how smoothly it handles, it’s a total head-turner on every neighborhood stroll with craftsmanship that truly stands out.",
+            "author": "Raquel L.",
+            "role": "Bentley Trike owner"
+          }
+        },
+        "review_Rx6nkz": {
+          "type": "review",
+          "settings": {
+            "image": "shopify://shop_images/The_first_neighborhood_ride.png",
+            "rating": 5,
+            "quote": "The highlight of Christmas morning.",
+            "text": "We surprised our grandson with this under the tree and it was the star of the holidays. The craftsmanship is pure luxury, it glides effortlessly, and he wants to go for a ride every single day. The best Christmas gift we’ve ever given!",
+            "author": "Eleanor M.",
+            "role": "Bentley Trike owner"
+          }
+        },
+        "review_wCWEXg": {
+          "type": "review",
+          "settings": {
+            "image": "shopify://shop_images/SequinBlue3_f47b7f8a-ecbd-4791-824c-4efce4337e5e.png",
+            "rating": 5,
+            "quote": "So rich and classy — Santa really outdid himself.",
+            "text": "We put this under the tree for our daughter and it’s easily our favorite gift of the season. I wish I could afford a real Bentley, but she definitely rides in style with this!",
+            "author": "Autumn R.",
+            "role": "Bentley Trike owner"
+          }
+        }
+      },
+      "block_order": [
+        "review_6QeLbX",
+        "review_Rx6nkz",
+        "review_wCWEXg"
+      ],
+      "name": "BT Gift Reviews",
+      "settings": {
+        "heading": "In their words",
+        "label": "Notes from Bentley Trike families",
+        "autoplay": 7,
+        "photo_fit": "whole",
+        "height": 860,
+        "blur": 28,
+        "overlay": 40,
+        "text_color": "#ffffff",
+        "bg": "#1a1a1a",
+        "heading_font": "playfair_display_n4",
+        "body_font": "poppins_n4"
+      }
+    },
+    "bt_hp_stages_Tigp3m": {
+      "type": "bt-hp-stages",
+      "blocks": {
+        "stage_8gtTTn": {
+          "type": "stage",
+          "settings": {
+            "title": "Infant Stroller",
+            "age": "6 months & up",
+            "short_age": "6 mo",
+            "text": "The seat turns to face you, canopy up, for the very first outings.",
+            "image": "shopify://shop_images/Christmas_Landscape_Mobile_875b801e-5ec3-4940-b945-15a672283870.png"
+          }
+        },
+        "stage_mVTqTA": {
+          "type": "stage",
+          "settings": {
+            "title": "Front-Facing Stroller",
+            "age": "6 months & up",
+            "short_age": "6 mo+",
+            "text": "Turned forward — the front-row view of every walk, with you steering.",
+            "image": "shopify://shop_images/Front-Facing_Stroller_b07fd614-d002-45c3-9239-3fdd1177ad06.png"
+          }
+        },
+        "stage_rqbjNd": {
+          "type": "stage",
+          "settings": {
+            "title": "Guided Trike",
+            "age": "12 months & up",
+            "short_age": "12 mo",
+            "text": "Feet on the pedals while you guide and steer from the push handle.",
+            "image": "shopify://shop_images/Guided_Trike_8deb87ca-d38a-4fc6-a151-5c7b973085db.png"
+          }
+        },
+        "stage_pcEUfg": {
+          "type": "stage",
+          "settings": {
+            "title": "Training Trike",
+            "age": "24 months & up",
+            "short_age": "24 mo",
+            "text": "Free-handlebar mode lets them turn the wheel while you stay in control.",
+            "image": "shopify://shop_images/Training_Trike_c4a59c84-85f4-45d7-82c5-7edc939649dc.png"
+          }
+        },
+        "stage_EpVwCd": {
+          "type": "stage",
+          "settings": {
+            "title": "Solo Ride",
+            "age": "48 months & up",
+            "short_age": "48 mo",
+            "text": "Handle off, guard bar away. A classic trike, entirely their own.",
+            "image": "shopify://shop_images/Solo_Ride_e751605f-3eb0-4276-ab97-6bf8380e9311_224822fc-be2b-4a7b-9481-1135aa3781b0.png"
+          }
+        }
+      },
+      "block_order": [
+        "stage_8gtTTn",
+        "stage_mVTqTA",
+        "stage_rqbjNd",
+        "stage_pcEUfg",
+        "stage_EpVwCd"
+      ],
+      "name": "BT Growth stages",
+      "settings": {
+        "label": "6-in-1 convertible · From 6 months",
+        "heading": "It grows up",
+        "heading_italic": "with them.",
+        "text": "One Bentley that changes shape as they grow — from the first walk you steer to the first ride they steer themselves.",
+        "image": "shopify://shop_images/Christmas_Landscape_Mobile_875b801e-5ec3-4940-b945-15a672283870.png",
+        "lede_mobile": true,
+        "header_space_mobile": 64,
+        "photo_shape_mobile": "1x1",
+        "autoplay": true,
+        "seconds": 6,
+        "hint": "Tap a stage on the growth chart, or use the arrows.",
+        "button_label": "Choose your finish",
+        "button_link": "",
+        "heading_size": 100,
+        "heading_size_mobile": 100,
+        "bg": "#f8f4ef",
+        "ink": "#1a1a1a",
+        "accent": "#a83f2f"
+      }
+    },
+    "accordion_content_MPe9BD": {
+      "type": "accordion-content",
+      "blocks": {
+        "item_nXLF9a": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "icon_width": 20,
+            "title": "Will it arrive before Christmas?",
+            "content": "<p>Orders placed by our holiday cutoff date are guaranteed to leave our facility on schedule to arrive before December 25 under standard carrier transit times. While we ensure timely dispatch from our warehouse, unexpected carrier delays once your package is in transit are outside of our control—so we recommend ordering early for peace of mind!</p><p><em>Please note: If you add a complimentary Bentley Ride-On Car to your order, your Bentley Trike will ship right away, while the Ride-On Car will ship separately at no extra cost as it is currently on pre-order.</em></p>",
+            "page": ""
+          }
+        },
+        "item_CeDFic": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "icon_width": 20,
+            "title": "Do you have instructional videos for the Bentley Trike?",
+            "content": "<p>We know how special the celebration is, so we make assembly effortless. Every trike comes with step-by-step video guides, safety tips, and stage-by-stage walkthroughs to ensure you're ready to roll right out of the box.</p><p>Watch our full library anytime here: <a href=\"https://bentleytrike.com/pages/bentley-trike-instructional-videos\" target=\"_blank\" title=\"Bentley Trike Instructional Videos\"><strong>Bentley Trike Instructional Videos</strong></a>.</p>",
+            "page": ""
+          }
+        },
+        "item_HgXbCf": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "icon_width": 20,
+            "title": "Can it be passed down or refreshed as they grow?",
+            "content": "<p>Designed to last well beyond the early years, the Bentley Trike is built for everyday adventure and future siblings alike. If you ever need a fresh set of wheels, hardware, or replacement pieces, you can easily restore your trike with <a href=\"https://bentleytrike.ca/products/bentley-trike-spare-parts?_pos=1&_psq=spare&_psid=971d353e3&_ss=e&variant=46737726668967\" target=\"_blank\" title=\"https://bentleytrike.ca/products/bentley-trike-spare-parts?_pos=1&_psq=spare&_psid=971d353e3&_ss=e&variant=46737726668967\">official Bentley spare parts here</a></p>",
+            "page": ""
+          }
+        },
+        "item_9aD39L": {
+          "type": "item",
+          "settings": {
+            "icon": "none",
+            "icon_width": 20,
+            "title": "How does the official Bentley warranty protect our gift?",
+            "content": "<p>A milestone gift should come with lasting confidence. Every trike purchased directly through our official store includes a comprehensive <strong>2-year manufacturer warranty</strong>.</p><p>If you ever need assistance or dedicated support, simply submit your order details and our care team will resolve it promptly.</p><p><em>Please note : Warranty coverage applies exclusively to purchases made directly from us. If purchased elsewhere, kindly reach out to the original retailer for assistance.</em></p>",
+            "page": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_nXLF9a",
+        "item_CeDFic",
+        "item_HgXbCf",
+        "item_9aD39L"
+      ],
+      "name": "Accordion content",
+      "settings": {
+        "full_width": true,
+        "subheading": "",
+        "title": "From Under the Tree to Their First Solo Ride.",
+        "content": "<p>A gift this good should come with answers. Order your trike by December 14 for Christmas delivery. Our step-by-step guides, real support and 2-year warranty are here from the first unboxing to every stage they grow into.</p>",
+        "button_text": "",
+        "button_url": "",
+        "text_position": "start",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "heading_color": "",
+        "heading_gradient": "",
+        "button_background": "",
+        "button_text_color": "",
+        "accordion_background": "",
+        "accordion_text_color": ""
+      }
+    },
+    "git_banner_8PVEbV": {
+      "type": "git-banner",
+      "name": "BT Gift Banner",
+      "settings": {
+        "image": "shopify://shop_images/compressed_Generated_with_Kive.ai_-_Change_only_the_dad_s_coat_to_a_long_black_coat._Keep_the_mom_s_black_coat__both_parents_faces_and_poses__the_child__red_ride-on_car__courtyard__li_a93abb89-5f4e-4a6e-985d-7cdab364afca.png",
+        "image_alt": "",
+        "overlay": 30,
+        "eyebrow": "THE SECOND GIFT",
+        "heading": "Comes the <em>open road</em>. &nbsp;",
+        "body": "From being guided in the stroller trike to driving their own electric Bentley. Discover ride-on cars designed for the milestone birthdays ahead.",
+        "button_label": "Explore the Ride-On Cars",
+        "button_link": "shopify://collections/bentley-ride-on-electric-cars",
+        "height": 640,
+        "height_mobile": 560,
+        "v_align": "flex-end",
+        "h_align": "flex-start",
+        "text_align": "left",
+        "text": "#ffffff",
+        "button_hover_text": "#1a1a1a",
+        "heading_font": "playfair_display_n4",
+        "body_font": "poppins_n4"
+      }
+    },
+    "closing_cta_MNRfRg": {
+      "type": "closing-cta",
+      "name": "BT Closing CTA",
+      "settings": {
+        "show_countdown": true,
+        "countdown_prefix": "ORDER BY DEC 14 FOR CHRISTMAS  · ENDS IN",
+        "offer_end": "2026-12-14 23:59",
+        "label": "",
+        "heading": "Under the tree by <em>Christmas</em>. &nbsp;",
+        "text": "Order your Bentley 6-in-1 or Foldable Trike by December 14 and it arrives before Christmas.",
+        "button_label": "ORDER FOR CHRISTMAS",
+        "button_link": "shopify://pages/the-bentley-trike-hidden-sale-1",
+        "min_height": 500,
+        "c_bg": "#16181C",
+        "c_text": "#ffffff",
+        "c_label": "#d9d0c5",
+        "c_btn_bg": "#a83f2f",
+        "c_btn_text": "#ffffff"
+      }
+    },
+    "newsletter_FtpNVW": {
+      "type": "newsletter",
+      "name": "Newsletter",
+      "settings": {
+        "full_width": true,
+        "show_icon": true,
+        "title": "Join the Bentley Trike Circle",
+        "content": "<p>Be the first to know about limited-edition releases, private holiday events, and milestone parenting inspiration.</p>",
+        "button_text": "Subscribe",
+        "subtext": "",
+        "background": "",
+        "background_gradient": "",
+        "text_color": "",
+        "button_background": "",
+        "button_text_color": ""
+      }
     }
   },
   "order": [
     "main",
     "gift_sticky_BzjDbj",
     "bt_hp_hero_slides_DbPxPE",
-    "bt_hp_trike_xjHYLC"
+    "bt_hp_trike_xjHYLC",
+    "gift_review_hYVNpj",
+    "bt_hp_stages_Tigp3m",
+    "accordion_content_MPe9BD",
+    "git_banner_8PVEbV",
+    "closing_cta_MNRfRg",
+    "newsletter_FtpNVW"
   ]
 }
