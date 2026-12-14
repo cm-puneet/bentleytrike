@@ -12,6 +12,18 @@
     "main": {
       "type": "main-product",
       "blocks": {
+        "bt_title_header": {
+          "type": "bt_title",
+          "settings": {
+            "badge": "New",
+            "use_product_badges": true,
+            "eyebrow": "",
+            "title_size": "h2",
+            "show_stars": true,
+            "stars_anchor": "reviews",
+            "stars_label": "Read the reviews"
+          }
+        },
         "title": {
           "type": "title",
           "disabled": true,
@@ -157,13 +169,6 @@
             "background": "",
             "text_color": ""
           }
-        },
-        "bt_title_header": {
-          "type": "bt_title",
-          "settings": {
-            "use_product_badges": true,
-            "eyebrow": ""
-          }
         }
       },
       "block_order": [
@@ -189,7 +194,13 @@
         "full_width": true,
         "show_fixed_add_to_cart": true,
         "desktop_media_width": 55,
-        "desktop_media_layout": "carousel_thumbnails_bottom",
+        "desktop_media_layout": "grid_highlight",
+        "bt_gallery_limit": 5,
+        "bt_gallery_more_text": "Load more photos",
+        "bt_gallery_less_text": "Load less photos",
+        "bt_gallery_gap": 4,
+        "bt_gallery_labels": true,
+        "bt_color_grouping": true,
         "mobile_media_size": "contained",
         "mobile_carousel_control": "thumbnails",
         "enable_video_autoplay": true,
@@ -463,7 +474,6 @@
         "item_ehyqMF": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/Stroller.png",
             "image_rotation_degrees": -2,
             "subheading": "",
             "title": "Infant Stroller",
@@ -520,7 +530,6 @@
         "slide_g44kbY": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/Stroller.png",
             "navigation_label": "Stage 1",
             "subheading": "SUITABLE FOR 6 MONTHS+",
             "title": "Infant Stroller",
@@ -638,7 +647,6 @@
           "type": "toggle",
           "disabled": true,
           "settings": {
-            "image": "shopify://shop_images/Anti_Slip_Pads.png",
             "badge": "",
             "time": "",
             "title": "Anti-Slide Pedals",
@@ -1038,7 +1046,6 @@
         "image_FY486D": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/LuxExpose-Bentley_Trike_Mulliner_Collection.webp",
             "title": "",
             "heading_tag": "h4",
             "link_url": "",
@@ -1104,7 +1111,6 @@
         "image_Xdkmne": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/Mulliner-_53.jpg",
             "title": "",
             "heading_tag": "h4",
             "link_url": "",
@@ -1147,7 +1153,6 @@
           "type": "collection",
           "settings": {
             "collection": "",
-            "image": "shopify://shop_images/Bentley_Trike_9243865b-e1f1-408f-b14e-dc2024fad33e.png",
             "subheading": "TRIKE",
             "title": "",
             "url": "shopify://products/bentley-6-in-1-convertible-stroller-trike",
@@ -1162,7 +1167,6 @@
           "type": "collection",
           "settings": {
             "collection": "",
-            "image": "shopify://shop_images/Bentley_Car.png",
             "subheading": "RIDE-ON CARS",
             "title": "",
             "url": "shopify://collections/bentley-ride-on-electric-cars",
@@ -1177,7 +1181,6 @@
           "type": "collection",
           "settings": {
             "collection": "",
-            "image": "shopify://shop_images/Bentley_Bike_7917e307-f774-4af5-bb65-7b71424ffcf8.png",
             "subheading": "BALANCE BIKE",
             "title": "",
             "url": "shopify://products/bentley-balance-bikes",
