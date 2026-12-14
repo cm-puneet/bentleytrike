@@ -12,17 +12,29 @@
     "main": {
       "type": "main-product",
       "blocks": {
+        "bt_title_header": {
+          "type": "bt_title",
+          "settings": {
+            "badge": "New",
+            "use_product_badges": true,
+            "eyebrow": "",
+            "title_size": "h2",
+            "show_stars": true,
+            "stars_anchor": "reviews",
+            "stars_label": "Read the reviews"
+          }
+        },
         "title": {
           "type": "title",
+          "disabled": true,
           "settings": {
             "heading_tag": "h3"
-          },
-          "disabled": true
+          }
         },
         "badges": {
           "type": "badges",
-          "settings": {},
-          "disabled": true
+          "disabled": true,
+          "settings": {}
         },
         "price": {
           "type": "price",
@@ -32,11 +44,11 @@
         },
         "rating": {
           "type": "rating",
+          "disabled": true,
           "settings": {
             "show_empty": false,
             "show_rating_pos": true
-          },
-          "disabled": true
+          }
         },
         "inventory_Cibqgw": {
           "type": "inventory",
@@ -153,13 +165,6 @@
             "background": "",
             "text_color": ""
           }
-        },
-        "bt_title_header": {
-          "type": "bt_title",
-          "settings": {
-            "use_product_badges": true,
-            "eyebrow": ""
-          }
         }
       },
       "block_order": [
@@ -185,7 +190,13 @@
         "full_width": true,
         "show_fixed_add_to_cart": true,
         "desktop_media_width": 55,
-        "desktop_media_layout": "carousel_thumbnails_bottom",
+        "desktop_media_layout": "grid_highlight",
+        "bt_gallery_limit": 5,
+        "bt_gallery_more_text": "Load more photos",
+        "bt_gallery_less_text": "Load less photos",
+        "bt_gallery_gap": 4,
+        "bt_gallery_labels": true,
+        "bt_color_grouping": true,
         "mobile_media_size": "contained",
         "mobile_carousel_control": "thumbnails",
         "enable_video_autoplay": true,
@@ -398,7 +409,6 @@
         "item_ehyqMF": {
           "type": "item",
           "settings": {
-            "image": "shopify://shop_images/Stroller.png",
             "image_rotation_degrees": -2,
             "subheading": "",
             "title": "Infant Stroller",
@@ -455,7 +465,6 @@
         "slide_g44kbY": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/Stroller.png",
             "navigation_label": "Stage 1",
             "subheading": "SUITABLE FOR 6 MONTHS+",
             "title": "Infant Stroller",
@@ -575,7 +584,6 @@
           "type": "toggle",
           "disabled": true,
           "settings": {
-            "image": "shopify://shop_images/10_96f27264-ef75-4e59-a4ce-4ae492082de3.jpg",
             "badge": "",
             "time": "",
             "title": "Replica Continental GT Mulliner Wheels",
@@ -717,7 +725,6 @@
         "custom_FJCBRr": {
           "type": "custom",
           "settings": {
-            "image": "shopify://shop_images/Stage_1A.png",
             "title": "Infant Stroller",
             "sub_title": "Stage 1A: FOR 6 MONTHS & UP",
             "url": ""
@@ -726,7 +733,6 @@
         "custom_Q7cyFW": {
           "type": "custom",
           "settings": {
-            "image": "shopify://shop_images/Stage_1B.png",
             "title": "Front-Facing Stroller",
             "sub_title": "Stage 1B: FOR 6 MONTHS & UP",
             "url": ""
@@ -735,7 +741,6 @@
         "custom_ygUDja": {
           "type": "custom",
           "settings": {
-            "image": "shopify://shop_images/Stage_2_83445dae-bb9a-4a32-a952-7857ef222c76.png",
             "title": "Guided Trike",
             "sub_title": "Stage 2: FOR 12 MONTHS & UP",
             "url": ""
@@ -744,7 +749,6 @@
         "custom_RHPgqm": {
           "type": "custom",
           "settings": {
-            "image": "shopify://shop_images/Stage_4_b229a295-7d2c-4304-a222-6f256f4def1a.png",
             "title": "Training Trike",
             "sub_title": "Stage 3: 24 MONTHS & UP",
             "url": ""
@@ -753,7 +757,6 @@
         "custom_mcpW74": {
           "type": "custom",
           "settings": {
-            "image": "shopify://shop_images/Stage_5.png",
             "title": "Solo Ride",
             "sub_title": "STAGE 4: 48 MONTHS & UP",
             "url": ""
@@ -880,7 +883,7 @@
         "image_zFnQ9k": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/Scooter_2.jpg",
+            "image": "shopify://shop_images/scooter_2.jpg",
             "title": "Mcs02",
             "heading_tag": "h5",
             "link_url": "",
@@ -1011,7 +1014,6 @@
           "type": "image",
           "disabled": true,
           "settings": {
-            "image": "shopify://shop_images/LuxExpose-Bentley_Trike_Mulliner_Collection.webp",
             "title": "",
             "heading_tag": "h4",
             "link_url": "",
@@ -1077,7 +1079,7 @@
         "image_e8ERx6": {
           "type": "image",
           "settings": {
-            "image": "shopify://shop_images/McLaren_1.jpg",
+            "image": "shopify://shop_images/mclaren_1.jpg",
             "title": "",
             "heading_tag": "h4",
             "link_url": "",
@@ -1143,7 +1145,6 @@
           "type": "collection",
           "settings": {
             "collection": "",
-            "image": "shopify://shop_images/Bentley_Trike_9243865b-e1f1-408f-b14e-dc2024fad33e.png",
             "subheading": "TRIKE",
             "title": "",
             "url": "shopify://products/bentley-6-in-1-convertible-stroller-trike",
@@ -1158,7 +1159,6 @@
           "type": "collection",
           "settings": {
             "collection": "",
-            "image": "shopify://shop_images/Bentley_Car.png",
             "subheading": "RIDE-ON CARS",
             "title": "",
             "url": "shopify://collections/bentley-ride-on-electric-cars",
@@ -1173,7 +1173,6 @@
           "type": "collection",
           "settings": {
             "collection": "",
-            "image": "shopify://shop_images/Bentley_Bike_7917e307-f774-4af5-bb65-7b71424ffcf8.png",
             "subheading": "BALANCE BIKE",
             "title": "",
             "url": "shopify://products/bentley-balance-bikes",
