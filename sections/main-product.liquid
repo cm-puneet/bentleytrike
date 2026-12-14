@@ -1877,6 +1877,57 @@ quick buy information in a template, that will be extracted in JS, but ensure it
       "default": "carousel_thumbnails_left"
     },
     {
+      "type": "header",
+      "content": "BT: gallery"
+    },
+    {
+      "type": "range",
+      "id": "bt_gallery_limit",
+      "label": "Desktop images before Load more",
+      "info": "Grid layouts only. 0 shows every image.",
+      "min": 0,
+      "max": 12,
+      "step": 1,
+      "default": 0
+    },
+    {
+      "type": "text",
+      "id": "bt_gallery_more_text",
+      "label": "Load more button text",
+      "default": "Load more photos"
+    },
+    {
+      "type": "text",
+      "id": "bt_gallery_less_text",
+      "label": "Load less button text",
+      "default": "Load less photos"
+    },
+    {
+      "type": "range",
+      "id": "bt_gallery_gap",
+      "label": "Desktop gap between images",
+      "info": "Used when Load more or image labels are on. The foldable page uses 4px.",
+      "min": 0,
+      "max": 24,
+      "step": 1,
+      "unit": "px",
+      "default": 4
+    },
+    {
+      "type": "checkbox",
+      "id": "bt_gallery_labels",
+      "label": "Show image labels",
+      "info": "Image alt text written as LABEL | description shows LABEL on the image (30 characters max).",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "bt_color_grouping",
+      "label": "Group images by colour",
+      "info": "Picking a colour shows only that colour's images: its variant image and the images after it, up to the next colour's variant image. Images before the first variant image always show.",
+      "default": false
+    },
+    {
       "type":"select",
       "id": "mobile_media_size",
       "label": "Mobile media size",

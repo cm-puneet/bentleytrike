@@ -45,9 +45,75 @@ only way to do it on Shopify right now.
       endif
     endfor
   endif
+
+  comment
+    BT colour grouping (setting bt_color_grouping). Each colour's linked variant image starts that colour's group; the
+    images after it, up to the next colour's linked image, belong to the same colour. Images before the first linked
+    image are shared and always show. If the selected colour has no linked image, nothing is hidden.
+  endcomment
+  if section.settings.bt_color_grouping and product.variants.size > 1
+    assign bt_option = null
+    for option in product.options_with_values
+      assign bt_name = option.name | downcase
+      if bt_name contains 'colo' or bt_name contains 'finish' or bt_name contains 'style'
+        assign bt_option = option
+        break
+      endif
+    endfor
+
+    if bt_option
+      assign bt_index = bt_option.position | minus: 1
+      assign bt_map = '|'
+      for variant in product.variants
+        if variant.featured_media
+          assign bt_pair = variant.featured_media.id | append: '=' | append: variant.options[bt_index] | append: '|'
+          assign bt_probe = '|' | append: bt_pair
+          unless bt_map contains bt_probe
+            assign bt_map = bt_map | append: bt_pair
+          endunless
+        endif
+      endfor
+
+      assign bt_selected = bt_option.selected_value
+      assign bt_selected_probe = '=' | append: bt_selected | append: '|'
+
+      if bt_map contains bt_selected_probe
+        assign bt_group = ''
+        for media in product.media
+          assign bt_probe = '|' | append: media.id | append: '='
+          if bt_map contains bt_probe
+            assign bt_group = bt_map | split: bt_probe | last | split: '|' | first
+          endif
+          if bt_group != blank and bt_group != bt_selected and media != default_media
+            assign media_position = media.position | sort
+            unless filtered_indexes contains media.position
+              assign filtered_indexes = filtered_indexes | concat: media_position
+            endunless
+          endif
+        endfor
+      endif
+    endif
+  endif
+
+  assign bt_more_limit = 0
+  if section.settings.desktop_media_layout contains 'grid' and section.settings.bt_gallery_limit > 0
+    assign bt_more_limit = section.settings.bt_gallery_limit
+  endif
+
+  comment
+    Hide the images past the limit in the markup itself (not only from JS), so they are not downloaded until
+    "Load more" is clicked and the button is there from the first paint.
+  endcomment
+  assign bt_visible_count = product.media.size | minus: filtered_indexes.size
+  assign bt_shown = 0
 -%}
 
-<product-gallery form="{{ product_form_id }}" filtered-indexes="{{ filtered_indexes | json }}" {%- if section.settings.enable_image_zoom -%}allow-zoom="{{ section.settings.max_image_zoom_level }}"{% endif %} class="product-gallery {% if section.settings.mobile_carousel_control contains 'dots' %}product-gallery--mobile-dots{% endif %} {% if section.settings.desktop_media_layout contains 'grid' %}product-gallery--desktop-grid{% else %}product-gallery--desktop-carousel{% endif %} {% if section.settings.desktop_media_layout == 'carousel_thumbnails_left' %}product-gallery--desktop-thumbnails-left{% endif %} {% if section.settings.mobile_media_size == 'expanded' %}product-gallery--mobile-expanded{% endif %}">
+{%- if bt_more_limit > 0 or section.settings.bt_gallery_labels -%}
+  {%- render 'bt-gallery-css' -%}
+  {%- if bt_more_limit > 0 -%}<script src="{{ 'bt-gallery.js' | asset_url }}" defer></script>{%- endif -%}
+{%- endif -%}
+
+<product-gallery form="{{ product_form_id }}" filtered-indexes="{{ filtered_indexes | json }}" {% if bt_more_limit > 0 %}data-bt-more="{{ bt_more_limit }}" data-bt-more-text="{{ section.settings.bt_gallery_more_text | default: 'Load more photos' | escape }}" data-bt-less-text="{{ section.settings.bt_gallery_less_text | default: 'Load less photos' | escape }}"{% endif %} {% if section.settings.desktop_media_layout contains 'grid' and section.settings.bt_gallery_gap != blank %}{% if bt_more_limit > 0 or section.settings.bt_gallery_labels %}style="--bt-gallery-gap: {{ section.settings.bt_gallery_gap }}px"{% endif %}{% endif %} {%- if section.settings.enable_image_zoom -%}allow-zoom="{{ section.settings.max_image_zoom_level }}"{% endif %} class="product-gallery {% if section.settings.mobile_carousel_control contains 'dots' %}product-gallery--mobile-dots{% endif %} {% if section.settings.desktop_media_layout contains 'grid' %}product-gallery--desktop-grid{% else %}product-gallery--desktop-carousel{% endif %} {% if section.settings.desktop_media_layout == 'carousel_thumbnails_left' %}product-gallery--desktop-thumbnails-left{% endif %} {% if section.settings.mobile_media_size == 'expanded' %}product-gallery--mobile-expanded{% endif %}">
   {%- capture page_dots -%}
     <page-dots class="page-dots {% if section.settings.mobile_carousel_control == 'floating_dots' %}page-dots--blurred{% endif %} md:hidden" aria-controls="{{ product_gallery_id }}">
       {%- for media in product.media -%}
@@ -95,7 +161,12 @@ only way to do it on Shopify right now.
               {%- capture sizes -%}(max-width: 740px) calc(100vw - 40px), (max-width: 999px) calc(100vw - 64px), {% if forloop.first or media_attached_to_variant contains media.src %}min(1200px, 60vw){% else %}min(580px, 30vw){% endif %}{%- endcapture -%}
           {%- endcase -%}
 
-          <div class="product-gallery__media {% if media.alt contains '@expand' %}product-gallery__media--expand{% endif %} {% if section.settings.mobile_carousel_control != 'free_scroll' %}snap-center{% endif %}" data-media-type="{{ media.media_type }}" data-media-id="{{ media.id }}" {% if filtered_indexes contains media.position %}hidden{% endif %}>
+          {%- assign bt_more_class = '' -%}
+          {%- unless filtered_indexes contains media.position -%}
+            {%- assign bt_shown = bt_shown | plus: 1 -%}
+            {%- if bt_more_limit > 0 and bt_shown > bt_more_limit -%}{%- assign bt_more_class = 'bt-more-hidden' -%}{%- endif -%}
+          {%- endunless -%}
+          <div class="product-gallery__media {{ bt_more_class }} {% if media.alt contains '@expand' %}product-gallery__media--expand{% endif %} {% if section.settings.mobile_carousel_control != 'free_scroll' %}snap-center{% endif %}" data-media-type="{{ media.media_type }}" data-media-id="{{ media.id }}" {% if filtered_indexes contains media.position %}hidden{% endif %}>
             {%- if default_media == media -%}
               {%- assign preload = true -%}
             {%- else -%}
@@ -103,6 +174,11 @@ only way to do it on Shopify right now.
             {%- endif -%}
 
             {%- render 'media', media: media, sizes: sizes, preload: preload, autoplay: section.settings.enable_video_autoplay, loop: section.settings.enable_video_looping, group: 'product' -%}
+
+            {%- if section.settings.bt_gallery_labels and media.alt contains '|' -%}
+              {%- assign bt_label = media.alt | split: '|' | first | strip -%}
+              {%- if bt_label != blank and bt_label.size <= 30 -%}<span class="bt-gallery-tag">{{ bt_label | escape }}</span>{%- endif -%}
+            {%- endif -%}
 
             {%- if section.settings.enable_image_zoom and section.settings.desktop_media_layout contains 'grid' and media.media_type == 'image' -%}
               <div class="product-gallery__zoom hidden md:block">
@@ -129,6 +205,10 @@ only way to do it on Shopify right now.
         {{- page_dots -}}
       {%- endif -%}
     </div>
+
+    {%- if bt_more_limit > 0 and product.media.size > bt_more_limit -%}
+      <button type="button" class="bt-gallery-more button button--outline w-full" aria-expanded="false" {% if bt_visible_count <= bt_more_limit %}hidden{% endif %}>{{ section.settings.bt_gallery_more_text | default: 'Load more photos' | escape }}</button>
+    {%- endif -%}
 
     {%- comment -%}
     ----------------------------------------------------------------------------------------------------------------------
