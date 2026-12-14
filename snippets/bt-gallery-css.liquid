@@ -1,0 +1,13 @@
+{%- comment -%} BT product gallery styles (inline: tiny, and placed before the main image, so no extra render-blocking request). {%- endcomment -%}
+<style>
+.bt-gallery-tag { position: absolute; left: 16px; bottom: 16px; z-index: 1; pointer-events: none; background: rgb(26 26 26 / .8); color: #fff; font-size: 11px; font-weight: 700; line-height: 1.4; letter-spacing: .1em; padding: 4px 10px; text-transform: uppercase; }
+.bt-gallery-more { display: none; letter-spacing: .12em; text-transform: uppercase; }
+@media screen and (max-width: 999px) {
+  .bt-gallery-tag { left: 12px; bottom: 12px; font-size: 10px; }
+}
+@media screen and (min-width: 1000px) {
+  product-gallery[style*="--bt-gallery-gap"] .product-gallery__media-list { --product-gallery-media-list-gap: var(--bt-gallery-gap); }
+  .product-gallery__media.bt-more-hidden { display: none !important; }
+  .bt-gallery-more:not([hidden]) { display: flex; justify-content: center; margin-top: max(var(--bt-gallery-gap, 12px), 12px); }
+}
+</style>
