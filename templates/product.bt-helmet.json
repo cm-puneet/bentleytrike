@@ -12,25 +12,37 @@
     "main": {
       "type": "main-product",
       "blocks": {
+        "bt_title_header": {
+          "type": "bt_title",
+          "settings": {
+            "badge": "New",
+            "use_product_badges": true,
+            "eyebrow": "",
+            "title_size": "h2",
+            "show_stars": true,
+            "stars_anchor": "reviews",
+            "stars_label": "Read the reviews"
+          }
+        },
         "title": {
           "type": "title",
+          "disabled": true,
           "settings": {
             "heading_tag": "h3"
-          },
-          "disabled": true
+          }
         },
         "badges": {
           "type": "badges",
-          "settings": {},
-          "disabled": true
+          "disabled": true,
+          "settings": {}
         },
         "rating": {
           "type": "rating",
+          "disabled": true,
           "settings": {
             "show_empty": false,
             "show_rating_pos": false
-          },
-          "disabled": true
+          }
         },
         "price": {
           "type": "price",
@@ -156,13 +168,6 @@
             "background": "",
             "text_color": ""
           }
-        },
-        "bt_title_header": {
-          "type": "bt_title",
-          "settings": {
-            "use_product_badges": true,
-            "eyebrow": ""
-          }
         }
       },
       "block_order": [
@@ -188,7 +193,13 @@
         "full_width": true,
         "show_fixed_add_to_cart": true,
         "desktop_media_width": 55,
-        "desktop_media_layout": "carousel_thumbnails_bottom",
+        "desktop_media_layout": "grid_highlight",
+        "bt_gallery_limit": 5,
+        "bt_gallery_more_text": "Load more photos",
+        "bt_gallery_less_text": "Load less photos",
+        "bt_gallery_gap": 4,
+        "bt_gallery_labels": true,
+        "bt_color_grouping": true,
         "mobile_media_size": "contained",
         "mobile_carousel_control": "thumbnails",
         "enable_video_autoplay": true,
