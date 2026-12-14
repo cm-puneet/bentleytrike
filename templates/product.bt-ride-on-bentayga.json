@@ -208,7 +208,7 @@
         "bt_gallery_less_text": "Load less photos",
         "bt_gallery_gap": 4,
         "bt_gallery_labels": true,
-        "bt_color_grouping": false,
+        "bt_color_grouping": true,
         "mobile_media_size": "contained",
         "mobile_carousel_control": "thumbnails",
         "enable_video_autoplay": true,
