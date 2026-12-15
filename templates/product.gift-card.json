@@ -9,28 +9,156 @@
  */
 {
   "sections": {
+    "bt_hp_hero_slides_GK4mwV": {
+      "type": "bt-hp-hero-slides",
+      "blocks": {
+        "slide_3Ab3cM": {
+          "type": "slide",
+          "settings": {
+            "image": "shopify://shop_images/Bentley-Trike-Gift-Card-Hero-Wide-No-Text.jpg",
+            "image_mobile": "shopify://shop_images/Bentley-Trike-Gift-Card-Hero-Mobile.jpg",
+            "heading_1": "Left it too late?",
+            "heading_2": "Not anymore.",
+            "subheading": "Send a Bentley Trike e-gift card by email, instantly. They choose their finish, from $50 to $600.",
+            "meta_1": "",
+            "meta_2": "",
+            "meta_3": "",
+            "text": "",
+            "button_1_label": "",
+            "button_1_link": "",
+            "button_2_label": "",
+            "button_2_link": "",
+            "al_desktop": "default",
+            "v_desktop": "default",
+            "v_mobile": "default",
+            "al_mobile": "default",
+            "side_dark": 0
+          }
+        },
+        "slide_GBfT7W": {
+          "type": "slide",
+          "disabled": true,
+          "settings": {
+            "heading_1": "Hand-finished,",
+            "heading_2": "the Mulliner way.",
+            "subheading": "",
+            "meta_1": "Mulliner editions",
+            "meta_2": "Quilted leather-look seat",
+            "meta_3": "Limited colours",
+            "text": "Diamond quilting, hand-painted coachlines and colours drawn from Bentley's Mulliner studio.",
+            "button_1_label": "Shop Mulliner",
+            "button_1_link": "",
+            "button_2_label": "",
+            "button_2_link": "",
+            "al_desktop": "default",
+            "v_desktop": "default",
+            "v_mobile": "default",
+            "al_mobile": "default",
+            "side_dark": 0
+          }
+        },
+        "slide_jBkUJA": {
+          "type": "slide",
+          "disabled": true,
+          "settings": {
+            "heading_1": "Folds in one move,",
+            "heading_2": "goes everywhere.",
+            "subheading": "",
+            "meta_1": "The Folding Trike",
+            "meta_2": "Travel-ready",
+            "meta_3": "From 10 months",
+            "text": "Collapses flat with one hand, small enough for the boot or an overhead locker.",
+            "button_1_label": "Shop Folding",
+            "button_1_link": "",
+            "button_2_label": "",
+            "button_2_link": "",
+            "al_desktop": "default",
+            "v_desktop": "default",
+            "v_mobile": "default",
+            "al_mobile": "default",
+            "side_dark": 0
+          }
+        }
+      },
+      "block_order": [
+        "slide_3Ab3cM",
+        "slide_GBfT7W",
+        "slide_jBkUJA"
+      ],
+      "name": "BT Hero slideshow",
+      "settings": {
+        "show_intro": false,
+        "intro_once": false,
+        "intro_word": "BENTLEY",
+        "intro_top": "Officially licensed by Bentley Motors",
+        "intro_bottom": "Trike",
+        "autoplay": true,
+        "speed": 7,
+        "pause_hover": true,
+        "show_pause": true,
+        "show_arrows": true,
+        "show_counter": true,
+        "label": "Bentley Trike highlights",
+        "overlay": 0,
+        "height": "large",
+        "height_mobile": 58,
+        "allow_transparent_header": false,
+        "zoom": false,
+        "parallax": false,
+        "align": "left",
+        "v_desktop": "bottom",
+        "heading_width": 50,
+        "align_mobile": "left",
+        "v_mobile": "bottom",
+        "edge_mobile": 0,
+        "single_wide": true,
+        "buttons_mobile": "side",
+        "meta_mobile": true,
+        "text_mobile": true,
+        "heading_size": 100,
+        "heading_size_mobile": 100,
+        "text_color": "#ffffff",
+        "accent_color": "#d9d0c5",
+        "button_bg": "#ffffff",
+        "button_text": "#1a1a1a",
+        "intro_bg": "#1a1a1a",
+        "intro_text": "#f8f4ef"
+      }
+    },
     "main": {
       "type": "main-product",
       "blocks": {
+        "bt_title_header": {
+          "type": "bt_title",
+          "settings": {
+            "badge": "New",
+            "use_product_badges": true,
+            "eyebrow": "",
+            "title_size": "h2",
+            "show_stars": false,
+            "stars_anchor": "reviews",
+            "stars_label": "Read the reviews"
+          }
+        },
         "title": {
           "type": "title",
+          "disabled": true,
           "settings": {
             "heading_tag": "h3"
-          },
-          "disabled": true
+          }
         },
         "badges": {
           "type": "badges",
-          "settings": {},
-          "disabled": true
+          "disabled": true,
+          "settings": {}
         },
         "rating": {
           "type": "rating",
+          "disabled": true,
           "settings": {
             "show_empty": false,
             "show_rating_pos": true
-          },
-          "disabled": true
+          }
         },
         "price": {
           "type": "price",
@@ -110,13 +238,6 @@
             "background": "",
             "text_color": ""
           }
-        },
-        "bt_title_header": {
-          "type": "bt_title",
-          "settings": {
-            "use_product_badges": true,
-            "eyebrow": ""
-          }
         }
       },
       "block_order": [
@@ -140,6 +261,12 @@
         "show_fixed_add_to_cart": true,
         "desktop_media_width": 55,
         "desktop_media_layout": "carousel_thumbnails_bottom",
+        "bt_gallery_limit": 0,
+        "bt_gallery_more_text": "Load more photos",
+        "bt_gallery_less_text": "Load less photos",
+        "bt_gallery_gap": 4,
+        "bt_gallery_labels": false,
+        "bt_color_grouping": false,
         "mobile_media_size": "contained",
         "mobile_carousel_control": "thumbnails",
         "enable_video_autoplay": true,
@@ -161,8 +288,8 @@
           "settings": {
             "icon": "none",
             "icon_width": 20,
-            "title": "DETAILS",
-            "content": "<p>Write content to help your customers to better understand your products or policies.</p>",
+            "title": "DELIVERY",
+            "content": "<p>Delivered instantly by email, with a redeemable code. No shipping, no waiting and no processing fees.</p>",
             "page": ""
           }
         },
@@ -171,9 +298,9 @@
           "settings": {
             "icon": "none",
             "icon_width": 20,
-            "title": "HOW TO ASSEMBLE",
-            "content": "<p>Write content to help your customers to better understand your products or policies.</p>",
-            "page": "bentley-trike-assembly"
+            "title": "HOW TO REDEEM",
+            "content": "<p>Shop bentleytrike.com, add your favorite pieces to the cart, and enter the gift card code at checkout. Any remaining balance stays on the card for next time.</p>",
+            "page": ""
           }
         },
         "item_LLNwn9": {
@@ -181,8 +308,8 @@
           "settings": {
             "icon": "none",
             "icon_width": 20,
-            "title": "WARRANTY",
-            "content": "<p>Write content to help your customers to better understand your products or policies.</p>",
+            "title": "WHAT THEY CAN CHOOSE",
+            "content": "<p>Every Bentley 6-in-1 Stroller/Trike, Ride-On Car and accessory on bentleytrike.com, including the Bentley Kids Helmet and the Logo Light Projector.</p>",
             "page": ""
           }
         }
@@ -192,12 +319,11 @@
         "item_tVpzTf",
         "item_LLNwn9"
       ],
-      "disabled": true,
       "settings": {
         "full_width": true,
         "subheading": "DESCRIPTION",
-        "title": "Luxury in Every Detail",
-        "content": "<p>Inspired by the Bentley Continental GT, a luxury limited edition car  designed by the famous Bentley Motors LTD. The Bentley Mulliner Trike for kids is an exceptional, luxurious tricycle combining style, comfort, and functionality. Designed with utmost attention to detail, this tricycle is perfect for children who appreciate the finer things in life.</p>",
+        "title": "The Gift of Choice",
+        "content": "{{ product.description }}",
         "button_text": "",
         "button_url": "",
         "text_position": "start",
@@ -328,6 +454,182 @@
         "heading_gradient": ""
       }
     },
+    "text_with_icons_p4B4Jx": {
+      "type": "text-with-icons",
+      "blocks": {
+        "item_BaeMtf": {
+          "type": "item",
+          "settings": {
+            "icon": "picto-coupon",
+            "custom_icon": "shopify://shop_images/Gift_Card_600.png",
+            "mobile_icon_width": 120,
+            "icon_width": 120,
+            "icon_background_type": "none",
+            "icon_background": "",
+            "icon_color": "",
+            "title": "Choose an amount",
+            "content": "<p>Pick a value from $50 to $600, sent as a Bentley e-gift card they'll love to open.</p>"
+          }
+        },
+        "item_7UJPTq": {
+          "type": "item",
+          "settings": {
+            "icon": "picto-coupon",
+            "custom_icon": "shopify://shop_images/Schedule_it.png",
+            "mobile_icon_width": 120,
+            "icon_width": 120,
+            "icon_background_type": "none",
+            "icon_background": "",
+            "icon_color": "",
+            "title": "Schedule it",
+            "content": "<p>Add their name and a message, and choose the day it arrives, even Christmas morning.</p>"
+          }
+        },
+        "item_KgtjPN": {
+          "type": "item",
+          "settings": {
+            "icon": "picto-coupon",
+            "custom_icon": "shopify://shop_images/BlackBentleyFoldableTricycle_2_1253b2df-3de9-46fa-89d3-ca367681bb07.png",
+            "mobile_icon_width": 120,
+            "icon_width": 64,
+            "icon_background_type": "none",
+            "icon_background": "",
+            "icon_color": "",
+            "title": "They choose their Bentley",
+            "content": "<p>Any trike, ride-on car or accessory, in the finish they love.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "item_BaeMtf",
+        "item_7UJPTq",
+        "item_KgtjPN"
+      ],
+      "name": "Text with icons",
+      "settings": {
+        "full_width": true,
+        "stack_on_mobile": false,
+        "title": "UNDER THE TREE IN 3 STEPS",
+        "heading_tag": "h5",
+        "text_alignment": "center",
+        "icon_spacing": "medium",
+        "background": "",
+        "background_gradient": "",
+        "text_color": ""
+      }
+    },
+    "bt_hp_categories_VUCxYw": {
+      "type": "bt-hp-categories",
+      "blocks": {
+        "panel_zkmRji": {
+          "type": "panel",
+          "settings": {
+            "title": "Bentley Trikes",
+            "text": "",
+            "link": "shopify://products/bentley-6-in-1-convertible-stroller-trike",
+            "link_label": "Shop now",
+            "image": "shopify://shop_images/Bentley_Foldable_Trike_-_Gold_studio__20261125_073211_2.png"
+          }
+        },
+        "panel_ahPKc4": {
+          "type": "panel",
+          "settings": {
+            "title": "Ride-On Cars",
+            "text": "",
+            "link": "",
+            "link_label": "Shop now",
+            "image": "shopify://shop_images/Bentley_Bacalar_Electric_Ride-On_Car_for_Kids_20261125_073203_1.png"
+          }
+        },
+        "panel_BVR8xq": {
+          "type": "panel",
+          "settings": {
+            "title": "Balance Bikes",
+            "text": "",
+            "link": "",
+            "link_label": "Shop now",
+            "image": "shopify://shop_images/Folded_baby_stroller_20261125_075552_3_1.png"
+          }
+        },
+        "link_xreDNM": {
+          "type": "link",
+          "settings": {
+            "title": "Bentley Helmet",
+            "text": "Sophisticated styling with the safety features little riders need.",
+            "image": "shopify://shop_images/39.png",
+            "product": "",
+            "link": ""
+          }
+        },
+        "link_CTcL3L": {
+          "type": "link",
+          "settings": {
+            "title": "Logo Projector",
+            "text": "Casts the Bentley wings beneath your 6-in-1 Stroller Trike.",
+            "image": "shopify://shop_images/BentleyLogoLightProjectorfor6-in-1StrollerTrikev3.webp",
+            "product": "",
+            "link": ""
+          }
+        },
+        "link_jheG3g": {
+          "type": "link",
+          "settings": {
+            "title": "Balance Bikes",
+            "text": "McLaren scooters & bikes, Baghera ride-on cars and the Rito folding trike.",
+            "image": "shopify://shop_images/BentleyBb_Red2_21092088-12f9-43ca-9b3a-ba0f27719594.png",
+            "product": "",
+            "link": ""
+          }
+        },
+        "link_jRF6rn": {
+          "type": "link",
+          "disabled": true,
+          "settings": {
+            "title": "Partner Brands",
+            "text": "McLaren scooters & bikes, Baghera ride-on cars and the Rito folding trike.",
+            "product": "",
+            "link": ""
+          }
+        }
+      },
+      "block_order": [
+        "panel_zkmRji",
+        "panel_ahPKc4",
+        "panel_BVR8xq",
+        "link_xreDNM",
+        "link_CTcL3L",
+        "link_jheG3g",
+        "link_jRF6rn"
+      ],
+      "name": "BT Category split",
+      "settings": {
+        "label": "WHAT THEIR GIFT CARD CAN BUY",
+        "heading": "Their first",
+        "heading_italic": "Bentley.",
+        "link_label": "SEND A GIFT CARD",
+        "link_url": "",
+        "mark_word": "BENTLEY",
+        "mark_sub": "Kids Collection",
+        "photo_2_mode": "hover",
+        "desktop_layout": "cards",
+        "card_gap": 16,
+        "card_radius": 0,
+        "show_numbers": true,
+        "panel_height": 60,
+        "panel_height_mobile": 440,
+        "heading_size": 100,
+        "heading_size_mobile": 100,
+        "mini_space": 24,
+        "mini_space_mobile": 16,
+        "mini_img_size": 72,
+        "mini_img_fit": "contain",
+        "bg": "#f8f4ef",
+        "ink": "#1a1a1a",
+        "accent": "#a83f2f",
+        "sand": "#d9d0c5",
+        "hover_bg": "#efe8df"
+      }
+    },
     "related-products": {
       "type": "related-products",
       "settings": {
@@ -352,10 +654,13 @@
     }
   },
   "order": [
+    "bt_hp_hero_slides_GK4mwV",
     "main",
     "accordion_content_EGhnWC",
     "video_jdAKz9",
     "collection_list_8DP9UY",
+    "text_with_icons_p4B4Jx",
+    "bt_hp_categories_VUCxYw",
     "related-products"
   ]
 }
