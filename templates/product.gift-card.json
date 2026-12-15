@@ -536,7 +536,7 @@
           "settings": {
             "title": "Ride-On Cars",
             "text": "",
-            "link": "",
+            "link": "https://bentleytrike.ca/collections/bentley-ride-on-electric-cars",
             "link_label": "Shop now",
             "image": "shopify://shop_images/Bentley_Bacalar_Electric_Ride-On_Car_for_Kids_20261125_073203_1.png"
           }
@@ -544,9 +544,9 @@
         "panel_BVR8xq": {
           "type": "panel",
           "settings": {
-            "title": "Balance Bikes",
+            "title": "Folding Bentley Trikes",
             "text": "",
-            "link": "",
+            "link": "shopify://products/gold-bentley-foldable-tricycle",
             "link_label": "Shop now",
             "image": "shopify://shop_images/Folded_baby_stroller_20261125_075552_3_1.png"
           }
@@ -558,7 +558,7 @@
             "text": "Sophisticated styling with the safety features little riders need.",
             "image": "shopify://shop_images/39.png",
             "product": "",
-            "link": ""
+            "link": "shopify://products/bentley-helmet-collection"
           }
         },
         "link_CTcL3L": {
@@ -568,7 +568,7 @@
             "text": "Casts the Bentley wings beneath your 6-in-1 Stroller Trike.",
             "image": "shopify://shop_images/BentleyLogoLightProjectorfor6-in-1StrollerTrikev3.webp",
             "product": "",
-            "link": ""
+            "link": "shopify://products/bentley-logo-light-projector-for-6-in-1-stroller-trike"
           }
         },
         "link_jheG3g": {
@@ -578,7 +578,7 @@
             "text": "McLaren scooters & bikes, Baghera ride-on cars and the Rito folding trike.",
             "image": "shopify://shop_images/BentleyBb_Red2_21092088-12f9-43ca-9b3a-ba0f27719594.png",
             "product": "",
-            "link": ""
+            "link": "shopify://products/bentley-balance-bikes"
           }
         },
         "link_jRF6rn": {
@@ -607,7 +607,7 @@
         "heading": "Their first",
         "heading_italic": "Bentley.",
         "link_label": "SEND A GIFT CARD",
-        "link_url": "",
+        "link_url": "shopify://products/bentley-trike-gift-card",
         "mark_word": "BENTLEY",
         "mark_sub": "Kids Collection",
         "photo_2_mode": "hover",
@@ -632,6 +632,7 @@
     },
     "related-products": {
       "type": "related-products",
+      "disabled": true,
       "settings": {
         "recommendations_count": 4,
         "products": [],
