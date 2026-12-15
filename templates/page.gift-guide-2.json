@@ -80,22 +80,22 @@
           "settings": {
             "image": "shopify://shop_images/Christmas_Landscape_Mobile3_8d70bfb4-9621-43f1-bf22-7c400709dfa7.png",
             "image_mobile": "shopify://shop_images/Christmas_Landscape_Mobile3_2_b32428e7-b79c-4fbc-8be3-9911775d824f.png",
-            "heading_1": "Under the tree.",
-            "heading_2": "By Christmas.",
+            "heading_1": "Missed the cutoff?",
+            "heading_2": "It's Not Too Late",
             "subheading": "",
-            "meta_1": "ORDER BY DEC 14 · ARRIVES BEFORE CHRISTMAS",
+            "meta_1": "Still under the tree. By Christmas morning.",
             "meta_2": "",
             "meta_3": "",
-            "text": "Order the Bentley 6-in-1 or Foldable Trike by December 14 and it arrives in time for Christmas morning.",
-            "button_1_label": "Shop the Trike",
-            "button_1_link": "shopify://products/bentley-6-in-1-convertible-stroller-trike",
-            "button_2_label": "See how it grows",
+            "text": "Send a Bentley Trike e-gift card, scheduled for Christmas morning. They choose their finish, and the trike arrives in the new year.",
+            "button_1_label": "SEND A GIFT CARD",
+            "button_1_link": "shopify://products/bentley-trike-gift-card",
+            "button_2_label": "",
             "button_2_link": "",
             "al_desktop": "right",
             "v_desktop": "split",
             "v_mobile": "default",
             "al_mobile": "default",
-            "side_dark": 0
+            "side_dark": 55
           }
         }
       },
@@ -423,7 +423,7 @@
       "name": "BT Trike buy box",
       "settings": {
         "image_number": 1,
-        "label": "Order by Dec 14. Under the tree by the 25th. ",
+        "label": "",
         "heading": "The Bentley Trike in",
         "rating_text": "4.8 · 1,017 reviews",
         "rating_link": "",
@@ -443,8 +443,8 @@
         "assure_2": "Official USA distributor",
         "assure_3": "",
         "features": "Seat rotates 180° to face you\nElegant Essential Bag\nSignature Emblem\n5-point safety harness",
-        "more_label": "",
-        "more_link": "",
+        "more_label": "Need it by Christmas? Send an e-gift card instead.",
+        "more_link": "shopify://products/bentley-trike-gift-card",
         "discount_type": "percent",
         "discount_value": 30,
         "discount_code": "XMAS26",
@@ -495,7 +495,7 @@
             "image": "shopify://shop_images/SequinBlue3_f47b7f8a-ecbd-4791-824c-4efce4337e5e.png",
             "rating": 5,
             "quote": "So rich and classy — Santa really outdid himself.",
-            "text": "We put this under the tree for our daughter and it’s easily our favorite gift of the season. I wish I could afford a real Bentley, but she definitely rides in style with this!",
+            "text": "We put this under the tree for our daughter and it’s easily our favorite gift of the season.",
             "author": "Autumn R.",
             "role": "Bentley Trike owner"
           }
@@ -612,8 +612,8 @@
           "settings": {
             "icon": "none",
             "icon_width": 20,
-            "title": "Will it arrive before Christmas?",
-            "content": "<p>Orders placed by our holiday cutoff date are guaranteed to leave our facility on schedule to arrive before December 25 under standard carrier transit times. While we ensure timely dispatch from our warehouse, unexpected carrier delays once your package is in transit are outside of our control—so we recommend ordering early for peace of mind!</p><p><em>Please note: If you add a complimentary Bentley Ride-On Car to your order, your Bentley Trike will ship right away, while the Ride-On Car will ship separately at no extra cost as it is currently on pre-order.</em></p>",
+            "title": "Is it too late to order for Christmas?",
+            "content": "<p>Trikes ordered now arrive after Christmas. For a gift on the day, send a <a href=\"https://bentleytrike.ca/products/bentley-trike-gift-card?view=gift-card\" title=\"https://bentleytrike.ca/products/bentley-trike-gift-card?view=gift-card\">Bentley Trike e-gift card,</a> delivered by email on the date you choose.&nbsp;</p>",
             "page": ""
           }
         },
@@ -622,8 +622,8 @@
           "settings": {
             "icon": "none",
             "icon_width": 20,
-            "title": "Do you have instructional videos for the Bentley Trike?",
-            "content": "<p>We know how special the celebration is, so we make assembly effortless. Every trike comes with step-by-step video guides, safety tips, and stage-by-stage walkthroughs to ensure you're ready to roll right out of the box.</p><p>Watch our full library anytime here: <a href=\"https://bentleytrike.com/pages/bentley-trike-instructional-videos\" target=\"_blank\" title=\"Bentley Trike Instructional Videos\"><strong>Bentley Trike Instructional Videos</strong></a>.</p>",
+            "title": "When will my trike arrive?",
+            "content": "<p>Our holiday shipping cutoff was December 14, so trikes ordered now arrive after Christmas. For a gift on the day, send a Bentley Trike e-gift card, delivered by email on the date you choose.</p>",
             "page": ""
           }
         },
@@ -659,7 +659,7 @@
         "full_width": true,
         "subheading": "",
         "title": "From Under the Tree to Their First Solo Ride.",
-        "content": "<p>A gift this good should come with answers. Order your trike by December 14 for Christmas delivery. Our step-by-step guides, real support and 2-year warranty are here from the first unboxing to every stage they grow into.</p>",
+        "content": "<p>A gift this good should come with answers. <strong>Missed the shipping cutoff? Send an</strong><a href=\"https://bentleytrike.com/products/bentley-trike-gift-card?view=gift-card\" title=\"https://bentleytrike.com/products/bentley-trike-gift-card?view=gift-card\"><strong> e-gift card</strong></a><strong> for Christmas morning.</strong> Our step-by-step guides, real support and 2-year warranty are here from the first unboxing to every stage they grow into.</p>",
         "button_text": "",
         "button_url": "",
         "text_position": "start",
@@ -702,15 +702,15 @@
       "name": "BT Closing CTA",
       "settings": {
         "show_countdown": true,
-        "countdown_prefix": "ORDER BY DEC 14 FOR CHRISTMAS  · ENDS IN",
-        "offer_end": "2026-12-14 23:59",
+        "countdown_prefix": "CHRISTMAS MORNING DELIVERY",
+        "offer_end": "2026-12-25 23:59",
         "label": "",
-        "heading": "Under the tree by <em>Christmas</em>. &nbsp;",
-        "text": "Order your Bentley 6-in-1 or Foldable Trike by December 14 and it arrives before Christmas.",
-        "button_label": "ORDER FOR CHRISTMAS",
-        "button_link": "shopify://pages/the-bentley-trike-hidden-sale-1",
+        "heading": "The gift that's never late. &nbsp;",
+        "text": "Choose an amount from $50 to $600, schedule it for the 25th, and let them choose their Bentley.",
+        "button_label": "SEND A GIFT CARD",
+        "button_link": "",
         "min_height": 500,
-        "c_bg": "#16181C",
+        "c_bg": "#16181c",
         "c_text": "#ffffff",
         "c_label": "#d9d0c5",
         "c_btn_bg": "#a83f2f",

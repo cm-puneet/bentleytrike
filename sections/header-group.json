@@ -31,16 +31,25 @@
         },
         "message_VEx9HD": {
           "type": "message",
+          "disabled": true,
           "settings": {
             "text": "CHRISTMAS SHIPPING CUTOFF (Bentley Foldable & Regular Trike only)",
             "url": "shopify://pages/holiday-shipping-update-keeping-you-informed"
+          }
+        },
+        "message_R4JzhN": {
+          "type": "message",
+          "settings": {
+            "text": "Missed the shipping cutoff? Send a gift card for Christmas morning.",
+            "url": "shopify://pages/the-bentley-luxury-gift-guide-presents-made-to-be-remembered"
           }
         }
       },
       "block_order": [
         "message_q8PWyk",
         "message_iYjNbN",
-        "message_VEx9HD"
+        "message_VEx9HD",
+        "message_R4JzhN"
       ],
       "custom_css": [],
       "settings": {
