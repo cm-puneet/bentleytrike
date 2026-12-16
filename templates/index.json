@@ -1818,6 +1818,7 @@
         },
         "spec_KncFeC": {
           "type": "spec",
+          "disabled": true,
           "settings": {
             "value": "UPF 50",
             "label": "Waterproof canopy"
