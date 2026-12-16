@@ -9,12 +9,15 @@
   @param {string} [pill] - Text of the tab on the top edge (default "HOLIDAY SALE · 30% OFF SITEWIDE"; '' hides it)
   @param {string} [heading] - Offer heading (default "Get 30% off sitewide")
   @param {string} [preorder_button] - Not used: pre-order items keep the normal Add to cart button; the Globo note (e.g. "PRE ORDER NOW: Estimated to Ship in Early December") is added to the cart line and shows in the cart drawer.
-  @param {string} [note] - Line under the price (default "Holiday Week sale: 30% off everything, applied automatically at checkout.")
+  @param {string} [note] - Line under the price (default "Holiday sale: 30% off everything, applied automatically at checkout.")
   @param {string} [preorder_note] - Pre-order line under the % off offer (e.g. on the foldable template); blank hides it
   @param {string} [extras] - Add-on product handles to show, comma-separated (default: the helmet + logo light projector)
   @param {string} [stock_off] - Low-stock line under the % off offer. One number for every trike (e.g. '37'), a number per trike colour (e.g. 'Onyx Black: 37, Mandarin: 22, Cool Stone: 14', or 'Onyx Black: auto' for that colour's real inventory; a plain number in the list is used for any colour not named), or 'auto' for real inventory (shown when 100 or fewer). Blank hides it.
   @param {string} [stock_preorder] - Number used instead of stock_off when the chosen trike is on pre-order (Globo), same format (e.g. 'Mandarin: 15, 20'), or 'auto:250' for a real countdown: a batch of 250 that goes down by one with every pre-order Shopify records. The line reads "Only 250 available on pre-order". Blank = use stock_off.
   @param {string} [extras_title] - Heading of the add-on row (default "Complete the Bentley experience"; '' hides it)
+  @param {string} [gc_handle] - Gift card product handle for the "Missed the shipping cutoff?" link (default 'bentley-trike-gift-card'; '' hides it)
+  @param {string} [gc_view] - Page template the gift card link opens with (default 'gift-card', i.e. ?view=gift-card)
+  @param {number} [gc_hide_after] - Hide the gift card link from this date, YYYYMMDD (default 20261226)
 
   @example
   {% render 'bt-ebf-offer-30-bianca', product: section.settings.product %}
@@ -31,6 +34,20 @@
 
   assign first_v = nil
   assign first_p = nil
+  comment
+    Bug fix: in a Featured product section, section.settings.product is always the same product, so the box
+    started on (and added) its first colour, Onyx Black, whatever colour the page showed. On a product page,
+    use the page's own trike instead, including the colour picked in the address (?variant=).
+  endcomment
+  if request.page_type == 'product'
+    assign pg_handle0 = request.path | split: '/products/' | last | split: '/' | first
+    assign pg0 = all_products[pg_handle0]
+    if pg0 != blank
+      if trike_handles contains pg0.handle or pg0.handle contains 'trike'
+        assign product = pg0
+      endif
+    endif
+  endif
 -%}
 {%- liquid
   for h in trike_handles
@@ -53,7 +70,7 @@
     endif
   endfor
 
-  if product != blank and product.selected_or_first_available_variant.available
+  if product != blank and product.selected_or_first_available_variant
     assign first_v = product.selected_or_first_available_variant
     assign first_p = product
   endif
@@ -146,9 +163,9 @@
             {%- endif -%}
             {%- if tp == blank -%}{%- continue -%}{%- endif -%}
             {%- for v in tp.variants -%}
-              {%- unless v.available -%}{%- continue -%}{%- endunless -%}
+              {%- unless v.available or own_colors -%}{%- continue -%}{%- endunless -%}
               {%- assign d = v.price | times: pct | divided_by: 100.0 | round -%}
-              <option value="{{ v.id }}" data-price="{{ v.price | money | strip_html | escape }}" data-off="{{ v.price | minus: d | money | strip_html | escape }}" data-save="{{ d | money | strip_html | escape }}" data-qty="{{ v.inventory_quantity }}" data-vname="{{ v.title | escape }}" data-handle="{{ tp.handle }}" {% if v.id == first_v.id %}selected{% endif %}>{{ tp.title | escape }}</option>
+              <option value="{{ v.id }}" data-price="{{ v.price | money | strip_html | escape }}" data-off="{{ v.price | minus: d | money | strip_html | escape }}" data-save="{{ d | money | strip_html | escape }}" data-qty="{{ v.inventory_quantity }}" data-vname="{{ v.title | escape }}" data-handle="{{ tp.handle }}"{% unless v.available %} data-soldout="true"{% endunless %} {% if v.id == first_v.id %}selected{% endif %}>{{ tp.title | escape }}</option>
             {%- endfor -%}
             {%- if own_colors -%}{%- break -%}{%- endif -%}
           {%- endfor -%}
@@ -247,6 +264,33 @@
           {%- endform -%}
         {%- endif -%}
       </div>
+      {%- liquid
+        assign gc_h = gc_handle | default: 'bentley-trike-gift-card'
+        if gc_handle == ''
+          assign gc_h = ''
+        endif
+        assign gc = nil
+        if gc_h != blank
+          assign gc = all_products[gc_h]
+        endif
+        assign gc_today = 'now' | date: '%Y%m%d' | plus: 0
+        assign gc_stop = gc_hide_after | default: 20261226 | plus: 0
+        assign gc_url = gc.url
+        assign gc_v = gc_view | default: 'gift-card'
+        if gc_v != blank
+          assign gc_url = gc_url | append: '?view=' | append: gc_v
+        endif
+      -%}
+      {%- if gc != blank and gc_today < gc_stop -%}
+        <a class="bt-gca" href="{{ gc_url }}">
+          <span class="bt-gca__ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13"/><path d="M3 12h18M12 8v13M12 8c-1.5-3-5-3.5-5-1.5S10 8 12 8zm0 0c1.5-3 5-3.5 5-1.5S14 8 12 8z"/></svg></span>
+          <span class="bt-gca__tx">
+            <b>Missed the shipping cutoff?</b>
+            <span>Send a gift card for Christmas morning. It arrives by email.</span>
+          </span>
+          <span class="bt-gca__cta">Send a gift card <span aria-hidden="true">→</span></span>
+        </a>
+      {%- endif -%}
       <p class="bt-ebf__err" data-ebf-err hidden></p>
     </bt-ebf-sitewide>
   </div>
@@ -1460,6 +1504,82 @@
       grid-template-columns: auto minmax(0, 1fr) !important;
     }
   }
+  .bt-gca {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    margin: 10px 0 0;
+    padding: 12px 14px;
+    border: 1px solid rgba(26, 26, 26, 0.12);
+    background: #f8f4ef;
+    color: #1a1a1a;
+    text-decoration: none;
+    transition: border-color 0.2s;
+  }
+  .bt-gca:hover {
+    border-color: #a83f2f;
+  }
+  .bt-gca:focus-visible {
+    outline: 2px solid #a83f2f;
+    outline-offset: 2px;
+  }
+  .bt-gca__ic {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    background: #fff;
+    color: #a83f2f;
+  }
+  .bt-gca__tx {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+    line-height: 1.3;
+  }
+  .bt-gca__tx b {
+    font-family: 'Playfair Display', var(--heading-font-family, Georgia), serif;
+    font-size: 16px;
+    font-weight: 400;
+  }
+  .bt-gca__tx span {
+    color: rgba(26, 26, 26, 0.7);
+    font-size: 12px;
+  }
+  .bt-gca__cta {
+    color: #a83f2f;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  @media (max-width: 699px) {
+    .bt-gca {
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 4px 10px;
+      padding: 10px 12px;
+    }
+    .bt-gca__ic {
+      grid-row: span 2;
+      width: 34px;
+      height: 34px;
+    }
+    .bt-gca__tx b {
+      font-size: 15px;
+    }
+    .bt-gca__tx span {
+      font-size: 11px;
+    }
+    .bt-gca__cta {
+      grid-column: 2;
+      font-size: 10px;
+    }
+  }
+  .bt-ebf .bt-gca {
+    margin-top: 12px;
+  }
 </style>
 
 <script>
@@ -1554,22 +1674,31 @@
             });
             return best;
           };
+          // The colour the shopper last picked outside this box. Sources, in order: a new pick (a click
+          // on the finish picker, or a page form whose colour just changed), the address (?variant=),
+          // then Shopify's own record of the page's selected colour. Otherwise the box keeps the trike
+          // the page loaded with. A page form that hasn't changed never overrides it: that stale form
+          // value (the section's first colour) is what kept adding Onyx Black.
+          var picked = '';
+          var seen = [];
+          var lastUrlId = '';
           var syncTheme = function () {
             if (!tSel) return;
-            var id = '';
             var vm = location.search.match(/[?&]variant=(\d+)/);
-            if (vm) id = hasOpt(vm[1]);
-            if (!id) {
-              var scope = box.closest('.product-info, product-info, .shopify-section') || document;
-              [scope, document].some(function (sc) {
-                [].some.call(sc.querySelectorAll('form[action*="/cart/add"] [name="id"], buy-buttons [name="id"]'), function (inp) {
-                  if (box.contains(inp)) return false;
-                  id = hasOpt(inp.value);
-                  return !!id;
-                });
-                return !!id;
-              });
-            }
+            var urlId = vm ? hasOpt(vm[1]) : '';
+            if (urlId && urlId !== lastUrlId) picked = urlId;
+            lastUrlId = urlId;
+            var scope = box.closest('.product-info, product-info, .shopify-section') || document;
+            var inputs = [].slice.call(scope.querySelectorAll('form[action*="/cart/add"] [name="id"], buy-buttons [name="id"]'));
+            if (scope !== document) inputs = inputs.concat([].slice.call(document.querySelectorAll('form[action*="/cart/add"] [name="id"]')));
+            inputs.forEach(function (inp, i) {
+              if (box.contains(inp)) return;
+              var v = hasOpt(inp.value);
+              if (seen[i] !== undefined && seen[i] !== inp.value && v) picked = v;
+              seen[i] = inp.value;
+            });
+            var meta = window.ShopifyAnalytics && ShopifyAnalytics.meta && ShopifyAnalytics.meta.selectedVariantId;
+            var id = picked || urlId || hasOpt(meta);
             if (id && tSel.value !== id) tSel.value = id;
           };
           // A click on another picker on the page: take the trike it points to.
@@ -1577,9 +1706,9 @@
             var t = e.target;
             if (!tSel || !t || t.nodeType !== 1 || box.contains(t)) return;
             var id = pickFrom(t);
+            if (id) picked = id;
             setTimeout(function () {
               syncTheme();
-              if (id && tSel.value !== id) tSel.value = id;
               paint();
             }, 60);
           }, true);
@@ -2024,6 +2153,17 @@
                 return json('cart/update.js', { discount: code, sections: detail.sections.join(',') });
               })
               .then(function (cart) {
+                // Shopify says whether the code really applied. If not (expired, inactive, or not valid
+                // for these items), say so in the console, and visibly in the theme editor only.
+                if (code && cart && cart.discount_codes) {
+                  var applied = cart.discount_codes.some(function (d) {
+                    return d && d.applicable && String(d.code).toLowerCase() === String(code).toLowerCase();
+                  });
+                  if (!applied) {
+                    if (window.console) console.warn('[ebf] discount code "' + code + '" was not applied by Shopify');
+                    if (window.Shopify && Shopify.designMode) showErr('Theme editor note: the code ' + code + " wasn't applied. Check it's active in Shopify > Discounts and covers this trike.");
+                  }
+                }
                 // "Buy with Shop" → Shop Pay sign-in (shop.app), with the offer already in the cart.
                 if (goCheckout === 'shop_pay') return (window.location.href = base + 'checkout?payment=shop_pay');
                 var after = goCheckout ? 'checkout' : box.dataset.after;
