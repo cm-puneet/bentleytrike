@@ -488,6 +488,7 @@
             "body": "A padded bar that keeps little ones secure in the early stages and lifts away once they ride on their own.",
             "x": 64,
             "y": 50,
+            "image": "shopify://shop_images/Hidden_Depths_MS_1_80bb3b1f-5c99-4268-97c0-9ef828f1947c.png",
             "image_asset": "btf-hs-guard.png"
           }
         },
@@ -508,6 +509,7 @@
             "body": "A 12-inch front and 10-inch rear wheels with Bentley wheel design. Step on the right brake to stop, the left to release.",
             "x": 75,
             "y": 77,
+            "image": "shopify://shop_images/Hidden_Depths_MS2.png",
             "image_asset": "btf-hs-wheels.png"
           }
         }
