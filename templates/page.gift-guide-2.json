@@ -93,7 +93,7 @@
             "button_2_link": "",
             "al_desktop": "right",
             "v_desktop": "split",
-            "v_mobile": "default",
+            "v_mobile": "split",
             "al_mobile": "default",
             "side_dark": 55
           }
@@ -132,8 +132,8 @@
         "buttons_mobile": "side",
         "meta_mobile": true,
         "text_mobile": true,
-        "heading_size": 90,
-        "heading_size_mobile": 100,
+        "heading_size": 80,
+        "heading_size_mobile": 75,
         "text_color": "#ffffff",
         "accent_color": "#d9d0c5",
         "button_bg": "#ffffff",
