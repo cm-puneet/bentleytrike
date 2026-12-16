@@ -185,8 +185,8 @@
         "text": "",
         "button_1_label": "CLAIM BOTH GIFTS",
         "button_1_link": "shopify://products/bentley-6-in-1-convertible-stroller-trike",
-        "button_2_label": "30% OFF Cars",
-        "button_2_link": "shopify://collections/bentley-ride-on-electric-cars",
+        "button_2_label": "SEND A GIFT CARD",
+        "button_2_link": "shopify://products/bentley-trike-gift-card",
         "heading_size": 85,
         "heading_size_mobile": 100,
         "text_color": "#ffffff",
@@ -218,17 +218,6 @@
             "image": "shopify://shop_images/White_ride-on_car_0b9d6e85-9c04-4c3d-9120-64f3dcf3adaf.png"
           }
         },
-        "panel_LabBwe": {
-          "type": "panel",
-          "disabled": true,
-          "settings": {
-            "title": "Balance Bikes",
-            "text": "Your child's first balance bike, with the Bentley wings up front.",
-            "link": "shopify://collections/balance-bikes",
-            "link_label": "Shop now",
-            "image": "shopify://shop_images/Balance_Bikes_mom_1_1.png"
-          }
-        },
         "panel_x6cr77": {
           "type": "panel",
           "settings": {
@@ -237,6 +226,16 @@
             "link": "shopify://products/cool-stone-bentley-foldable-tricycle",
             "link_label": "Shop now",
             "image": "shopify://shop_images/FoldableTrike_m_0b36936d-f5e7-4eee-b7e7-58377b1280f5_471ce17b-8688-43b9-8635-2253c32910f0.png"
+          }
+        },
+        "panel_LabBwe": {
+          "type": "panel",
+          "settings": {
+            "title": "Gift Card",
+            "text": "",
+            "link": "shopify://products/bentley-trike-gift-card",
+            "link_label": "Shop now",
+            "image": "shopify://shop_images/Bentley-Trike-Gift-Card-Hero-Wide-No-Text-6.jpg"
           }
         },
         "link_GKxCmE": {
@@ -293,8 +292,8 @@
       "block_order": [
         "panel_GPFWyq",
         "panel_DCiMq9",
-        "panel_LabBwe",
         "panel_x6cr77",
+        "panel_LabBwe",
         "link_GKxCmE",
         "link_iGeDea",
         "link_FBWTzy",
@@ -315,7 +314,7 @@
         "card_gap": 16,
         "card_radius": 0,
         "show_numbers": true,
-        "panel_height": 65,
+        "panel_height": 60,
         "panel_height_mobile": 440,
         "heading_size": 100,
         "heading_size_mobile": 100,
@@ -1522,7 +1521,7 @@
         "after_add": "drawer",
         "assure_1": "Officially licensed by Bentley Motors",
         "assure_2": "Official USA distributor",
-        "assure_3": "",
+        "assure_3": "Need it by the 25th?Send an e-gift card",
         "features": "Seat rotates 180° to face you\n5-point safety harness\nElegant Essential Bag\nSignature Emblem",
         "more_label": "How it grows with them",
         "more_link": "",
