@@ -82,12 +82,12 @@
   .bthp-hero__sub{margin:0 0 20px;font-family:var(--text-font-family,Poppins,sans-serif);font-size:15px;line-height:1.7;opacity:.92}
   .bthp-hero__ctas{display:flex;flex-wrap:wrap;gap:12px}
   .bthp-hero__btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 34px;box-sizing:border-box;border-radius:0;font-family:var(--text-font-family,Poppins,sans-serif);font-weight:700;font-size:12px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;transition:background .3s ease,color .3s ease,box-shadow .3s ease}
-  .bthp-hero__ctas>.bthp-hero__btn:only-of-type{min-width:min(320px,100%)}
-  .bthp-hero__cbrow{flex:0 0 100%;contain:inline-size;display:flex;align-items:center;justify-content:inherit;gap:14px;margin:0 0 6px;font-family:var(--text-font-family,Poppins,sans-serif);font-size:var(--bthp-bs-d,11px);font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--bthp-sand)}
-  .bthp-hero__cbrow::before{content:"";flex:none;width:3.3em;height:1px;background:currentColor;opacity:.8}
-  .bthp-hero[data-brl="false"] .bthp-hero__cbrow::before{display:none}
-  .bthp-hero__ctas:has(>.bthp-hero__cbrow){flex-wrap:wrap!important}
-  @media (max-width:749px){.bthp-hero__cbrow{font-size:var(--bthp-bs-m,10px);letter-spacing:.24em}}
+  .bthp-hero__ctas:not(:has(>.bthp-hero__bw))>.bthp-hero__btn:only-of-type{min-width:min(320px,100%)}
+  .bthp-hero__ctas:has(>.bthp-hero__bw){align-items:flex-end}
+  .bthp-hero__bw{display:flex;flex-direction:column}
+  .bthp-hero__ctas>.bthp-hero__bw:only-child>.bthp-hero__btn{min-width:min(320px,100%)}
+  .bthp-hero__cbrow{contain:inline-size;margin:0 0 10px;font-family:var(--text-font-family,Poppins,sans-serif);font-size:var(--bthp-bs-d,11px);line-height:1.5;font-weight:700;letter-spacing:.22em;text-transform:uppercase;text-align:center;text-wrap:balance;color:var(--bthp-sand)}
+  @media (max-width:749px){.bthp-hero__cbrow{font-size:var(--bthp-bs-m,10px);letter-spacing:.16em;margin-bottom:8px}.bthp-hero__bw{flex:1 1 auto}.bthp-hero__ctas>.bthp-hero__bw:only-child>.bthp-hero__btn{min-width:0}}
 
   .bthp-hero__btn--a{background:var(--bthp-btn-bg);color:var(--bthp-btn-text)}
   .bthp-hero__btn--a:hover{background:var(--bthp-btn-text);color:var(--bthp-btn-bg)}
@@ -334,13 +334,27 @@
       {%- if meta_html != blank -%}<div class="bthp-hero__meta">{{ meta_html }}</div>{%- endif -%}
       <div>
         {%- if s.text != blank -%}<p class="bthp-hero__sub">{{ s.text }}</p>{%- endif -%}
+
         <div class="bthp-hero__ctas">
-          {%- if s.button_brow != blank -%}<p class="bthp-hero__cbrow">{{ s.button_brow }}</p>{%- endif -%}
-          {%- if s.button_1_label != blank -%}
-            <a class="bthp-hero__btn bthp-hero__btn--a" href="{{ s.button_1_link | default: '#buy' }}">{{ s.button_1_label }}</a>
+          {%- liquid
+            assign has_b1 = false
+            assign has_b2 = false
+            if s.button_1_label != blank
+              assign has_b1 = true
+            endif
+            if s.button_2_label != blank
+              assign has_b2 = true
+            endif
+            assign has_cb = false
+            if s.button_brow != blank
+              assign has_cb = true
+            endif
+          -%}
+          {%- if has_b1 -%}
+            {%- if has_cb and has_b2 == false -%}<div class="bthp-hero__bw"><p class="bthp-hero__cbrow">{{ s.button_brow }}</p><a class="bthp-hero__btn bthp-hero__btn--a" href="{{ s.button_1_link | default: '#buy' }}">{{ s.button_1_label }}</a></div>{%- else -%}<a class="bthp-hero__btn bthp-hero__btn--a" href="{{ s.button_1_link | default: '#buy' }}">{{ s.button_1_label }}</a>{%- endif -%}
           {%- endif -%}
-          {%- if s.button_2_label != blank -%}
-            <a class="bthp-hero__btn bthp-hero__btn--b" href="{{ s.button_2_link | default: '#stages' }}">{{ s.button_2_label }}</a>
+          {%- if has_b2 -%}
+            {%- if has_cb -%}<div class="bthp-hero__bw"><p class="bthp-hero__cbrow">{{ s.button_brow }}</p><a class="bthp-hero__btn bthp-hero__btn--b" href="{{ s.button_2_link | default: '#stages' }}">{{ s.button_2_label }}</a></div>{%- else -%}<a class="bthp-hero__btn bthp-hero__btn--b" href="{{ s.button_2_link | default: '#stages' }}">{{ s.button_2_label }}</a>{%- endif -%}
           {%- endif -%}
         </div>
       </div>
@@ -455,7 +469,7 @@
     { "type": "textarea", "id": "subheading", "label": "Text under heading", "info": "Optional. Sits between the heading and the thin line." },
     { "type": "textarea", "id": "meta_1", "label": "Small details", "default": "The Bentley 6-in-1 Stroller Trike\nOfficially licensed by Bentley Motors\nFrom 6 months", "info": "One per line, up to 3. Leave empty to hide." },
     { "type": "textarea", "id": "text", "label": "Description", "default": "A stroller you steer today, a trike that's entirely theirs tomorrow — finished in the colours of the cars from Crewe." },
-    { "type": "text", "id": "button_brow", "label": "Small line above buttons", "info": "Optional, e.g. Missed the shipping cut-off? Same style and size as the small line above the heading." },
+    { "type": "text", "id": "button_brow", "label": "Small line above button 2", "info": "Optional, e.g. Missed the shipping cut-off? Sits just above button 2 (above button 1 if there is no button 2)." },
     { "type": "text", "id": "button_1_label", "label": "Button 1 label", "default": "Shop the Trike" },
     { "type": "url", "id": "button_1_link", "label": "Button 1 link", "info": "Leave empty to scroll to the Trike buy box." },
     { "type": "text", "id": "button_2_label", "label": "Button 2 label", "default": "See how it grows" },
