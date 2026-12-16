@@ -1,55 +1,53 @@
 {% doc %}
-  [Canada store – bentleytrike.ca] Holiday sale "choose your offer" box: "Choose your Bentley" colour circles, the two offers, and its own Add to cart.
+  [Canada store – bentleytrike.ca] Holiday Sale SITEWIDE sale box: the same look as the "choose your offer" box, with only the % off offer (no free car), the add-ons and its own Add to cart.
   To add/remove trikes from the dropdown, edit trike_handles below.
 
   @param {product} [product] - Trike selected first (use section.settings.product in a Featured product section)
   @param {string} [code] - % off discount code (default XMAS26)
   @param {number} [pct] - % off (default 30)
-  @param {string} [car_handles] - Free car product handles, comma-separated (default: the Bacalar only)
-  @param {string} [car_color] - Only offer free-car variants whose name contains this (default 'black'; 'all' shows every colour)
   @param {string} [after] - 'drawer', 'cart' or 'checkout' (default drawer)
-  @param {string} [pill] - Text of the tab on the top edge (default "HOLIDAY SALE · CHOOSE YOUR OFFER"; '' hides it)
+  @param {string} [pill] - Text of the tab on the top edge (default "HOLIDAY SALE · 30% OFF SITEWIDE"; '' hides it)
+  @param {string} [heading] - Offer heading (default "Get 30% off sitewide")
+  @param {string} [preorder_button] - Not used: pre-order items keep the normal Add to cart button; the Globo note (e.g. "PRE ORDER NOW: Estimated to Ship in Early December") is added to the cart line and shows in the cart drawer.
+  @param {string} [note] - Line under the price (default "Holiday sale: 30% off everything, applied automatically at checkout.")
   @param {string} [preorder_note] - Pre-order line under the % off offer (e.g. on the foldable template); blank hides it
   @param {string} [extras] - Add-on product handles to show, comma-separated (default: the helmet + logo light projector)
   @param {string} [stock_off] - Low-stock line under the % off offer. One number for every trike (e.g. '37'), a number per trike colour (e.g. 'Onyx Black: 37, Mandarin: 22, Cool Stone: 14', or 'Onyx Black: auto' for that colour's real inventory; a plain number in the list is used for any colour not named), or 'auto' for real inventory (shown when 100 or fewer). Blank hides it.
-  @param {string} [stock_car] - Low-stock line under the free car offer: same format as stock_off, matched to the car's colour. Blank hides it.
   @param {string} [stock_preorder] - Number used instead of stock_off when the chosen trike is on pre-order (Globo), same format (e.g. 'Mandarin: 15, 20'), or 'auto:250' for a real countdown: a batch of 250 that goes down by one with every pre-order Shopify records. The line reads "Only 250 available on pre-order". Blank = use stock_off.
-  @param {string} [stock_car_preorder] - The same for the free car when it is on pre-order.
   @param {string} [extras_title] - Heading of the add-on row (default "Complete the Bentley experience"; '' hides it)
+  @param {string} [gc_handle] - Gift card product handle for the "Missed the shipping cutoff?" link (default 'bentley-trike-gift-card'; '' hides it)
+  @param {string} [gc_view] - Page template the gift card link opens with (default 'gift-card', i.e. ?view=gift-card)
+  @param {number} [gc_hide_after] - Hide the gift card link from this date, YYYYMMDD (default 20261226)
 
   @example
-  {% render 'bt-ebf-offer-box' %}
-  {% render 'bt-ebf-offer-box', product: section.settings.product %}
+  {% render 'bt-ebf-offer-30-bianca', product: section.settings.product %}
 {% enddoc %}
 {%- liquid
   assign trike_handles = 'onyx-black-bentley-stroller-trike,fuscia-pink-bentley-stroller-trike,dragon-red-bentley-stroller-trike,sequin-blue-bentley-stroller-trike,white-satin-bentley-6-in-1-stroller-trike,spruce-green-6-in-1-stroller-trike,jetstream-blue-bentley-6-in-1-stroller-trike,limited-edition-matte-black-gold-bentley-6-in-1-stroller-trike,bentley-6-in-1-stroller-trike,bentley-6-in-1-convertible-stroller-trike,bentley-mulliner-trike,mulliner-cool-stone-bentley-6-in-1-stroller-trike,mulliner-mandarin-bentley-6-in-1-stroller-trike,mulliner-celeste-bentley-6-in-1-stroller-trike' | split: ','
   assign ebf_code = code | default: 'XMAS26'
   assign pct = pct | default: 30
-  comment
-    The free cars shoppers can choose from (one "Choose your Bentley" button each).
-    Check these handles match your store – a wrong handle is simply skipped.
-  endcomment
-  comment
-    Free car: the Black Bacalar only. To offer more again, pass car_handles / car_color: 'all' in the render line.
-  endcomment
-  assign car_list = car_handles | default: 'bentley-bacalar-electric-ride-on-car-for-kids' | split: ','
-  assign car_col = car_color | default: 'black' | downcase
-  assign car = nil
-  for ch in car_list
-    assign cand = all_products[ch]
-    if cand != blank
-      assign car = cand
-      break
-    endif
-  endfor
   assign after_add = after | default: 'drawer'
-  assign uid = 'ebf' | append: car.id
+  assign uid = 'ebf30'
   if product != blank
     assign uid = uid | append: '-' | append: product.id
   endif
 
   assign first_v = nil
   assign first_p = nil
+  comment
+    Bug fix: in a Featured product section, section.settings.product is always the same product, so the box
+    started on (and added) its first colour, Onyx Black, whatever colour the page showed. On a product page,
+    use the page's own trike instead, including the colour picked in the address (?variant=).
+  endcomment
+  if request.page_type == 'product'
+    assign pg_handle0 = request.path | split: '/products/' | last | split: '/' | first
+    assign pg0 = all_products[pg_handle0]
+    if pg0 != blank
+      if trike_handles contains pg0.handle or pg0.handle contains 'trike'
+        assign product = pg0
+      endif
+    endif
+  endif
 -%}
 {%- liquid
   for h in trike_handles
@@ -72,7 +70,7 @@
     endif
   endfor
 
-  if product != blank and product.selected_or_first_available_variant.available
+  if product != blank and product.selected_or_first_available_variant
     assign first_v = product.selected_or_first_available_variant
     assign first_p = product
   endif
@@ -96,28 +94,16 @@
   assign cur_price = first_v.price | default: 0
   assign cur_disc = cur_price | times: pct | divided_by: 100.0 | round
   assign cur_off = cur_price | minus: cur_disc
-  assign t_img = first_v.featured_image | default: first_p.featured_image
 
-  assign car_first = nil
-  for cv0 in car.variants
-    assign ck0 = cv0.title | handleize
-    if cv0.available and car_col == 'all' or cv0.available and ck0 contains car_col
-      assign car_first = cv0
-      break
-    endif
-  endfor
-  if car_first == nil
-    assign car_first = car.variants | where: 'available' | first | default: car.variants.first
-  endif
-  assign car_price = car_first.price | default: 0
 -%}
 
-{%- if car != blank -%}
+{%- if trike_handles != blank -%}
 <div>
   <div class="bt-ebf-wrap bt-ebf-wrap--snip">
 
-    <bt-ebf-offer
-      class="bt-ebf"
+    <bt-ebf-sitewide
+      class="bt-ebf bt-ebf--solo"
+      data-pre-btn="{{ preorder_button | default: 'Pre-order now' | escape }}"
       data-code="{{ ebf_code | strip | escape }}"
       data-pct="{{ pct }}"
       data-after="{{ after_add }}"
@@ -125,7 +111,7 @@
       data-product-id="{{ first_p.id }}"
       data-recs-url="{{ routes.product_recommendations_url }}"
     >
-      {%- assign pill_text = pill | default: 'HOLIDAY SALE · CHOOSE YOUR OFFER' -%}
+      {%- capture pill_def %}HOLIDAY SALE · {{ pct }}% OFF SITEWIDE{% endcapture -%}{%- assign pill_text = pill | default: pill_def -%}
       {%- if pill == '' -%}{%- assign pill_text = '' -%}{%- endif -%}
       {%- if pill_text != '' -%}<span class="bt-ebf__pill"><i></i>{{ pill_text | escape }}</span>{%- endif -%}
 
@@ -177,9 +163,9 @@
             {%- endif -%}
             {%- if tp == blank -%}{%- continue -%}{%- endif -%}
             {%- for v in tp.variants -%}
-              {%- unless v.available -%}{%- continue -%}{%- endunless -%}
+              {%- unless v.available or own_colors -%}{%- continue -%}{%- endunless -%}
               {%- assign d = v.price | times: pct | divided_by: 100.0 | round -%}
-              <option value="{{ v.id }}" data-price="{{ v.price | money | strip_html | escape }}" data-off="{{ v.price | minus: d | money | strip_html | escape }}" data-save="{{ d | money | strip_html | escape }}" data-qty="{{ v.inventory_quantity }}" data-vname="{{ v.title | escape }}" data-handle="{{ tp.handle }}" {% if v.id == first_v.id %}selected{% endif %}>{{ tp.title | escape }}</option>
+              <option value="{{ v.id }}" data-price="{{ v.price | money | strip_html | escape }}" data-off="{{ v.price | minus: d | money | strip_html | escape }}" data-save="{{ d | money | strip_html | escape }}" data-qty="{{ v.inventory_quantity }}" data-vname="{{ v.title | escape }}" data-handle="{{ tp.handle }}"{% unless v.available %} data-soldout="true"{% endunless %} {% if v.id == first_v.id %}selected{% endif %}>{{ tp.title | escape }}</option>
             {%- endfor -%}
             {%- if own_colors -%}{%- break -%}{%- endif -%}
           {%- endfor -%}
@@ -188,12 +174,11 @@
       {%- endif -%}
 
       <div class="bt-ebf__opts">
-        <div class="bt-ebf__opt is-on" data-ebf-opt="off" role="radio" aria-checked="true" tabindex="0">
+        <div class="bt-ebf__opt is-on" data-ebf-opt="off">
           <div class="bt-ebf__top">
-            <span class="bt-ebf__rad"></span>
             <span class="bt-ebf__ic"><span class="bt-ebf__pct">{{ pct }}%</span></span>
             <span class="bt-ebf__tx">
-              <span class="bt-ebf__h">Get {{ pct }}% off your trike</span>
+              {%- capture head_def %}Get {{ pct }}% off sitewide{% endcapture -%}<span class="bt-ebf__h">{{ heading | default: head_def | escape }}</span>
               <span class="bt-ebf__pr"><s data-ebf-was>{{ cur_price | money }}</s><b data-ebf-now>{{ cur_off | money }}</b>{%- assign s_val = stock_off | append: '' | strip -%}{%- assign s_pre = stock_preorder | append: '' | strip -%}{%- if s_val != '' or s_pre != '' -%}<span class="bt-ebf__stock" data-ebf-stock="off" data-stock="{{ s_val | escape }}" data-stock-pre="{{ s_pre | escape }}" data-pre-a="Only" data-pre-b="available on pre&#8209;order" hidden><span data-ebf-stock-a>Only</span> <span data-ebf-stock-n></span> <span data-ebf-stock-b>left</span></span>{%- endif -%}</span>
             </span>
             <span class="bt-ebf__save">SAVE <span data-ebf-save>{{ cur_disc | money }}</span></span>
@@ -203,10 +188,10 @@
               {%- comment -%} With the pre-order line below, this note gets an icon too so the two read as a pair. {%- endcomment -%}
               <div class="bt-ebf__ship">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1"/></svg>
-                <span>Holiday sale price, applied automatically at checkout. Order by December 14 for Christmas delivery.</span>
+                <span>{%- capture note_def %}Holiday sale: {{ pct }}% off everything, applied automatically at checkout.{% endcapture -%}{{ note | default: note_def | escape }}</span>
               </div>
             {%- else -%}
-              <div class="bt-ebf__note">Holiday sale price, applied automatically at checkout. Order by December 14 for Christmas delivery.</div>
+              <div class="bt-ebf__note">{%- capture note_def %}Holiday sale: {{ pct }}% off everything, applied automatically at checkout.{% endcapture -%}{{ note | default: note_def | escape }}</div>
             {%- endif -%}
             {%- if preorder_note != blank -%}
               <div class="bt-ebf__ship">
@@ -217,145 +202,6 @@
           </div>
         </div>
 
-        <div class="bt-ebf__or">OR</div>
-
-        <div class="bt-ebf__opt" data-ebf-opt="car" role="radio" aria-checked="false" tabindex="0">
-          <div class="bt-ebf__top">
-            <span class="bt-ebf__rad"></span>
-            <span class="bt-ebf__ic">
-              {%- assign car_img0 = car_first.featured_image | default: car.featured_image -%}
-              {%- if car_img0 -%}
-                <img data-ebf-carimg src="{{ car_img0 | image_url: width: 160 }}" alt="{{ car.title | escape }}" width="80" height="80" loading="lazy">
-              {%- else -%}
-                <img data-ebf-carimg src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="" width="80" height="80">
-              {%- endif -%}
-            </span>
-            <span class="bt-ebf__tx">
-              <span class="bt-ebf__h">Get a free Bentley ride-on car</span>
-              <span class="bt-ebf__pr"><s data-ebf-cworth>{{ car_price | money }}</s><b>FREE</b>{%- assign s_val = stock_car | append: '' | strip -%}{%- assign s_pre = stock_car_preorder | append: '' | strip -%}{%- if s_val != '' or s_pre != '' -%}<span class="bt-ebf__stock" data-ebf-stock="car" data-stock="{{ s_val | escape }}" data-stock-pre="{{ s_pre | escape }}" data-pre-a="Only" data-pre-b="available on pre&#8209;order" hidden><span data-ebf-stock-a>Only</span> <span data-ebf-stock-n></span> <span data-ebf-stock-b>left</span></span>{%- endif -%}</span>
-            </span>
-            <span class="bt-ebf__save">WORTH <span data-ebf-cworth-short>{{ car_price | money_without_trailing_zeros }}</span></span>
-          </div>
-          <div class="bt-ebf__od">
-            {%- liquid
-              assign car_opts = ''
-              assign car_models = ''
-              assign car_dots = ''
-              assign model_n = 0
-              assign dot_n = 0
-              for ch in car_list
-                assign cp = all_products[ch]
-                if cp == blank
-                  continue
-                endif
-                assign first_cv = nil
-                for cvx in cp.variants
-                  assign ckx = cvx.title | handleize
-                  if cvx.available and car_col == 'all' or cvx.available and ckx contains car_col
-                    assign first_cv = cvx
-                    break
-                  endif
-                endfor
-                if first_cv == blank
-                  continue
-                endif
-                assign model_n = model_n | plus: 1
-                assign mname = cp.title | split: ' Electric' | first | split: ' Ride' | first | split: ' Kids' | first | remove: 'Bentley ' | strip
-                assign mimg = first_cv.featured_image | default: cp.featured_image
-                assign mname_e = mname | escape
-                capture mb
-                  echo '<button type="button" class="bt-ebf__model" data-ebf-model="' | append: cp.id | append: '" aria-pressed="false">'
-                  if mimg
-                    assign murl = mimg | image_url: width: 120
-                    echo '<img src="' | append: murl | append: '" alt="" width="60" height="60" loading="lazy">'
-                  endif
-                  echo '<span>' | append: mname_e | append: '</span></button>'
-                endcapture
-                assign car_models = car_models | append: mb
-                for cv in cp.variants
-                  unless cv.available
-                    continue
-                  endunless
-                  assign ckc = cv.title | handleize
-                  if car_col != 'all'
-                    unless ckc contains car_col
-                      continue
-                    endunless
-                  endif
-                  assign dot_n = dot_n | plus: 1
-                  if cv.compare_at_price > cv.price
-                    assign worth = cv.compare_at_price
-                  else
-                    assign worth = cv.price
-                  endif
-                  assign cimg = cv.featured_image | default: cp.featured_image
-                  assign ckey = cv.title | handleize
-                  assign cdot = ''
-                  if ckey contains 'black'
-                    assign cdot = '#1b1b1b'
-                  elsif ckey contains 'white'
-                    assign cdot = '#f4f0e8'
-                  elsif ckey contains 'red'
-                    assign cdot = '#b3202a'
-                  elsif ckey contains 'pink'
-                    assign cdot = '#e07aa6'
-                  elsif ckey contains 'green'
-                    assign cdot = '#1f4d3a'
-                  elsif ckey contains 'blue'
-                    assign cdot = '#2d5c9e'
-                  elsif ckey contains 'silver' or ckey contains 'grey' or ckey contains 'gray'
-                    assign cdot = '#b9bcc0'
-                  elsif ckey contains 'yellow' or ckey contains 'gold'
-                    assign cdot = '#d9b23f'
-                  elsif ckey contains 'orange'
-                    assign cdot = '#e0782e'
-                  elsif ckey contains 'purple'
-                    assign cdot = '#6b4a8f'
-                  endif
-                  assign cname_e = cv.title | escape
-                  assign w_long = worth | money | strip_html | escape
-                  assign w_short = worth | money_without_trailing_zeros | strip_html | escape
-                  assign curl = ''
-                  assign curl_s = ''
-                  if cimg
-                    assign curl = cimg | image_url: width: 160
-                    assign curl_s = cimg | image_url: width: 80
-                  endif
-                  capture op
-                    echo '<option value="' | append: cv.id | append: '" data-qty="' | append: cv.inventory_quantity | append: '" data-model="' | append: cp.id | append: '" data-name="' | append: cname_e | append: '" data-worth="' | append: w_long | append: '" data-worth-short="' | append: w_short | append: '" data-img="' | append: curl | append: '">' | append: cname_e | append: '</option>'
-                  endcapture
-                  assign car_opts = car_opts | append: op
-                  capture dt
-                    echo '<button type="button" class="bt-ebf__dot" data-ebf-cdot="' | append: cv.id | append: '" data-model="' | append: cp.id | append: '" aria-pressed="false" aria-label="' | append: cname_e | append: '" title="' | append: cname_e | append: '">'
-                    if cdot != blank
-                      echo '<span style="background: ' | append: cdot | append: ';"></span>'
-                    elsif curl_s != blank
-                      echo '<span><img src="' | append: curl_s | append: '" alt="" width="40" height="40" loading="lazy"></span>'
-                    else
-                      echo '<span style="background: #ddd;"></span>'
-                    endif
-                    echo '</button>'
-                  endcapture
-                  assign car_dots = car_dots | append: dt
-                endfor
-              endfor
-            -%}
-            <select class="bt-ebf__hidden" data-ebf-car aria-hidden="true" tabindex="-1">{{ car_opts }}</select>
-            {%- if model_n > 1 -%}
-              <p class="bt-ebf__lb">Choose your Bentley</p>
-              <div class="bt-ebf__models" role="group" aria-label="Choose your Bentley">{{ car_models }}</div>
-            {%- endif -%}
-            {%- if dot_n > 1 -%}
-              <p class="bt-ebf__lb bt-ebf__lb--gap">Choose your free car color<span class="bt-ebf__pick-name" data-ebf-cname></span></p>
-              <div class="bt-ebf__dots" role="group" aria-label="Choose your free car color">{{ car_dots }}</div>
-            {%- endif -%}
-            <div class="bt-ebf__note">Automatically added to your cart, free, when you add this trike.</div>
-              <div class="bt-ebf__ship">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 11v6M12 7.5v.01"/></svg>
-                <span><b>Please note:</b> Cannot be combined with other offers or discount codes. Your Bentley Trike ships right away, while your Ride-On Car ships separately with an estimated arrival in Early January.</span>
-              </div>
-          </div>
-        </div>
       </div>
 
 
@@ -418,8 +264,35 @@
           {%- endform -%}
         {%- endif -%}
       </div>
+      {%- liquid
+        assign gc_h = gc_handle | default: 'bentley-trike-gift-card'
+        if gc_handle == ''
+          assign gc_h = ''
+        endif
+        assign gc = nil
+        if gc_h != blank
+          assign gc = all_products[gc_h]
+        endif
+        assign gc_today = 'now' | date: '%Y%m%d' | plus: 0
+        assign gc_stop = gc_hide_after | default: 20261226 | plus: 0
+        assign gc_url = gc.url
+        assign gc_v = gc_view | default: 'gift-card'
+        if gc_v != blank
+          assign gc_url = gc_url | append: '?view=' | append: gc_v
+        endif
+      -%}
+      {%- if gc != blank and gc_today < gc_stop -%}
+        <a class="bt-gca" href="{{ gc_url }}">
+          <span class="bt-gca__ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13"/><path d="M3 12h18M12 8v13M12 8c-1.5-3-5-3.5-5-1.5S10 8 12 8zm0 0c1.5-3 5-3.5 5-1.5S14 8 12 8z"/></svg></span>
+          <span class="bt-gca__tx">
+            <b>Missed the shipping cutoff?</b>
+            <span>Send a gift card for Christmas morning. It arrives by email.</span>
+          </span>
+          <span class="bt-gca__cta">Send a gift card <span aria-hidden="true">→</span></span>
+        </a>
+      {%- endif -%}
       <p class="bt-ebf__err" data-ebf-err hidden></p>
-    </bt-ebf-offer>
+    </bt-ebf-sitewide>
   </div>
 </div>
 
@@ -1617,14 +1490,104 @@
       width: 100% !important;
     }
   }
+  /* ── Sitewide box: one offer, so no radio button and no pointer ── */
+  .bt-ebf--solo .bt-ebf__opt {
+    cursor: default;
+  }
+  @container (max-width: 520px) {
+    .bt-ebf--solo .bt-ebf__top {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 600px) {
+    .bt-ebf--solo .bt-ebf__top {
+      grid-template-columns: auto minmax(0, 1fr) !important;
+    }
+  }
+  .bt-gca {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 12px;
+    margin: 10px 0 0;
+    padding: 12px 14px;
+    border: 1px solid rgba(26, 26, 26, 0.12);
+    background: #f8f4ef;
+    color: #1a1a1a;
+    text-decoration: none;
+    transition: border-color 0.2s;
+  }
+  .bt-gca:hover {
+    border-color: #a83f2f;
+  }
+  .bt-gca:focus-visible {
+    outline: 2px solid #a83f2f;
+    outline-offset: 2px;
+  }
+  .bt-gca__ic {
+    display: grid;
+    place-items: center;
+    width: 38px;
+    height: 38px;
+    background: #fff;
+    color: #a83f2f;
+  }
+  .bt-gca__tx {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+    line-height: 1.3;
+  }
+  .bt-gca__tx b {
+    font-family: 'Playfair Display', var(--heading-font-family, Georgia), serif;
+    font-size: 16px;
+    font-weight: 400;
+  }
+  .bt-gca__tx span {
+    color: rgba(26, 26, 26, 0.7);
+    font-size: 12px;
+  }
+  .bt-gca__cta {
+    color: #a83f2f;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  @media (max-width: 699px) {
+    .bt-gca {
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 4px 10px;
+      padding: 10px 12px;
+    }
+    .bt-gca__ic {
+      grid-row: span 2;
+      width: 34px;
+      height: 34px;
+    }
+    .bt-gca__tx b {
+      font-size: 15px;
+    }
+    .bt-gca__tx span {
+      font-size: 11px;
+    }
+    .bt-gca__cta {
+      grid-column: 2;
+      font-size: 10px;
+    }
+  }
+  .bt-ebf .bt-gca {
+    margin-top: 12px;
+  }
 </style>
 
 <script>
   (function () {
-    if (customElements.get('bt-ebf-offer')) return;
+    if (customElements.get('bt-ebf-sitewide')) return;
     // Same keys as the product-page box, so the shopper's choice carries over.
-    var K_OFFER = 'adb_ebf_offer';
-    var K_CAR = 'adb_ebf_car';
+    var K_OFFER = 'adb_ebf_sitewide_offer';
+    var K_CAR = 'adb_ebf_sitewide_car';
     var ss = function (k, v) {
       try {
         if (v === undefined) return sessionStorage.getItem(k);
@@ -1634,7 +1597,7 @@
       }
     };
     customElements.define(
-      'bt-ebf-offer',
+      'bt-ebf-sitewide',
       class extends HTMLElement {
         connectedCallback() {
           if (this._ready) return;
@@ -1711,22 +1674,31 @@
             });
             return best;
           };
+          // The colour the shopper last picked outside this box. Sources, in order: a new pick (a click
+          // on the finish picker, or a page form whose colour just changed), the address (?variant=),
+          // then Shopify's own record of the page's selected colour. Otherwise the box keeps the trike
+          // the page loaded with. A page form that hasn't changed never overrides it: that stale form
+          // value (the section's first colour) is what kept adding Onyx Black.
+          var picked = '';
+          var seen = [];
+          var lastUrlId = '';
           var syncTheme = function () {
             if (!tSel) return;
-            var id = '';
             var vm = location.search.match(/[?&]variant=(\d+)/);
-            if (vm) id = hasOpt(vm[1]);
-            if (!id) {
-              var scope = box.closest('.product-info, product-info, .shopify-section') || document;
-              [scope, document].some(function (sc) {
-                [].some.call(sc.querySelectorAll('form[action*="/cart/add"] [name="id"], buy-buttons [name="id"]'), function (inp) {
-                  if (box.contains(inp)) return false;
-                  id = hasOpt(inp.value);
-                  return !!id;
-                });
-                return !!id;
-              });
-            }
+            var urlId = vm ? hasOpt(vm[1]) : '';
+            if (urlId && urlId !== lastUrlId) picked = urlId;
+            lastUrlId = urlId;
+            var scope = box.closest('.product-info, product-info, .shopify-section') || document;
+            var inputs = [].slice.call(scope.querySelectorAll('form[action*="/cart/add"] [name="id"], buy-buttons [name="id"]'));
+            if (scope !== document) inputs = inputs.concat([].slice.call(document.querySelectorAll('form[action*="/cart/add"] [name="id"]')));
+            inputs.forEach(function (inp, i) {
+              if (box.contains(inp)) return;
+              var v = hasOpt(inp.value);
+              if (seen[i] !== undefined && seen[i] !== inp.value && v) picked = v;
+              seen[i] = inp.value;
+            });
+            var meta = window.ShopifyAnalytics && ShopifyAnalytics.meta && ShopifyAnalytics.meta.selectedVariantId;
+            var id = picked || urlId || hasOpt(meta);
             if (id && tSel.value !== id) tSel.value = id;
           };
           // A click on another picker on the page: take the trike it points to.
@@ -1734,9 +1706,9 @@
             var t = e.target;
             if (!tSel || !t || t.nodeType !== 1 || box.contains(t)) return;
             var id = pickFrom(t);
+            if (id) picked = id;
             setTimeout(function () {
               syncTheme();
-              if (id && tSel.value !== id) tSel.value = id;
               paint();
             }, 60);
           }, true);
@@ -1848,6 +1820,7 @@
             if (btn) btn.disabled = sold;
             setText(lab, sold ? 'Sold out' : origLabel);
             if (sold) return setText(sub, '');
+            // Pre-order (Globo) items keep the normal Add to cart button; the app's note shows in the cart drawer.
             var subTxt = offer() === 'off' ? box.dataset.pct + '% off applied' : 'Free car included';
             var picked = box.querySelectorAll('[data-ebf-ex-add][aria-pressed="true"]');
             if (picked.length === 1) subTxt += ' + ' + (picked[0].getAttribute('data-short') || '1 extra');
@@ -2097,7 +2070,8 @@
           };
 
           // Same properties the Globo pre-order app adds on its own forms, so its note shows in the cart.
-          var preorderProps = function (id, qty) {
+          // The Globo profile that applies to this variant right now: its button text and cart note.
+          var preorderInfo = function (id, qty) {
             var G = window.GloboPreorderParams, P = G && G.preorderSettings;
             if (!P || !P.products || !P.profiles) return null;
             var profileId;
@@ -2114,8 +2088,15 @@
             var req = parse(prof.required_condition) || {};
             if (req.trackQuantity && !(Number(qty) <= 0)) return null;
             var msg = parse(prof.message);
-            var label = (msg && msg.customSetting && msg.default && msg.default.preorderedItemlabel) || (G.translation && G.translation.default && G.translation.default.preorderedItemlabel);
+            var d = (msg && msg.customSetting && msg.default) || {};
+            var t = (G.translation && G.translation.default) || {};
+            return { label: d.preorderedItemlabel || t.preorderedItemlabel, button: d.preorderButton || t.preorderButton };
+          };
+          var preorderProps = function (id, qty) {
+            var info = preorderInfo(id, qty);
+            var label = info && info.label;
             if (!label) return null;
+            var G = window.GloboPreorderParams;
             var keys = G.properties || {}, props = { Note: label };
             props[keys.preorder || '_is_preorder'] = label;
             props[keys.locale || '_preorder_locale'] = G.locale || 'en';
@@ -2139,7 +2120,18 @@
             setText(lab, goCheckout ? 'One moment…' : 'Adding…');
             var o = offer();
             var trikeOpt = tSel.selectedOptions[0];
-            var items = [withPreorder({ id: Number(tSel.value), quantity: 1 }, trikeOpt && trikeOpt.dataset.qty)];
+            // The page's own Quantity selector (outside this box), if there is one.
+            var qty = 1;
+            var scopeQ = box.closest('.shopify-section') || document;
+            [scopeQ, document].some(function (sc) {
+              return [].some.call(sc.querySelectorAll('input[name="quantity"], quantity-selector input, .quantity-selector input, [data-quantity-input]'), function (inp) {
+                if (box.contains(inp) || inp.type === 'hidden' && !inp.value) return false;
+                var n = parseInt(inp.value, 10);
+                if (n > 0) { qty = Math.min(n, 99); return true; }
+                return false;
+              });
+            });
+            var items = [withPreorder({ id: Number(tSel.value), quantity: qty }, trikeOpt && trikeOpt.dataset.qty)];
             if (o === 'car' && cSel && cSel.value) {
               var carOpt = cSel.selectedOptions[0];
               items.push(withPreorder({ id: Number(cSel.value), quantity: 1, properties: { _adb_offer: 'free-car' } }, carOpt && carOpt.getAttribute('data-qty')));
@@ -2154,12 +2146,24 @@
               running = false;
               if (btn) btn.removeAttribute('aria-busy');
               setText(lab, origLabel);
+              paint();
             };
             json('cart/add.js', { items: items })
               .then(function () {
                 return json('cart/update.js', { discount: code, sections: detail.sections.join(',') });
               })
               .then(function (cart) {
+                // Shopify says whether the code really applied. If not (expired, inactive, or not valid
+                // for these items), say so in the console, and visibly in the theme editor only.
+                if (code && cart && cart.discount_codes) {
+                  var applied = cart.discount_codes.some(function (d) {
+                    return d && d.applicable && String(d.code).toLowerCase() === String(code).toLowerCase();
+                  });
+                  if (!applied) {
+                    if (window.console) console.warn('[ebf] discount code "' + code + '" was not applied by Shopify');
+                    if (window.Shopify && Shopify.designMode) showErr('Theme editor note: the code ' + code + " wasn't applied. Check it's active in Shopify > Discounts and covers this trike.");
+                  }
+                }
                 // "Buy with Shop" → Shop Pay sign-in (shop.app), with the offer already in the cart.
                 if (goCheckout === 'shop_pay') return (window.location.href = base + 'checkout?payment=shop_pay');
                 var after = goCheckout ? 'checkout' : box.dataset.after;
