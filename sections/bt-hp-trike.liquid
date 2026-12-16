@@ -159,6 +159,11 @@
   .bthp-trk__assure{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--bthp-line);border-bottom:1px solid var(--bthp-line)}
   .bthp-trk__assure div{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:18px 14px 18px 0;font-size:12px;line-height:1.45;opacity:.85}
   .bthp-trk__assure div+div{padding-left:14px;border-left:1px solid var(--bthp-line)}
+  .bthp-trk__assure div{position:relative}
+  .bthp-trk__assure a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;transition:color .25s ease}
+  .bthp-trk__assure a::after{content:"";position:absolute;inset:0}
+  .bthp-trk__assure div:has(a){cursor:pointer}
+  @media (hover:hover){.bthp-trk__assure div:hover a{color:var(--bthp-accent)}}
   .bthp-trk__feats{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;font-size:13px;line-height:1.5}
   .bthp-trk__feats li{display:flex;gap:10px;align-items:flex-start}
   .bthp-trk__feats svg{flex:none;margin-top:3px;color:var(--bthp-accent)}
@@ -636,9 +641,9 @@
     { "type": "checkbox", "id": "show_buy_now", "label": "Show Buy it now", "default": true },
     { "type": "text", "id": "buy_now_label", "label": "Buy it now label", "default": "Buy it now" },
     { "type": "select", "id": "after_add", "label": "After adding to cart", "options": [{ "value": "drawer", "label": "Open the cart drawer" }, { "value": "stay", "label": "Stay on the page" }, { "value": "cart", "label": "Go to the cart page" }], "default": "drawer" },
-    { "type": "text", "id": "assure_1", "label": "Trust point 1", "default": "Officially licensed by Bentley Motors" },
-    { "type": "text", "id": "assure_2", "label": "Trust point 2", "default": "Official USA distributor" },
-    { "type": "text", "id": "assure_3", "label": "Trust point 3", "info": "e.g. your returns promise. Leave empty to hide." },
+    { "type": "inline_richtext", "id": "assure_1", "label": "Trust point 1", "default": "Officially licensed by Bentley Motors" },
+    { "type": "inline_richtext", "id": "assure_2", "label": "Trust point 2", "default": "Official USA distributor" },
+    { "type": "inline_richtext", "id": "assure_3", "label": "Trust point 3", "info": "e.g. your returns promise. Leave empty to hide. To add a link, select words and click the link icon." },
     { "type": "textarea", "id": "features", "label": "Key features", "info": "One per line.", "default": "Seat rotates 180° to face you\nUPF 50 waterproof canopy\nAir wheels with rear brake\n5-point safety harness" },
     { "type": "text", "id": "more_label", "label": "Link under features", "default": "How it grows with them" },
     { "type": "url", "id": "more_link", "label": "Link", "info": "Leave empty to scroll to the growth stages." },
