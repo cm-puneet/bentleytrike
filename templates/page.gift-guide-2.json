@@ -702,8 +702,8 @@
       "name": "BT Closing CTA",
       "settings": {
         "show_countdown": true,
-        "countdown_prefix": "CHRISTMAS MORNING DELIVERY",
-        "offer_end": "2026-12-25 23:59",
+        "countdown_prefix": "",
+        "offer_end": "",
         "label": "",
         "heading": "The gift that's never late. &nbsp;",
         "text": "Choose an amount from $50 to $600, schedule it for the 25th, and let them choose their Bentley.",
