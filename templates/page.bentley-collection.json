@@ -225,7 +225,12 @@
             "button_1_label": "Shop the Trike",
             "button_1_link": "shopify://products/bentley-6-in-1-convertible-stroller-trike",
             "button_2_label": "Holiday Sale",
-            "button_2_link": "shopify://pages/the-bentley-trike-hidden-sale"
+            "button_2_link": "shopify://pages/the-bentley-trike-hidden-sale",
+            "al_desktop": "default",
+            "v_desktop": "default",
+            "v_mobile": "default",
+            "al_mobile": "default",
+            "side_dark": 0
           }
         },
         "slide_cc4tiW": {
@@ -243,7 +248,12 @@
             "button_1_label": "Holiday Sale",
             "button_1_link": "shopify://pages/the-bentley-trike-hidden-sale",
             "button_2_label": "Shop the Trike",
-            "button_2_link": "shopify://products/black-bentley-foldable-tricycle"
+            "button_2_link": "shopify://products/black-bentley-foldable-tricycle",
+            "al_desktop": "default",
+            "v_desktop": "default",
+            "v_mobile": "default",
+            "al_mobile": "default",
+            "side_dark": 0
           }
         },
         "slide_LCjrnN": {
@@ -253,7 +263,7 @@
             "image_mobile": "shopify://shop_images/Exp_12-1-Mobile_72f26020-dc7a-4f39-a316-9a5cd0231999.png",
             "heading_1": "Bentley",
             "heading_2": "Ride-on Car",
-            "subheading": "30% off with code XMAS26",
+            "subheading": "30% off with code BOX30",
             "meta_1": "A FIRST DRIVE, IN TRUE BENTLEY STYLE",
             "meta_2": "",
             "meta_3": "",
@@ -261,7 +271,12 @@
             "button_1_label": "Shop Now",
             "button_1_link": "shopify://collections/bentley-ride-on-electric-cars",
             "button_2_label": "",
-            "button_2_link": ""
+            "button_2_link": "",
+            "al_desktop": "default",
+            "v_desktop": "default",
+            "v_mobile": "default",
+            "al_mobile": "default",
+            "side_dark": 0
           }
         },
         "slide_ByNQyn": {
@@ -279,7 +294,12 @@
             "button_1_label": "Shop Now",
             "button_1_link": "shopify://products/bentley-balance-bikes",
             "button_2_label": "",
-            "button_2_link": ""
+            "button_2_link": "",
+            "al_desktop": "default",
+            "v_desktop": "default",
+            "v_mobile": "default",
+            "al_mobile": "default",
+            "side_dark": 0
           }
         }
       },
@@ -299,6 +319,7 @@
         "autoplay": false,
         "speed": 7,
         "pause_hover": true,
+        "show_pause": true,
         "show_arrows": true,
         "show_counter": true,
         "label": "Bentley Trike highlights",
@@ -309,8 +330,13 @@
         "zoom": true,
         "parallax": true,
         "align": "left",
+        "v_desktop": "bottom",
         "heading_width": 50,
         "align_mobile": "left",
+        "v_mobile": "bottom",
+        "edge_mobile": 0,
+        "single_wide": true,
+        "buttons_mobile": "side",
         "meta_mobile": true,
         "text_mobile": true,
         "heading_size": 100,
