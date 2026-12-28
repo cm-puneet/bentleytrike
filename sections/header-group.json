@@ -39,6 +39,7 @@
         },
         "message_R4JzhN": {
           "type": "message",
+          "disabled": true,
           "settings": {
             "text": "Send a Gift Card →",
             "url": "shopify://pages/the-bentley-luxury-gift-guide-presents-made-to-be-remembered"
