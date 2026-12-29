@@ -17,9 +17,9 @@
           "settings": {
             "image": "shopify://shop_images/Bentley-Trike-Gift-Card-Hero-Wide-No-Text.jpg",
             "image_mobile": "shopify://shop_images/Bentley-Trike-Gift-Card-Hero-Mobile.jpg",
-            "heading_1": "Left it too late?",
-            "heading_2": "Not anymore.",
-            "subheading": "Send a Bentley Trike e-gift card by email, instantly. They choose their finish, from $50 to $600.",
+            "heading_1": "Every milestone.",
+            "heading_2": "Their choice.",
+            "subheading": "Send a Bentley Trike e-gift card by email, instantly. For birthdays, baby showers and every first ahead. They choose their finish, from $50 to $600.",
             "meta_1": "",
             "meta_2": "",
             "meta_3": "",
@@ -475,7 +475,7 @@
           "type": "item",
           "settings": {
             "icon": "picto-coupon",
-            "custom_icon": "shopify://shop_images/Schedule_it.png",
+            "custom_icon": "shopify://shop_images/Schedule_it_evergreen.png",
             "mobile_icon_width": 120,
             "icon_width": 120,
             "icon_background_type": "none",
@@ -509,7 +509,7 @@
       "settings": {
         "full_width": true,
         "stack_on_mobile": false,
-        "title": "UNDER THE TREE IN 3 STEPS",
+        "title": "THE PERFECT GIFT IN 3 STEPS",
         "heading_tag": "h5",
         "text_alignment": "center",
         "icon_spacing": "medium",
