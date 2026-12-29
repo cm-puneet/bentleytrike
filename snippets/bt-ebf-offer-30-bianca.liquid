@@ -3,7 +3,7 @@
   To add/remove trikes from the dropdown, edit trike_handles below.
 
   @param {product} [product] - Trike selected first (use section.settings.product in a Featured product section)
-  @param {string} [code] - % off discount code (default XMAS26)
+  @param {string} [code] - % off discount code (default BOX30, the Boxing Day sale code)
   @param {number} [pct] - % off (default 30)
   @param {string} [after] - 'drawer', 'cart' or 'checkout' (default drawer)
   @param {string} [pill] - Text of the tab on the top edge (default "BOXING DAY · 30% OFF SITEWIDE"; '' hides it)
@@ -15,9 +15,9 @@
   @param {string} [stock_off] - Low-stock line under the % off offer. One number for every trike (e.g. '37'), a number per trike colour (e.g. 'Onyx Black: 37, Mandarin: 22, Cool Stone: 14', or 'Onyx Black: auto' for that colour's real inventory; a plain number in the list is used for any colour not named), or 'auto' for real inventory (shown when 100 or fewer). Blank hides it.
   @param {string} [stock_preorder] - Number used instead of stock_off when the chosen trike is on pre-order (Globo), same format (e.g. 'Mandarin: 15, 20'), or 'auto:250' for a real countdown: a batch of 250 that goes down by one with every pre-order Shopify records. The line reads "Only 250 available on pre-order". Blank = use stock_off.
   @param {string} [extras_title] - Heading of the add-on row (default "Complete the Bentley experience"; '' hides it)
-  @param {string} [gc_handle] - Gift card product handle for the "Missed the shipping cutoff?" link (default 'bentley-trike-gift-card'; '' hides it)
+  @param {string} [gc_handle] - Gift card product handle for the "Not sure which colour they'd love?" link (default 'bentley-trike-gift-card'; '' hides it)
   @param {string} [gc_view] - Page template the gift card link opens with (default 'gift-card', i.e. ?view=gift-card)
-  @param {number} [gc_hide_after] - Hide the gift card link from this date, YYYYMMDD (default 20261226)
+  @param {number} [gc_hide_after] - Hide the gift card link from this date, YYYYMMDD (default: never hidden)
 
   @example
   {% render 'bt-ebf-offer-30-bianca', product: section.settings.product %}
@@ -274,7 +274,7 @@
           assign gc = all_products[gc_h]
         endif
         assign gc_today = 'now' | date: '%Y%m%d' | plus: 0
-        assign gc_stop = gc_hide_after | default: 20261226 | plus: 0
+        assign gc_stop = gc_hide_after | default: 99991231 | plus: 0
         assign gc_url = gc.url
         assign gc_v = gc_view | default: 'gift-card'
         if gc_v != blank
@@ -285,8 +285,8 @@
         <a class="bt-gca" href="{{ gc_url }}">
           <span class="bt-gca__ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="13"/><path d="M3 12h18M12 8v13M12 8c-1.5-3-5-3.5-5-1.5S10 8 12 8zm0 0c1.5-3 5-3.5 5-1.5S14 8 12 8z"/></svg></span>
           <span class="bt-gca__tx">
-            <b>Missed the shipping cutoff?</b>
-            <span>Send a gift card for Christmas morning. It arrives by email.</span>
+            <b>Not sure which colour they'd love?</b>
+            <span>Send a Bentley Trike gift card and let them choose. It arrives by email.</span>
           </span>
           <span class="bt-gca__cta">Send a gift card <span aria-hidden="true">→</span></span>
         </a>
