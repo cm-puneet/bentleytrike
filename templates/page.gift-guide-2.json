@@ -78,20 +78,20 @@
         "slide_cJnKCw": {
           "type": "slide",
           "settings": {
-            "image": "shopify://shop_images/Christmas_Landscape_Mobile3_8d70bfb4-9621-43f1-bf22-7c400709dfa7.png",
-            "image_mobile": "shopify://shop_images/Christmas_Landscape_Mobile3_2_b32428e7-b79c-4fbc-8be3-9911775d824f.png",
-            "heading_1": "Missed the cutoff?",
-            "heading_2": "It's Not Too Late",
+            "image": "shopify://shop_images/Mom-a.webp",
+            "image_mobile": "shopify://shop_images/7_43f297b2-95aa-45e0-b397-b3079b6f6fbf.png",
+            "heading_1": "The Year-End Sale.",
+            "heading_2": "Their first Bentley.",
             "subheading": "",
             "meta_1": "",
             "meta_2": "",
             "meta_3": "",
-            "text": "Send a Bentley Trike e-gift card. They choose their finish, and the trike arrives in the new year.",
-            "button_1_label": "SEND A GIFT CARD",
-            "button_1_link": "shopify://products/bentley-trike-gift-card",
-            "button_2_label": "",
-            "button_2_link": "",
-            "al_desktop": "right",
+            "text": "30% off with code NY2027, or a free Ride-On Car with every trike. The perfect start to every first ahead.",
+            "button_1_label": "SHOP THE SALE",
+            "button_1_link": "",
+            "button_2_label": "SEND A GIFT CARD",
+            "button_2_link": "shopify://products/bentley-trike-gift-card",
+            "al_desktop": "left",
             "v_desktop": "split",
             "v_mobile": "split",
             "al_mobile": "default",
@@ -472,7 +472,7 @@
           "settings": {
             "image": "shopify://shop_images/OnyxBlack2_f17d128e-00db-4d33-9634-3e7db835da76.png",
             "rating": 5,
-            "quote": "It has turned our winter walks into a holiday tradition.",
+            "quote": "A total head-turner on every neighborhood stroll.",
             "text": "We got this right before Christmas and couldn’t love it more. Beyond how smoothly it handles, it’s a total head-turner on every neighborhood stroll with craftsmanship that truly stands out.",
             "author": "Raquel L.",
             "role": "Bentley Trike owner"
@@ -483,7 +483,7 @@
           "settings": {
             "image": "shopify://shop_images/The_first_neighborhood_ride.png",
             "rating": 5,
-            "quote": "The highlight of Christmas morning.",
+            "quote": "The craftsmanship is pure luxury.",
             "text": "We surprised our grandson with this under the tree and it was the star of the holidays. The craftsmanship is pure luxury, it glides effortlessly, and he wants to go for a ride every single day. The best Christmas gift we’ve ever given!",
             "author": "Eleanor M.",
             "role": "Bentley Trike owner"
@@ -494,9 +494,9 @@
           "settings": {
             "image": "shopify://shop_images/SequinBlue3_f47b7f8a-ecbd-4791-824c-4efce4337e5e.png",
             "rating": 5,
-            "quote": "So rich and classy — Santa really outdid himself.",
-            "text": "We put this under the tree for our daughter and it’s easily our favorite gift of the season.",
-            "author": "Autumn R.",
+            "quote": "Great quality. Mom and baby love it!",
+            "text": "Easy built. Great quality. Mom and baby love it!",
+            "author": "JUAN",
             "role": "Bentley Trike owner"
           }
         }
@@ -609,6 +609,7 @@
       "blocks": {
         "item_nXLF9a": {
           "type": "item",
+          "disabled": true,
           "settings": {
             "icon": "none",
             "icon_width": 20,
@@ -659,7 +660,7 @@
         "full_width": true,
         "subheading": "",
         "title": "From Under the Tree to Their First Solo Ride.",
-        "content": "<p>A gift this good should come with answers. <strong>Missed the shipping cutoff? Send an</strong><a href=\"https://bentleytrike.ca/products/bentley-trike-gift-card?view=gift-card\" target=\"_blank\" title=\"https://bentleytrike.ca/products/bentley-trike-gift-card?view=gift-card\"><strong> e-gift card</strong></a>, instead. Our step-by-step guides, real support and 2-year warranty are here from the first unboxing to every stage they grow into.</p>",
+        "content": "<p>A gift this good should come with answers. Our step-by-step guides, real support and 2-year warranty are here from the first unboxing to every stage they grow into. <strong>Not sure which finish they'd love? Send an</strong><a href=\"https://bentleytrike.ca/products/bentley-trike-gift-card?view=gift-card\" target=\"_blank\" title=\"https://bentleytrike.ca/products/bentley-trike-gift-card?view=gift-card\"><strong> e-gift card</strong></a>.</p>",
         "button_text": "",
         "button_url": "",
         "text_position": "start",
@@ -681,7 +682,7 @@
         "image": "shopify://shop_images/compressed_Generated_with_Kive.ai_-_Change_only_the_dad_s_coat_to_a_long_black_coat._Keep_the_mom_s_black_coat__both_parents_faces_and_poses__the_child__red_ride-on_car__courtyard__li_a93abb89-5f4e-4a6e-985d-7cdab364afca.png",
         "image_alt": "",
         "overlay": 30,
-        "eyebrow": "THE SECOND GIFT",
+        "eyebrow": "THE NEXT CHAPTER",
         "heading": "Comes the <em>open road</em>. &nbsp;",
         "body": "From being guided in the stroller trike to driving their own electric Bentley. Discover ride-on cars designed for the milestone birthdays ahead.",
         "button_label": "Explore the Ride-On Cars",
