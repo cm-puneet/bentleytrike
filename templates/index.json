@@ -270,6 +270,7 @@
         },
         "link_GRXWpG": {
           "type": "link",
+          "disabled": true,
           "settings": {
             "title": "Balance Bikes",
             "text": "Your child's first balance bike, with the Bentley wings up front.",
