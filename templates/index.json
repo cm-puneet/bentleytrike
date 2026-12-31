@@ -260,12 +260,12 @@
         },
         "link_FBWTzy": {
           "type": "link",
-          "disabled": true,
           "settings": {
             "title": "Spare Parts",
             "text": "Replacement parts to keep your Bentley Trike like new.",
+            "image": "shopify://shop_images/bentley-trike-spare-parts-248637_1.jpg",
             "product": "",
-            "link": ""
+            "link": "shopify://products/bentley-trike-spare-parts"
           }
         },
         "link_GRXWpG": {
