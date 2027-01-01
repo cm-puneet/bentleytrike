@@ -144,7 +144,7 @@
             {%- for v in page_p.variants -%}
               {%- if v.available and trike_handles contains page_p.handle -%}{%- continue -%}{%- endif -%}
               {%- assign d = v.price | times: pct | divided_by: 100.0 | round -%}
-              <option value="{{ v.id }}" data-price="{{ v.price | money | strip_html | escape }}" data-off="{{ v.price | minus: d | money | strip_html | escape }}" data-save="{{ d | money | strip_html | escape }}" data-qty="{{ v.inventory_quantity }}" data-vname="{{ v.title | escape }}" data-handle="{{ page_p.handle }}"{% unless v.available %} data-soldout="true"{% endunless %}>{{ page_p.title | escape }}</option>
+              <option value="{{ v.id }}" data-price="{{ v.price | money | strip_html | escape }}" data-off="{{ v.price | minus: d | money | strip_html | escape }}" data-save="{{ d | money | strip_html | escape }}" data-qty="{{ v.inventory_quantity }}" data-vname="{{ v.title | escape }}" data-pid="{{ page_p.id }}" data-handle="{{ page_p.handle }}"{% unless v.available %} data-soldout="true"{% endunless %}>{{ page_p.title | escape }}</option>
             {%- endfor -%}
           {%- endif -%}
           {%- comment -%} A trike that isn't in trike_handles (e.g. the foldable trikes) is listed first, so the script keeps its own price. {%- endcomment -%}
@@ -152,7 +152,7 @@
             {%- unless trike_handles contains product.handle -%}
               {%- for v in product.variants -%}
                                 {%- assign d = v.price | times: pct | divided_by: 100.0 | round -%}
-                <option value="{{ v.id }}" data-price="{{ v.price | money | strip_html | escape }}" data-off="{{ v.price | minus: d | money | strip_html | escape }}" data-save="{{ d | money | strip_html | escape }}" data-qty="{{ v.inventory_quantity }}" data-vname="{{ v.title | escape }}" data-handle="{{ product.handle }}"{% unless v.available %} data-soldout="true"{% endunless %} {% if v.id == first_v.id %}selected{% endif %}>{{ product.title | escape }}</option>
+                <option value="{{ v.id }}" data-price="{{ v.price | money | strip_html | escape }}" data-off="{{ v.price | minus: d | money | strip_html | escape }}" data-save="{{ d | money | strip_html | escape }}" data-qty="{{ v.inventory_quantity }}" data-vname="{{ v.title | escape }}" data-pid="{{ product.id }}" data-handle="{{ product.handle }}"{% unless v.available %} data-soldout="true"{% endunless %} {% if v.id == first_v.id %}selected{% endif %}>{{ product.title | escape }}</option>
               {%- endfor -%}
             {%- endunless -%}
           {%- endif -%}
@@ -167,7 +167,7 @@
               {%- comment -%} Sold-out colours stay in the list only for the page's own trike, marked sold out, so the box never swaps in another trike. {%- endcomment -%}
               {%- unless v.available or own_colors or tp.id == product.id -%}{%- continue -%}{%- endunless -%}
               {%- assign d = v.price | times: pct | divided_by: 100.0 | round -%}
-              <option value="{{ v.id }}" data-price="{{ v.price | money | strip_html | escape }}" data-off="{{ v.price | minus: d | money | strip_html | escape }}" data-save="{{ d | money | strip_html | escape }}" data-qty="{{ v.inventory_quantity }}" data-vname="{{ v.title | escape }}" data-handle="{{ tp.handle }}"{% unless v.available %} data-soldout="true"{% endunless %} {% if v.id == first_v.id %}selected{% endif %}>{{ tp.title | escape }}</option>
+              <option value="{{ v.id }}" data-price="{{ v.price | money | strip_html | escape }}" data-off="{{ v.price | minus: d | money | strip_html | escape }}" data-save="{{ d | money | strip_html | escape }}" data-qty="{{ v.inventory_quantity }}" data-vname="{{ v.title | escape }}" data-pid="{{ tp.id }}" data-handle="{{ tp.handle }}"{% unless v.available %} data-soldout="true"{% endunless %} {% if v.id == first_v.id %}selected{% endif %}>{{ tp.title | escape }}</option>
             {%- endfor -%}
             {%- if own_colors -%}{%- break -%}{%- endif -%}
           {%- endfor -%}
@@ -2071,15 +2071,68 @@
             err.hidden = !m;
           };
 
+          // Product id of a trike/car option (for Globo's whole-product pre-orders).
+          var pidOf = function (id) {
+            var o = box.querySelector('[data-ebf-trike] option[value="' + id + '"], [data-ebf-car] option[value="' + id + '"]');
+            return o ? String(o.getAttribute('data-pid') || o.getAttribute('data-model') || '') : '';
+          };
+          // Backup: what Globo shows on the page itself. If the page's own form for this colour carries
+          // Globo's pre-order fields, or its own button reads "Pre-order", treat the colour as pre-order.
+          var pagePreorder = function (id) {
+            var G = window.GloboPreorderParams || {};
+            var props = null, isPre = false;
+            [].forEach.call(document.querySelectorAll('form[action*="/cart/add"]'), function (f) {
+              if (props || box.contains(f)) return;
+              var idIn = f.querySelector('[name="id"]');
+              if (!idIn || String(idIn.value) !== String(id)) return;
+              [].forEach.call(f.querySelectorAll('input[name^="properties["]'), function (inp) {
+                var k = inp.name.slice(11, -1);
+                if (!inp.value || inp.disabled || !/pre.?order|^note$/i.test(k)) return;
+                (props = props || {})[k] = inp.value;
+              });
+              [].forEach.call(f.querySelectorAll('button, [type="submit"], [class*="preorder"], [class*="pre-order"]'), function (b) {
+                if (/pre[\s-]?order/i.test(b.textContent || b.value || '')) isPre = true;
+              });
+            });
+            if (props) return props;
+            if (!isPre) return null;
+            var t = (G.translation && G.translation.default) || {};
+            var label = t.preorderedItemlabel;
+            if (!label && G.preorderSettings && G.preorderSettings.profiles) {
+              Object.keys(G.preorderSettings.profiles).some(function (k) {
+                var pr = G.preorderSettings.profiles[k];
+                if (!pr || Number(pr.status) !== 1) return false;
+                try { var mm = JSON.parse(pr.message); label = mm && mm.default && mm.default.preorderedItemlabel; } catch (e) {}
+                return !!label;
+              });
+            }
+            label = label || 'Pre-order';
+            var keys = G.properties || {}, out = { Note: label };
+            out[keys.preorder || '_is_preorder'] = label;
+            out[keys.locale || '_preorder_locale'] = G.locale || 'en';
+            return out;
+          };
           // Same properties the Globo pre-order app adds on its own forms, so its note shows in the cart.
           // The Globo profile that applies to this variant right now: its button text and cart note.
           var preorderInfo = function (id, qty) {
             var G = window.GloboPreorderParams, P = G && G.preorderSettings;
             if (!P || !P.products || !P.profiles) return null;
             var profileId;
+            // Globo lists a product either by variant ({ variantId: profileId }) or as a whole
+            // product (productId: profileId). Check both, so whole-product pre-orders are found too.
+            var pid = pidOf(id);
             Object.keys(P.products).some(function (k) {
               var vs = P.products[k];
-              if (vs && vs[id] != null) { profileId = vs[id]; return true; }
+              if (vs == null) return false;
+              if (typeof vs === 'object') {
+                if (vs[id] != null) { profileId = vs[id]; return true; }
+                if (pid && String(k) === pid && !Array.isArray(vs)) {
+                  var ks = Object.keys(vs);
+                  if (ks.length && ks.every(function (x) { return !/^\d{6,}$/.test(x); })) { profileId = vs[ks[0]]; return true; }
+                }
+                return false;
+              }
+              if (pid && String(k) === pid) { profileId = vs; return true; }
               return false;
             });
             var prof = profileId != null && P.profiles[profileId];
@@ -2095,6 +2148,11 @@
             return { label: d.preorderedItemlabel || t.preorderedItemlabel, button: d.preorderButton || t.preorderButton };
           };
           var preorderProps = function (id, qty) {
+            var r = preorderPropsGlobo(id, qty) || pagePreorder(id);
+            if ((window.Shopify && Shopify.designMode) || /[?&]ebfdebug/.test(location.search)) { try { console.info('[ebf] pre-order note for', id, r); } catch (e) {} }
+            return r;
+          };
+          var preorderPropsGlobo = function (id, qty) {
             var info = preorderInfo(id, qty);
             var label = info && info.label;
             if (!label) return null;
