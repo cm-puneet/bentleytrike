@@ -1,15 +1,15 @@
 {% doc %}
-  [Canada store – bentleytrike.ca] Year-End SITEWIDE sale box: the same look as the "choose your offer" box, with only the % off offer (no free car), the add-ons and its own Add to cart.
+  [Canada store – bentleytrike.ca] New Year SITEWIDE sale box: the same look as the "choose your offer" box, with only the % off offer (no free car), the add-ons and its own Add to cart.
   To add/remove trikes from the dropdown, edit trike_handles below.
 
   @param {product} [product] - Trike selected first (use section.settings.product in a Featured product section)
-  @param {string} [code] - % off discount code (default NY2027, the Year-End Sale code)
+  @param {string} [code] - % off discount code (default NY2027, the New Year Sale code)
   @param {number} [pct] - % off (default 30)
   @param {string} [after] - 'drawer', 'cart' or 'checkout' (default drawer)
-  @param {string} [pill] - Text of the tab on the top edge (default "YEAR-END SALE · 30% OFF SITEWIDE"; '' hides it)
+  @param {string} [pill] - Text of the tab on the top edge (default "NEW YEAR SALE · 30% OFF SITEWIDE"; '' hides it)
   @param {string} [heading] - Offer heading (default "Get 30% off sitewide")
   @param {string} [preorder_button] - Not used: pre-order items keep the normal Add to cart button; the Globo note (e.g. "PRE ORDER NOW: Estimated to Ship in Early December") is added to the cart line and shows in the cart drawer.
-  @param {string} [note] - Line under the price (default "Year-End Sale: 30% off everything, applied automatically at checkout.")
+  @param {string} [note] - Line under the price (default "New Year Sale: 30% off everything, applied automatically at checkout.")
   @param {string} [preorder_note] - Pre-order line under the % off offer (e.g. on the foldable template); blank hides it
   @param {string} [extras] - Add-on product handles to show, comma-separated (default: the helmet + logo light projector)
   @param {string} [stock_off] - Low-stock line under the % off offer. One number for every trike (e.g. '37'), a number per trike colour (e.g. 'Onyx Black: 37, Mandarin: 22, Cool Stone: 14', or 'Onyx Black: auto' for that colour's real inventory; a plain number in the list is used for any colour not named), or 'auto' for real inventory (shown when 100 or fewer). Blank hides it.
@@ -42,10 +42,12 @@
   if request.page_type == 'product'
     assign pg_handle0 = request.path | split: '/products/' | last | split: '/' | first
     assign pg0 = all_products[pg_handle0]
-    if pg0 != blank
-      if trike_handles contains pg0.handle or pg0.handle contains 'trike'
-        assign product = pg0
-      endif
+    comment
+      Sitewide offer: on any product page (a trike, a balance bike, an accessory...) the box uses that page's
+      own product, never a trike from the list. Gift cards are left out.
+    endcomment
+    if pg0 != blank and pg0.gift_card? == false
+      assign product = pg0
     endif
   endif
 -%}
@@ -111,7 +113,7 @@
       data-product-id="{{ first_p.id }}"
       data-recs-url="{{ routes.product_recommendations_url }}"
     >
-      {%- capture pill_def %}YEAR-END SALE · {{ pct }}% OFF SITEWIDE{% endcapture -%}{%- assign pill_text = pill | default: pill_def -%}
+      {%- capture pill_def %}NEW YEAR SALE · {{ pct }}% OFF SITEWIDE{% endcapture -%}{%- assign pill_text = pill | default: pill_def -%}
       {%- if pill == '' -%}{%- assign pill_text = '' -%}{%- endif -%}
       {%- if pill_text != '' -%}<span class="bt-ebf__pill"><i></i>{{ pill_text | escape }}</span>{%- endif -%}
 
@@ -149,9 +151,8 @@
           {%- if product != blank and own_colors == false -%}
             {%- unless trike_handles contains product.handle -%}
               {%- for v in product.variants -%}
-                {%- unless v.available -%}{%- continue -%}{%- endunless -%}
-                {%- assign d = v.price | times: pct | divided_by: 100.0 | round -%}
-                <option value="{{ v.id }}" data-price="{{ v.price | money | strip_html | escape }}" data-off="{{ v.price | minus: d | money | strip_html | escape }}" data-save="{{ d | money | strip_html | escape }}" data-qty="{{ v.inventory_quantity }}" data-vname="{{ v.title | escape }}" data-handle="{{ product.handle }}" {% if v.id == first_v.id %}selected{% endif %}>{{ product.title | escape }}</option>
+                                {%- assign d = v.price | times: pct | divided_by: 100.0 | round -%}
+                <option value="{{ v.id }}" data-price="{{ v.price | money | strip_html | escape }}" data-off="{{ v.price | minus: d | money | strip_html | escape }}" data-save="{{ d | money | strip_html | escape }}" data-qty="{{ v.inventory_quantity }}" data-vname="{{ v.title | escape }}" data-handle="{{ product.handle }}"{% unless v.available %} data-soldout="true"{% endunless %} {% if v.id == first_v.id %}selected{% endif %}>{{ product.title | escape }}</option>
               {%- endfor -%}
             {%- endunless -%}
           {%- endif -%}
@@ -163,7 +164,8 @@
             {%- endif -%}
             {%- if tp == blank -%}{%- continue -%}{%- endif -%}
             {%- for v in tp.variants -%}
-              {%- unless v.available or own_colors -%}{%- continue -%}{%- endunless -%}
+              {%- comment -%} Sold-out colours stay in the list only for the page's own trike, marked sold out, so the box never swaps in another trike. {%- endcomment -%}
+              {%- unless v.available or own_colors or tp.id == product.id -%}{%- continue -%}{%- endunless -%}
               {%- assign d = v.price | times: pct | divided_by: 100.0 | round -%}
               <option value="{{ v.id }}" data-price="{{ v.price | money | strip_html | escape }}" data-off="{{ v.price | minus: d | money | strip_html | escape }}" data-save="{{ d | money | strip_html | escape }}" data-qty="{{ v.inventory_quantity }}" data-vname="{{ v.title | escape }}" data-handle="{{ tp.handle }}"{% unless v.available %} data-soldout="true"{% endunless %} {% if v.id == first_v.id %}selected{% endif %}>{{ tp.title | escape }}</option>
             {%- endfor -%}
@@ -188,10 +190,10 @@
               {%- comment -%} With the pre-order line below, this note gets an icon too so the two read as a pair. {%- endcomment -%}
               <div class="bt-ebf__ship">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7" cy="7" r="1"/></svg>
-                <span>{%- capture note_def %}Year-End Sale: {{ pct }}% off everything, applied automatically at checkout.{% endcapture -%}{{ note | default: note_def | escape }}</span>
+                <span>{%- capture note_def %}New Year Sale: {{ pct }}% off everything, applied automatically at checkout.{% endcapture -%}{{ note | default: note_def | escape }}</span>
               </div>
             {%- else -%}
-              <div class="bt-ebf__note">{%- capture note_def %}Year-End Sale: {{ pct }}% off everything, applied automatically at checkout.{% endcapture -%}{{ note | default: note_def | escape }}</div>
+              <div class="bt-ebf__note">{%- capture note_def %}New Year Sale: {{ pct }}% off everything, applied automatically at checkout.{% endcapture -%}{{ note | default: note_def | escape }}</div>
             {%- endif -%}
             {%- if preorder_note != blank -%}
               <div class="bt-ebf__ship">
