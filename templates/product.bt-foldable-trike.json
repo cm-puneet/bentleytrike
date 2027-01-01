@@ -51,7 +51,7 @@
         "liquid_Kj9fgP": {
           "type": "liquid",
           "settings": {
-            "liquid": "{% render 'adb-ebf-offer-bianca-revised', product: product, pill: 'BOXING DAY SALE',  stock_car: 'auto', stock_car_preorder: 'auto:250' %}"
+            "liquid": "{% render 'adb-ebf-offer-bianca-revised', product: product, pill: 'NEW YEAR SALE',  stock_car: 'auto', stock_car_preorder: 'auto:250' %}"
           }
         },
         "coll_daily": {
