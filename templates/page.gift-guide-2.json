@@ -620,6 +620,7 @@
         },
         "item_CeDFic": {
           "type": "item",
+          "disabled": true,
           "settings": {
             "icon": "none",
             "icon_width": 20,
